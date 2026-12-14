@@ -1315,6 +1315,21 @@
     .bo-pill.active { background: #38bdf8; border-color: #e0f2fe; color: #04121f; }
     .bo-pill:disabled { cursor: default; opacity: .65; }
     #screenMenu .diff-row { display: none !important; }
+    #netWait { position: fixed; inset: 0; z-index: 9998; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(4,8,22,.62); color: #fff; text-align: center; font: 900 clamp(22px,4vw,40px) "Player2","Kanit",sans-serif; letter-spacing: .06em; text-shadow: 0 3px 0 #000; pointer-events: none; }
+    #netWait small { font: 700 clamp(12px,1.6vw,16px) "Kanit",sans-serif; letter-spacing: 0; opacity: .9; max-width: 80vw; }
+    #netWait .cd { font-size: clamp(48px,9vw,96px); color: #ffd23f; line-height: 1; }
+    #quickJoin { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; z-index: 9999; padding: 8px 14px; border: 2px solid #ffd23f; border-radius: 10px; background: #1a1200e6; color: #ffd23f; font: 900 13px "Kanit",sans-serif; cursor: pointer; box-shadow: 0 0 14px #ffd23f88; animation: qjPulse 1.4s ease-in-out infinite; }
+    @keyframes qjPulse { 50% { box-shadow: 0 0 2px #ffd23f44; } }
+    #endlessModal { position: fixed; inset: 0; z-index: 9997; display: none; align-items: center; justify-content: center; background: rgba(4,8,22,.78); }
+    #endlessModal.open { display: flex; }
+    #endlessModal .em-card { min-width: min(420px, 92vw); padding: 22px 24px; border: 2px solid #ffd23f; border-radius: 14px; background: linear-gradient(180deg,#141b3a,#0b1026); color: #fff; text-align: center; font-family: "Kanit",sans-serif; }
+    #endlessModal h2 { margin: 0 0 4px; font: 900 28px "Player2","Kanit",sans-serif; color: #ffd23f; letter-spacing: .08em; }
+    #endlessModal p { margin: 0 0 14px; font-size: 13px; opacity: .85; }
+    #endlessModal .em-btns { display: flex; flex-direction: column; gap: 10px; }
+    #endlessModal button { padding: 11px 14px; border: 1px solid rgba(255,255,255,.3); border-radius: 10px; background: rgba(255,255,255,.07); color: #fff; font: 800 15px "Kanit",sans-serif; cursor: pointer; text-align: left; }
+    #endlessModal button:hover { border-color: #ffd23f; background: rgba(255,210,63,.14); }
+    #endlessModal button small { display: block; font-weight: 500; font-size: 12px; opacity: .75; }
+    #endlessModal button.em-back { text-align: center; background: transparent; }
     .cpu-row { display: none; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 4px 0; }
     .cpu-row b { font-family: "Player2", "Kanit", var(--font); font-size: 13px; letter-spacing: 0.08em; color: var(--gold); }
     .cpu-row .diff-pill:disabled { opacity: .55; cursor: default; }
@@ -1683,6 +1698,7 @@
               <button type="button" class="mg-item" id="btnModeLocal">Versus<span class="th">2 คน เครื่องเดียว</span></button>
               <button type="button" class="mg-item" id="btnModeWatch">Watch<span class="th">ดู AI สู้กัน</span></button>
               <button type="button" class="mg-item" id="btnModeOnline">Network<span class="th">ออนไลน์</span></button>
+              <button type="button" class="mg-item" id="btnModeEndless">Endless<span class="th">สู้ไปเรื่อยๆ ไม่มีที่สิ้นสุด</span></button>
               <button type="button" class="mg-item" id="btnModeTraining">Training<span class="th">ฝึกซ้อม</span></button>
               <button type="button" class="mg-item" id="mgDiff">CPU Level: <b id="mgDiffVal">Normal</b></button>
               <button type="button" class="mg-item" id="btnOpenControls">Controls<span class="th">วิธีเล่น</span></button>
@@ -5366,7 +5382,7 @@ if (!combos[i]) return;         const c = combos[i], lost = c.hp === null ? 0 : 
     }
 
     function computeAIInput(bot, player) {
-      const t = AI_TUNING[(game.mode === "watch" && bot._aiDiff) || game.aiDiff] || AI_TUNING.normal;
+      const t = AI_TUNING[aiDiffFor(bot)] || AI_TUNING.normal;
       const inp = { left:false, right:false, up:false, down:false, light:false, hpunch:false, heavy:false, special:false, belly:false, rage:false, taunt:false };
       const dx = player.x - bot.x;
       const dist = Math.abs(dx);
@@ -5495,6 +5511,8 @@ if (!combos[i]) return;         const c = combos[i], lost = c.hp === null ? 0 : 
       game.netFrozen = false;
       if (window.__pkBoost) setTimeout(() => window.__pkBoost(game.fighters.filter(Boolean).map(f => f.cfg.id)), 0);
       if (game.mode === "ai" && game.cpuRandom) game.p2Char = randomFighterId(game.p1Char);
+      game.waitSeats = {};
+      if (game.endless) { game.endless.round = 1; if (game.mode !== "online") endlessRoll(); }
       if (game.room) game.room.rematch = [];
       game.paused = false;
       const pm = document.getElementById("pauseModal");
@@ -5531,7 +5549,8 @@ setup2v2();
         game.phase = "intro";
         game.phaseTimer = 95;
         updateHudValues(true);
-        const roundLabel = (game.p1Wins === winsNeeded() - 1 && game.p2Wins === winsNeeded() - 1) ? "FINAL ROUND" : `ROUND ${game.round}`;
+        const roundLabel = game.endless ? `ROUND ${game.endless.round} · ${endlessDiff().toUpperCase()}`
+          : (game.p1Wins === winsNeeded() - 1 && game.p2Wins === winsNeeded() - 1) ? "FINAL ROUND" : `ROUND ${game.round}`;
         showBanner(roundLabel, 900);
         announceVoice(roundLabel, 0.8, 0.96);
       }
@@ -5553,7 +5572,8 @@ function setup2v2() {
     game.fighters.push(new Fighter(2, pick(game.room.slots[2].char), 150, 1), new Fighter(3, pick(game.room.slots[3].char), W-150, -1));
     return;
   }
-  const a = pick(document.getElementById("sel2a").value, "a"), b = pick(document.getElementById("sel2b").value, "b");
+  const en = !!game.endless;   // endless: partner / enemy bots are always random
+  const a = pick(en ? "" : document.getElementById("sel2a").value, "a"), b = pick(en ? "" : document.getElementById("sel2b").value, "b");
   const coop = game.mode === "local";
   if (coop) game.fighters[1] = new Fighter(1, a, W-260, -1);
   game.fighters.push(new Fighter(2, coop ? pick(game.p2Char) : a, 150, 1), new Fighter(3, b, W-150, -1));
@@ -5562,7 +5582,7 @@ const foesOf = f => game.fighters.filter(o => o.slot%2 !== f.slot%2 && o.hp > 0)
 const nearest = (f, l) => l.reduce((a,o) => Math.abs(o.x-f.x) < Math.abs(a.x-f.x) ? o : a, l[0]);
 function ai2v2(bot) {
   if (game.mode === "watch") bot._aiDiff = bot.slot%2 ? game.watchDiff2 : game.watchDiff1;
-  const d = (game.mode === "watch" && bot._aiDiff) || game.aiDiff || "normal";
+  const d = aiDiffFor(bot) || "normal";
   const foes = foesOf(bot), ally = game.fighters.find(o => o !== bot && o.slot%2 === bot.slot%2 && o.hp > 0);
   if (!foes.length) return {};   // whole other team is down (round is ending)
   let t = nearest(bot, foes);
@@ -5584,7 +5604,9 @@ function step2v2() {
     if (game.mode === "online") {
       if (f.slot === game.mySlot) return readP1Input();
       const seat = game.room && game.room.slots[f.slot];
-      return seat && seat.kind === "human" ? netTakeInput(f.slot) : ai2v2(f);
+      if (seat && seat.kind === "human") return netTakeInput(f.slot);
+      f._aiDiffForce = (seat && seat.diff) || null;   // CPU that replaced a player plays at Normal
+      return ai2v2(f);
     }
     if (game.mode !== "watch") {
       if (f.slot === 0) return readP1Input();
@@ -5651,7 +5673,7 @@ function draw2v2Bars() {
 (function () {
   const list = document.getElementById("mgList");
   const mgDiff = document.getElementById("mgDiff"); if (mgDiff) mgDiff.remove();   // CPU level is chosen on the select screen now
-  list.addEventListener("click", () => { game.team2 = false; }, true);
+  list.addEventListener("click", () => { game.team2 = false; game.endless = null; }, true);
   [["btnModeWatch","2v2 Watch","ดู AI สู้กัน 2v2"],["btnModeLocal","2v2 Co-op","2 คน ช่วยกันเจอบอท"],["btnModeAI","2v2 Solo","1 คน+บอท เจอบอท 2"],["btnModeOnline","2v2 Online","Team up with friends online"]].forEach(([id,n,th]) => {
     const o = document.getElementById(id), b = document.createElement("button");
     b.type = "button"; b.className = "mg-item"; b.innerHTML = n + '<span class="th">' + th + "</span>";
@@ -5664,7 +5686,7 @@ function draw2v2Bars() {
   bar.innerHTML = '<label>2v2 ตัวเสริม A <select id="sel2a">'+opts+'</select></label><label>B <select id="sel2b">'+opts+"</select></label>";
   document.body.appendChild(bar);
   setInterval(() => {
-    bar.style.display = game.team2 && game.screen === "select" && game.mode !== "online" ? "flex" : "none";
+    bar.style.display = game.team2 && game.screen === "select" && game.mode !== "online" && !game.endless ? "flex" : "none";
   }, 200);
 })();
     function boxesOverlap(a, b) {
@@ -5683,6 +5705,7 @@ function draw2v2Bars() {
         guestAdvance();
         return;
       }
+      if (isHost() && hostWaitTick()) return;   // a player dropped: freeze the fight for up to 60 s
 
       if (game.hitstop > 0) {
         game.hitstop--;
@@ -5720,7 +5743,8 @@ game.fighters.forEach(f => f.animTime += 1/60);
 game.fighters.forEach(f => { f.applyPhysics(); f.animTime += 1/60; });
 
         if (game.phaseTimer <= 0) {
-          if (game.p1Wins >= winsNeeded() || game.p2Wins >= winsNeeded()) {
+          if (game.endless) endlessNext();
+          else if (game.p1Wins >= winsNeeded() || game.p2Wins >= winsNeeded()) {
             game.phase = "matchEnd";
             openResultScreen();
           } else {
@@ -5761,7 +5785,11 @@ if (game.team2) step2v2(); else {
       if (game.mode === "training") inp2 = computeTrainingDummyInput(p2, p1);
       else if (game.mode === "ai") inp2 = computeAIInput(p2, p1);
       else if (game.mode === "local") inp2 = readP2LocalInput();
-      else inp2 = netTakeInput(1);
+      else {
+        const s1 = game.room && game.room.slots[1];
+        if (s1 && s1.kind === "cpu") { p2._aiDiffForce = s1.diff || "normal"; inp2 = computeAIInput(p2, p1); }   // opponent never came back
+        else inp2 = netTakeInput(1);
+      }
 
       // Clear one-shot remote button presses after consuming
       if (game.mode === "online") {
@@ -5861,6 +5889,7 @@ const [p1, p2] = [0,1].map(t => game.fighters.find(f => f.slot%2===t && f.hp>0) 
 
       let winner = -1;
 const hpT=t=>game.fighters.filter(f=>f.slot%2===t).reduce((a,f)=>a+Math.max(0,f.hp),0); if (hpT(0)>hpT(1)) winner=0; else if (hpT(1)>hpT(0)) winner=1;
+      game.lastWinner = winner;
 
 
       if ((winner === 0 && p1.cfg.id === "doom") || (winner === 1 && p2.cfg.id === "doom")) setTimeout(() => doomVoice("victory"), 900);
@@ -5879,7 +5908,8 @@ const hpT=t=>game.fighters.filter(f=>f.slot%2===t).reduce((a,f)=>a+Math.max(0,f.
               announceVoice("PERFECT!", 0.9, 0.96);
               showBanner("PERFECT!", 1100);
             } else {
-              const winText = game.team2 ? (winner === 0 ? "BLUE TEAM WINS!" : winner === 1 ? "RED TEAM WINS!" : "DRAW")
+              const winText = game.endless ? (winner === 0 ? "ROUND CLEAR!" : "GAME OVER")
+                : game.team2 ? (winner === 0 ? "BLUE TEAM WINS!" : winner === 1 ? "RED TEAM WINS!" : "DRAW")
                 : winner === 0 ? (game.mode === "ai" ? "YOU WIN!" : "P1 WINS!") : (winner === 1 ? (game.mode === "ai" ? "CPU WINS!" : "P2 WINS!") : "DRAW");
               showBanner(winText, 1100);
             }
@@ -5964,9 +5994,17 @@ const hpT=t=>game.fighters.filter(f=>f.slot%2===t).reduce((a,f)=>a+Math.max(0,f.
       const rp = document.getElementById("resultPortrait");
       rp.src = portraitOf(p1Won ? game.p1Char : game.p2Char);
       rp.style.filter = p1Won ? "none" : "hue-rotate(155deg) saturate(1.15)";
+      if (game.endless) {
+        const E = game.endless, cleared = Math.max(0, E.round - 1), key = "omni_endlessBest_" + E.kind;
+        let best = cleared;
+        try { best = Math.max(cleared, +localStorage.getItem(key) || 0); localStorage.setItem(key, String(best)); } catch (_) {}
+        document.getElementById("resultWinnerText").textContent = `ENDLESS OVER · ROUND ${E.round}`;
+        document.getElementById("resultScoreText").textContent = `Rounds cleared: ${cleared} · Best: ${best}` + (cleared >= best && cleared > 0 ? " 🏆 NEW RECORD!" : "");
+        rp.src = portraitOf(game.p1Char); rp.style.filter = "none";
+      }
       renderRematchUI();
       showScreen("result");
-      if (isHost()) netSend({ type: "matchEnd", p1Wins: game.p1Wins, p2Wins: game.p2Wins });
+      if (isHost()) netSend({ type: "matchEnd", p1Wins: game.p1Wins, p2Wins: game.p2Wins, er: game.endless ? game.endless.round : 0 });
     }
 
     /* =========================================================================
@@ -5982,6 +6020,8 @@ const hpT=t=>game.fighters.filter(f=>f.slot%2===t).reduce((a,f)=>a+Math.max(0,f.
       if (game.mode === "training") document.getElementById("hudP2Name").textContent = n2 + " (DUMMY)";
       else document.getElementById("hudP2Name").textContent = game.mode === "watch" ? `${n2} (AI · ${(game.watchDiff2||"normal").toUpperCase()})` : game.mode === "ai" ? `${n2} (CPU · ${game.aiDiff.toUpperCase()})` : n2 + " (P2)";
       document.getElementById("p2StripHint").style.display = game.mode === "local" ? "inline" : "none";
+      ["p1Orbs", "p2Orbs"].forEach(id => { const o = document.getElementById(id); if (o) o.style.visibility = game.endless ? "hidden" : ""; });
+      if (game.endless) document.getElementById("hudP2Name").textContent = `${n2} · ROUND ${game.endless.round} · ${endlessDiff().toUpperCase()}`;
     }
 
     const hudCache = {};
@@ -6644,8 +6684,23 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       }
     }
 
-    function cleanupPeer() {
+    // every tab has its own id, so a player who reloads or loses connection gets their seat back
+    let NET_CID = "";
+    try { NET_CID = sessionStorage.getItem("omni_cid") || ""; } catch (_) {}
+    if (!NET_CID) { NET_CID = Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem("omni_cid", NET_CID); } catch (_) {} }
+    game.waitSeats = {};
+
+    function netRememberRoom(code) { try { localStorage.setItem("omni_lastRoom", JSON.stringify({ code, cid: NET_CID, t: Date.now() })); } catch (_) {} }
+    function netForgetRoom() { try { localStorage.removeItem("omni_lastRoom"); } catch (_) {} }
+    function netLastRoom() {
+      try { const i = JSON.parse(localStorage.getItem("omni_lastRoom") || "null"); return i && Date.now() - i.t < 15 * 60000 ? i : null; } catch (_) { return null; }
+    }
+
+    function cleanupPeer(keepRoom) {
       const conn = game.conn, guests = [...game.guests.values()], peer = game.peer;
+      // tell the others this was on purpose (no 60 s wait for someone who left)
+      try { if (conn && conn.open) conn.send({ type: "bye" }); } catch (_) {}
+      guests.forEach(g => { try { if (g.conn.open) g.conn.send({ type: "bye" }); } catch (_) {} });
       game.conn = null;
       game.peer = null;
       game.onlineRole = null;
@@ -6653,10 +6708,133 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       game.guests.clear();
       game.remoteInputs = {};
       game.netFrozen = false;
-      try { if (conn) conn.close(); } catch (_) {}
-      guests.forEach(g => { try { g.conn.close(); } catch (_) {} });
-      try { if (peer) peer.destroy(); } catch (_) {}
+      game.waitSeats = {};
+      netReconnect.stop();
+      netWaitUI(null);
+      if (!keepRoom) netForgetRoom();
+      const close = () => {
+        try { if (conn) conn.close(); } catch (_) {}
+        guests.forEach(g => { try { g.conn.close(); } catch (_) {} });
+        try { if (peer) peer.destroy(); } catch (_) {}
+      };
+      if (conn || guests.length) setTimeout(close, 200); else close();
     }
+
+    // "Waiting for reconnection" overlay (everyone still connected) / "Connection lost" (the player who dropped)
+    function netWaitUI(info) {
+      let el = document.getElementById("netWait");
+      if (!info) { if (el) el.style.display = "none"; return; }
+      if (!el) { el = document.createElement("div"); el.id = "netWait"; document.body.appendChild(el); }
+      el.style.display = "flex";
+      const html = info.self
+        ? `CONNECTION LOST<div class="cd">${info.left}</div><small>Reconnecting to the room... (การเชื่อมต่อหลุด กำลังเชื่อมต่อใหม่)</small>`
+        : `WAITING FOR RECONNECTION...<div class="cd">${info.left}</div><small>${info.who} disconnected. If they don't come back in time, a CPU (Normal) takes over.</small>`;
+      if (el.__h !== html) { el.innerHTML = html; el.__h = html; }
+    }
+
+    // guest: keep trying to get back into the room for 60 s
+    const netReconnect = {
+      timer: null, retry: null, deadline: 0, code: "",
+      active() { return !!this.timer; },
+      stop() { clearInterval(this.timer); clearInterval(this.retry); this.timer = this.retry = null; },
+      start(code) {
+        this.stop(); this.code = code; this.deadline = Date.now() + 60000;
+        game.netFrozen = true;
+        this.timer = setInterval(() => this.tick(), 250); this.tick();
+        this.retry = setInterval(() => this.attempt(), 4000); this.attempt();
+      },
+      tick() {
+        const left = Math.ceil((this.deadline - Date.now()) / 1000);
+        if (left <= 0) {
+          this.stop(); cleanupPeer();
+          setLobbyStatus("Could not reconnect to the room. (เชื่อมต่อกลับไม่สำเร็จ)", "err");
+          showScreen("lobby");
+          return;
+        }
+        netWaitUI({ self: true, left });
+      },
+      attempt() {
+        const c = game.conn;
+        if (c && (c.open || Date.now() - (c._t || 0) < 6000)) return;   // connected, or still trying
+        joinRoom(this.code, true);
+      }
+    };
+
+    function joinRoom(code, rejoin) {
+      if (typeof window.Peer === "undefined") {
+        setLobbyStatus("ไม่สามารถโหลด PeerJS CDN ได้ กรุณาตรวจสอบอินเทอร์เน็ต", "err");
+        return;
+      }
+      if (!rejoin) cleanupPeer(true);
+      game.mode = "online";
+      game.roomCode = code;
+      const go = (peer) => {
+        const conn = peer.connect(ROOM_PREFIX + code, Object.assign({ metadata: { cid: NET_CID } }, NET_OPTS));
+        conn._t = Date.now();
+        attachGuest(conn);
+      };
+      if (rejoin && game.peer && game.peer.open && !game.peer.disconnected && !game.peer.destroyed) { go(game.peer); return; }
+      if (game.peer) { try { game.peer.destroy(); } catch (_) {} }
+      const peer = new window.Peer();
+      game.peer = peer;
+      peer.on("open", () => { if (game.peer === peer) go(peer); });
+      peer.on("error", (err) => {
+        if (game.peer !== peer || netReconnect.active()) return;
+        setLobbyStatus("เชื่อมต่อไม่สำเร็จ: " + (err.type || err.message), "err");
+      });
+    }
+
+    // "Quick Rejoin" button (top-left) for a player who dropped out of a room
+    function updateQuickJoin() {
+      const info = netLastRoom();
+      const show = !!info && !game.conn && game.onlineRole !== "host" && (game.screen === "menu" || game.screen === "lobby");
+      let b = document.getElementById("quickJoin");
+      if (!b) {
+        if (!show) return;
+        b = document.createElement("button");
+        b.id = "quickJoin"; b.type = "button";
+        b.addEventListener("click", () => {
+          const i = netLastRoom();
+          if (!i) return;
+          initAudio();
+          if (i.cid) { NET_CID = i.cid; try { sessionStorage.setItem("omni_cid", NET_CID); } catch (_) {} }
+          document.getElementById("joinCodeInput").value = i.code;
+          if (game.screen !== "lobby") showScreen("lobby");
+          setLobbyStatus(`Rejoining room ${i.code}... (กำลังกลับเข้าห้อง)`);
+          joinRoom(i.code, false);
+        });
+        document.body.appendChild(b);
+      }
+      b.style.display = show ? "" : "none";
+      if (show) { const t = `⚡ QUICK REJOIN · ${info.code}`; if (b.textContent !== t) b.textContent = t; }
+    }
+    setInterval(updateQuickJoin, 700);
+
+    // host: freeze while seats are waiting; after 60 s a CPU (Normal) takes the seat
+    function hostWaitTick() {
+      const ws = game.waitSeats, now = Date.now();
+      let slots = Object.keys(ws).map(Number);
+      if (!slots.length) return false;
+      for (const k of slots) if (now >= ws[k]) {
+        delete ws[k];
+        const old = game.room.slots[k];
+        game.room.slots[k] = { kind: "cpu", id: null, cid: old.cid, char: old.char, ready: true, rnd: false, diff: "normal" };
+        hostPushRoom();
+        showBanner(`CPU (NORMAL) TAKES OVER P${k + 1}`, 1600);
+      }
+      slots = Object.keys(ws).map(Number);
+      game._waitTick = (game._waitTick || 0) + 1;
+      if (!slots.length || game._waitTick % 15 === 0) hostWaitBroadcast();
+      return slots.length > 0;
+    }
+    function hostWaitBroadcast() {
+      const ws = game.waitSeats, slots = Object.keys(ws).map(Number);
+      const left = slots.length ? Math.max(...slots.map(k => Math.ceil((ws[k] - Date.now()) / 1000))) : 0;
+      const who = slots.map(k => `P${k + 1} (${charOf(game.room.slots[k].char).name})`).join(", ");
+      netSend({ type: "wait", left, who });
+      netWaitUI(left > 0 ? { left, who } : null);
+    }
+    window.addEventListener("pagehide", () => { if (isHost()) netSend({ type: "bye" }); });   // a host can't come back
 
     function setRoomType(t) {
       game.roomType = t === "2v2" ? "2v2" : "1v1";
@@ -6668,7 +6846,7 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       const lc = document.getElementById("lobbyCpuRow");
       if (lc) lc.style.display = game.roomType === "2v2" ? "" : "none";
       // room already open and nobody joined yet -> just switch its type
-      if (isHost() && game.room && game.guests.size === 0) newRoom(game.roomType);
+      if (isHost() && game.room && game.guests.size === 0 && !game.room.endless) newRoom(game.roomType);
     }
 
     function newRoom(type) {
@@ -6704,6 +6882,8 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       if (typeof msg.hpMult === "number") game.hpMult = msg.hpMult;
       if (typeof msg.timeLimit === "number") game.timeLimit = msg.timeLimit;
       if (msg.aiDiff) { game.aiDiff = msg.aiDiff; setAiDiffUI(); }
+      if (game.room.endless) game.endless = game.endless || { kind: "online", round: 1 };
+      else game.endless = null;
       const me = game.peer ? game.room.slots.findIndex(s => s.id === game.peer.id) : -1;
       if (me >= 0) game.mySlot = me;
       syncLocalFromRoom();
@@ -6719,18 +6899,38 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       conn.on("open", () => {
         const R = game.room;
         if (!R || !isHost()) { try { conn.close(); } catch (_) {} return; }
-        const busy = game.screen === "battle" || game.screen === "result";
-        const slot = (R.type === "2v2" ? [2, 1, 3] : [1]).find(k => R.slots[k].kind === "cpu");
-        if (busy || slot === undefined) {
-          try { conn.send({ type: "full", why: busy ? "busy" : "full" }); } catch (_) {}
-          setTimeout(() => { try { conn.close(); } catch (_) {} }, 600);
-          return;
+        const cid = conn.metadata && conn.metadata.cid;
+        let slot = cid ? R.slots.findIndex((s, i) => i > 0 && s.cid === cid) : -1;
+        const rejoin = slot > 0;
+        if (rejoin) {
+          for (const [pid, g] of game.guests) if (g.slot === slot) game.guests.delete(pid);   // forget the dead link
+        } else {
+          const busy = game.screen === "battle" || game.screen === "result";
+          slot = (R.endless ? [2] : R.type === "2v2" ? [2, 1, 3] : [1]).find(k => R.slots[k].kind === "cpu");
+          if (busy || slot === undefined) {
+            try { conn.send({ type: "full", why: busy ? "busy" : "full" }); } catch (_) {}
+            setTimeout(() => { try { conn.close(); } catch (_) {} }, 600);
+            return;
+          }
         }
-        R.slots[slot] = { kind: "human", id: conn.peer, char: "teakub", ready: false };
+        const old = R.slots[slot];
+        R.slots[slot] = { kind: "human", id: conn.peer, cid, char: rejoin ? old.char : "teakub", ready: rejoin };
         game.guests.set(conn.peer, { conn, slot });
         delete game.remoteInputs[slot];
-        try { conn.send({ type: "welcome", slot, room: R.type }); } catch (_) {}
+        delete game.waitSeats[slot];
+        try { conn.send({ type: "welcome", slot, room: R.type, rejoin }); } catch (_) {}
+        if (rejoin && game.screen === "battle") {   // straight back into the fight
+          try { conn.send(Object.assign(roomMsg("resume"), { p1Wins: game.p1Wins, p2Wins: game.p2Wins, round: game.round, er: game.endless ? game.endless.round : 0 })); } catch (_) {}
+          hostPushRoom();
+          hostWaitBroadcast();
+          showBanner(`P${slot + 1} RECONNECTED!`, 1300);
+          return;
+        }
         hostPushRoom();
+        if (rejoin && game.screen === "result") {
+          try { conn.send({ type: "matchEnd", p1Wins: game.p1Wins, p2Wins: game.p2Wins, er: game.endless ? game.endless.round : 0 }); } catch (_) {}
+          return;
+        }
         setLobbyStatus(R.type === "2v2" ? `A player joined (${game.guests.size + 1}/4). Going to character select...` : "เชื่อมต่อสำเร็จ! กำลังเข้าสู่หน้าเลือกตัวละคร...", "ok");
         if (game.screen === "select") renderCharSelect();
         else setTimeout(() => { if (isHost() && game.screen === "lobby") showScreen("select"); }, 450);
@@ -6748,9 +6948,21 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       const R = game.room;
       if (!R || !isHost()) return;
       const old = R.slots[g.slot];
-      R.slots[g.slot] = { kind: "cpu", id: null, char: old ? old.char : "teakub", ready: true, rnd: false };
-      R.rematch[g.slot] = false;
       delete game.remoteInputs[g.slot];
+      if (game.screen === "battle" && !conn._bye) {   // connection lost mid-fight: hold the seat for 60 s
+        R.slots[g.slot] = Object.assign({}, old, { kind: "wait", id: null });
+        game.waitSeats[g.slot] = Date.now() + 60000;
+        hostWaitBroadcast();
+        return;
+      }
+      if (game.screen === "battle") {   // left on purpose: CPU (Normal) takes over right away
+        R.slots[g.slot] = { kind: "cpu", id: null, cid: null, char: old.char, ready: true, rnd: false, diff: "normal" };
+        hostPushRoom();
+        showBanner(`P${g.slot + 1} LEFT - CPU TAKES OVER`, 1500);
+        return;
+      }
+      R.slots[g.slot] = { kind: "cpu", id: null, char: old ? old.char : "teakub", ready: true, rnd: !!R.endless && g.slot % 2 === 1 };
+      R.rematch[g.slot] = false;
       if (R.type === "1v1") {
         R.slots[0].ready = false;
         setLobbyStatus("อีกฝ่ายตัดการเชื่อมต่อแล้ว", "err");
@@ -6758,8 +6970,7 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
         return;
       }
       hostPushRoom();
-      if (game.screen === "battle") showBanner(`P${g.slot + 1} LEFT - CPU TAKES OVER`, 1500);
-      else if (game.screen === "select") renderCharSelect();
+      if (game.screen === "select") renderCharSelect();
       else if (game.screen === "result") hostCheckRematch();
     }
 
@@ -6767,6 +6978,7 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       const g = game.guests.get(conn.peer);
       if (!g || g.conn !== conn || !msg || !game.room) return;
       const R = game.room, seat = R.slots[g.slot];
+      if (msg.type === "bye") { conn._bye = true; return; }
       if (msg.type === "in") {
         netRecvInput(g.slot, msg);
       } else if (msg.type === "pick") {
@@ -6854,11 +7066,14 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
     function attachGuest(conn) {
       game.conn = conn;
       game.onlineRole = "guest";
-      conn.on("open", () => { if (conn === game.conn) setLobbyStatus("Connected! Joining the room...", "ok"); });
+      conn.on("open", () => { if (conn === game.conn && !netReconnect.active()) setLobbyStatus("Connected! Joining the room...", "ok"); });
       conn.on("data", (msg) => { if (conn === game.conn) guestOnData(msg); });
       const lost = () => {
         if (conn !== game.conn) return;
-        cleanupPeer();
+        game.conn = null;
+        if (netReconnect.active()) return;   // keep trying until the countdown ends
+        if (game.screen === "battle" && game.roomCode) { netReconnect.start(game.roomCode); return; }
+        cleanupPeer(true);
         setLobbyStatus("อีกฝ่ายตัดการเชื่อมต่อแล้ว", "err");
         if (game.screen !== "menu" && game.screen !== "lobby") showScreen("lobby");
       };
@@ -6873,12 +7088,14 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
           game.mode = "online";
           game.mySlot = msg.slot | 0;
           game.team2 = msg.room === "2v2";
+          netRememberRoom(game.roomCode);
+          if (msg.rejoin) { netReconnect.stop(); netWaitUI(null); game.netFrozen = false; setLobbyStatus("Back in the room!", "ok"); break; }
           setLobbyStatus(msg.room === "2v2" ? `Joined a 2v2 room as ${teamName(game.mySlot)} P${game.mySlot + 1}!` : "เชื่อมต่อสำเร็จ! กำลังเข้าสู่หน้าเลือกตัวละคร...", "ok");
           setTimeout(() => { if (isGuest() && game.screen === "lobby") showScreen("select"); }, 350);
           break;
         case "room":
           applyRoomMsg(msg);
-          if (game.screen === "select") renderCharSelect();
+          if (game.screen === "select" || (game.screen === "lobby" && isGuest())) { if (game.screen === "lobby") showScreen("select"); else renderCharSelect(); }
           break;
         case "full":
           cleanupPeer();
@@ -6888,12 +7105,36 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
           applyRoomMsg(msg);
           startMatch();
           break;
+        case "resume":   // rejoined during a fight
+          applyRoomMsg(msg);
+          startMatch();
+          game.p1Wins = msg.p1Wins; game.p2Wins = msg.p2Wins; game.round = msg.round;
+          if (game.endless && msg.er) game.endless.round = msg.er;
+          updateHudLabels();
+          netWaitUI(null);
+          break;
+        case "eround":   // endless: next round with new random bots
+          applyRoomMsg(msg);
+          if (game.endless) game.endless.round = msg.round;
+          game.round = msg.round;
+          if (game.screen === "battle") { startRound(); updateHudLabels(); }
+          break;
+        case "wait":
+          if (!netReconnect.active()) netWaitUI(msg.left > 0 ? { left: msg.left, who: msg.who } : null);
+          game.netFrozen = msg.left > 0;
+          break;
+        case "bye":
+          cleanupPeer();
+          setLobbyStatus("The host left the room. (Host ออกจากห้องแล้ว)", "err");
+          showScreen("lobby");
+          break;
         case "state":
           if (game.screen === "battle") applyHostState(msg);
           break;
         case "matchEnd":
           game.p1Wins = msg.p1Wins;
           game.p2Wins = msg.p2Wins;
+          if (game.endless && msg.er) game.endless.round = msg.er;
           openResultScreen();
           break;
         case "rematch":
@@ -6991,15 +7232,15 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       const row = (i) => {
         const seat = R.slots[i];
         const rnd = seat.kind === "cpu" && seat.rnd;
-        const pick = host && seat.kind === "cpu"
+        const pick = host && seat.kind === "cpu" && !(R.endless && i % 2 === 1)
           ? `<select data-slot="${i}" title="CPU fighter"><option value=""${rnd ? " selected" : ""}>🎲 Random</option>${rnd ? opts : opts.replace(`value="${seat.char}"`, `value="${seat.char}" selected`)}</select>`
           : `<span class="nt-char">${rnd ? "🎲 Random" : charOf(seat.char).name}</span>`;
         const st = seat.kind === "cpu"
-          ? `<span class="nt-st">CPU · ${(game.aiDiff || "normal").toUpperCase()}</span>`
+          ? `<span class="nt-st">${R.endless && i % 2 === 1 ? "BOT · EASY → EXTREME" : "CPU · " + (game.aiDiff || "normal").toUpperCase()}</span>`
           : `<span class="nt-st${seat.ready ? " ok" : ""}">${seat.ready ? "READY" : "picking..."}</span>`;
         return `<div class="nt-row${i === me ? " me" : ""}"><span class="nt-who">P${i + 1} · ${who(i)}</span>${pick}${st}</div>`;
       };
-      const canSwitch = !host && (me % 2 === 0 ? [1, 3] : [2]).some(k => R.slots[k].kind === "cpu");
+      const canSwitch = !host && !R.endless && (me % 2 === 0 ? [1, 3] : [2]).some(k => R.slots[k].kind === "cpu");
       panel.innerHTML =
         `<div class="nt-team blue"><div class="nt-head">BLUE TEAM</div>${row(0)}${row(2)}</div>` +
         `<div class="nt-team red"><div class="nt-head">RED TEAM</div>${row(1)}${row(3)}</div>` +
@@ -7408,6 +7649,7 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
     document.querySelectorAll("#roomTypeRow .rt-pill").forEach(b => b.addEventListener("click", () => {
       initAudio();
       if (isHost() && game.guests.size) return;   // can't change the type once players are in
+      if (game.endless) return;   // endless online rooms are always 2v2
       setRoomType(b.dataset.rt);
       if (isHost() && game.room) setLobbyStatus(`Room ${game.roomCode} is now ${game.room.type.toUpperCase()}. Waiting for friends to join...`, "ok");
     }));
@@ -7424,13 +7666,14 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       game.mode = "online";
       game.onlineRole = "host";
       newRoom(game.roomType);
+      if (game.endless && game.endless.kind === "online") { game.room.endless = true; game.room.slots.forEach((seat, i) => { if (i % 2 === 1) seat.rnd = true; }); }
       setLobbyStatus(`กำลังสร้างห้อง ${code}...`);
       const peer = new window.Peer(ROOM_PREFIX + code);
       game.peer = peer;
       peer.on("open", () => {
         if (game.peer !== peer) return;
         setLobbyStatus(game.room && game.room.type === "2v2"
-          ? `2v2 room ${code} is ready! Share the code - up to 3 friends can join.`
+          ? (game.room.endless ? `Endless room ${code} is ready! Send the code to 1 friend to team up (or start alone with a CPU partner).` : `2v2 room ${code} is ready! Share the code - up to 3 friends can join.`)
           : `ห้อง ${code} พร้อมแล้ว! รอเพื่อนกรอกรหัสเข้าร่วม...`, "ok");
       });
       peer.on("connection", (conn) => { if (game.peer === peer) hostAccept(conn); else { try { conn.close(); } catch (_) {} } });
@@ -7446,25 +7689,14 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
     });
 
     document.getElementById("btnJoinRoom").addEventListener("click", () => {
-      initAudio(); cleanupPeer(); renderBestOf();
-      if (typeof window.Peer === "undefined") {
-        setLobbyStatus("ไม่สามารถโหลด PeerJS CDN ได้ กรุณาตรวจสอบอินเทอร์เน็ต", "err");
-        return;
-      }
+      initAudio(); renderBestOf();
       const code = document.getElementById("joinCodeInput").value.trim().toUpperCase();
       if (code.length < 4) {
         setLobbyStatus("กรุณากรอกรหัสห้อง 4-6 หลัก", "err");
         return;
       }
       setLobbyStatus(`กำลังเชื่อมต่อเข้าห้อง ${code}...`);
-      game.mode = "online";
-      const peer = new window.Peer();
-      game.peer = peer;
-      peer.on("open", () => {
-        if (game.peer !== peer) return;
-        attachGuest(peer.connect(ROOM_PREFIX + code, NET_OPTS));
-      });
-      peer.on("error", (err) => { if (game.peer === peer) setLobbyStatus("เชื่อมต่อไม่สำเร็จ: " + (err.type || err.message), "err"); });
+      joinRoom(code, false);
     });
 
     document.getElementById("btnLobbyBack").addEventListener("click", () => {
@@ -7526,6 +7758,7 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       renderCpuRow();
       if (game.mode === "online") renderNetSelect();
       else { const p = document.getElementById("netTeams"); if (p) p.style.display = "none"; const b1 = document.querySelector("#screenSelect .fighter-preview.p1 .side-badge"); if (b1) b1.textContent = "PLAYER 1"; document.querySelectorAll("#msHp button, #msTime button").forEach(b => { b.disabled = false; }); }
+      renderEndlessSelect();
     }
 
     function renderCpuRow() {
@@ -7845,7 +8078,7 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       document.getElementById("rsPage").textContent = pages > 1 ? `PAGE ${RS.page + 1} / ${pages}` : "";
       document.getElementById("rsPrev").classList.toggle("off", RS.page === 0);
       document.getElementById("rsNext").classList.toggle("off", RS.page >= pages - 1);
-      const showSide = game.mode === "local" || game.mode === "watch" || game.mode === "ai" || game.mode === "training";
+      const showSide = (game.mode === "local" || game.mode === "watch" || game.mode === "ai" || game.mode === "training") && !(game.endless && game.endless.kind !== "coop");
       document.getElementById("rsSide").style.display = showSide ? "flex" : "none";
       document.querySelectorAll("#rsSide button").forEach(b => b.classList.toggle("on", +b.dataset.s === RS.side));
     }
@@ -7889,6 +8122,108 @@ game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       });
       window.addEventListener("resize", () => { if (game.screen === "select") renderRoster(); });
     })();
+    /* ===== ENDLESS MODE ===== */
+    function endlessDiff() {
+      const r = game.endless ? game.endless.round : 1;
+      return r <= 10 ? "easy" : r <= 20 ? "normal" : r <= 30 ? "hard" : "extreme";
+    }
+    function aiDiffFor(bot) {
+      if (bot._aiDiffForce) return bot._aiDiffForce;
+      if (game.endless && bot.slot % 2 === 1) return endlessDiff();   // enemy bots get tougher every 10 rounds
+      if (game.mode === "watch" && bot._aiDiff) return bot._aiDiff;
+      return game.aiDiff;
+    }
+    function endlessRoll() {   // new random enemy bots (partner stays the same)
+      const r2 = game._rand2 || (game._rand2 = {});
+      if (game.mode === "online") {
+        if (game.room) { [1, 3].forEach(i => { const seat = game.room.slots[i]; if (seat && seat.kind === "cpu") { seat.rnd = true; seat.char = randomFighterId(); } }); syncLocalFromRoom(); }
+        return;
+      }
+      if (game.mode === "ai") { game.p2Char = randomFighterId(); delete r2.b; }
+      if (game.mode === "local") { delete r2.a; delete r2.b; }
+    }
+    function endlessNext() {
+      const E = game.endless;
+      if (game.lastWinner !== 0) { game.phase = "matchEnd"; openResultScreen(); return; }
+      // keep our team's HP: +50% heal, KO'd partner comes back with 50%
+      const keep = {};
+      game.fighters.forEach(f => { if (f && f.slot % 2 === 0) keep[f.slot] = { hp: f.hp, meter: f.meter }; });
+      E.round++;
+      game.round = E.round;
+      endlessRoll();
+      startRound();
+      game.fighters.forEach(f => {
+        const k = f && keep[f.slot];
+        if (!k) return;
+        f.hp = k.hp <= 0 ? f.maxHp * 0.5 : Math.min(f.maxHp, k.hp + f.maxHp * 0.5);
+        f.meter = k.meter;
+      });
+      updateHudLabels();
+      updateHudValues(true);
+      if (isHost()) netSend(Object.assign(roomMsg("eround"), { round: E.round }));
+    }
+    function renderEndlessSelect() {
+      if (!game.endless) return;
+      const k = game.endless.kind;
+      const names = { solo: "1 PLAYER", ai: "2 PLAYERS · AI PARTNER", coop: "2 PLAYERS · CO-OP", online: "2 PLAYERS · ONLINE" };
+      let best = 0; try { best = +localStorage.getItem("omni_endlessBest_" + k) || 0; } catch (_) {}
+      document.getElementById("csModeBadge").textContent = `ENDLESS · ${names[k] || ""}` + (best ? ` · BEST ${best}` : "");
+      if (k !== "coop" && k !== "online") {
+        document.getElementById("csP2Name").textContent = "🎲 RANDOM BOTS";
+        const l = document.getElementById("csP2Label"); if (l) l.textContent = "EASY → EXTREME (every 10 rounds)";
+      }
+      const row = document.getElementById("cpuRow");
+      if (row) {
+        row.style.display = k === "ai" ? "flex" : "none";   // only the AI partner uses the CPU level
+        const rb = document.getElementById("cpuRandBtn"); if (rb) rb.style.display = "none";
+      }
+    }
+    (function () {
+      const modal = document.createElement("div");
+      modal.id = "endlessModal";
+      modal.innerHTML = `<div class="em-card"><h2>ENDLESS</h2><p>Random bots every round · win = heal 50% · bots get harder every 10 rounds</p><div class="em-btns" id="emBtns"></div></div>`;
+      document.body.appendChild(modal);
+      const btns = modal.querySelector("#emBtns");
+      const page = (list) => {
+        btns.innerHTML = "";
+        list.forEach(([label, sub, fn, cls]) => {
+          const b = document.createElement("button"); b.type = "button"; if (cls) b.className = cls;
+          b.innerHTML = label + (sub ? `<small>${sub}</small>` : "");
+          b.addEventListener("click", () => { initAudio(); fn(); });
+          btns.appendChild(b);
+        });
+      };
+      const close = () => modal.classList.remove("open");
+      const go = (kind, mode, team2) => {
+        close(); cleanupPeer();
+        game.mode = mode; game.team2 = team2; game.endless = { kind, round: 1 };
+        RS.side = 1;
+        game.p1Ready = false; game.p2Ready = mode === "ai";
+        showScreen("select");
+      };
+      const first = () => page([
+        ["👤 1 PLAYER", "You vs 1 random bot each round", () => go("solo", "ai", false)],
+        ["👥 2 PLAYERS", "Team of 2 vs 2 random bots each round", second],
+        ["Back", "", close, "em-back"]
+      ]);
+      const second = () => page([
+        ["🤖 With AI partner", "You + a CPU teammate", () => go("ai", "ai", true)],
+        ["🎮 Co-op (same device)", "2 players on this device", () => go("coop", "local", true)],
+        ["🌐 Online", "Creates a room - send the code to your friend", () => {
+          close(); cleanupPeer();
+          game.mode = "online"; game.team2 = true; game.endless = { kind: "online", round: 1 };
+          setRoomType("2v2");
+          document.getElementById("hostRoomCode").textContent = "-----";
+          showScreen("lobby");
+          document.getElementById("btnCreateRoom").click();
+        }],
+        ["Back", "", first, "em-back"]
+      ]);
+      document.getElementById("btnModeEndless").addEventListener("click", () => { initAudio(); first(); modal.classList.add("open"); });
+      modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+      window.addEventListener("keydown", (e) => { if (e.code === "Escape" && modal.classList.contains("open")) close(); });
+    })();
+
     /* ===== Watch mode + Language (EN default) ===== */
     (function () {
       game.watchDiff1 = game.watchDiff1 || "normal"; game.watchDiff2 = game.watchDiff2 || "hard";
