@@ -2782,7 +2782,7 @@ body.tag-mode .tag-btn{display:flex!important}
         stats: Object.assign({}, R.stats, { maxHp: 108, walkSpeed: 4.6, jumpVel: -16.4 }),
         moves: Object.assign({}, R.moves, {
           special: { startup: 18, active: 8, recovery: 22, damage: 14, knockback: 13, hitstun: 22, meterCost: 30, gum: true, hb: { x: 110, y: -150, w: 160, h: 60 } },
-          belly:   { startup: 12, active: 30, recovery: 16, damage: 4, knockback: 3, hitstun: 14, meterCost: 35, gum: true, every: 6 },  // 5 hits = 20
+          belly:   { startup: 12, active: 30, recovery: 16, damage: 5, knockback: 3, hitstun: 14, meterCost: 35, gum: true, every: 6 },  // 5 hits = 25
           rage:    { startup: 48, active: 4, recovery: 12, damage: 0, knockback: 0, hitstun: 0, meterCost: 70, g5Ult: true, ultTier: 0 }   // //AWAKEN
         })
       }));
@@ -2805,6 +2805,7 @@ body.tag-mode .tag-btn{display:flex!important}
       const B = f.baseCfg, moves = {};
       Object.keys(B.moves).forEach(k => { moves[k] = Object.assign({}, B.moves[k], { damage: Math.round((B.moves[k].damage || 0) * 1.3) }); });
       moves.rage.meterCost = 999;
+      moves.belly.damage = 6;   // Gatling: 5 hits = 30 (x1.3 would round up to 7)
       moves.special.hb = { x: 160, y: -175, w: 260, h: 110 };
       f.cfg = Object.assign({}, B, { g5: true, moves, stats: Object.assign({}, B.stats, { walkSpeed: B.stats.walkSpeed * 1.5, jumpVel: B.stats.jumpVel * Math.sqrt(1.5) }) });
       f.g5 = G5_FRAMES;
@@ -5996,7 +5997,7 @@ body.tag-mode .tag-btn{display:flex!important}
         cpunch: nwMv("cpunch", { damage: 8, hb: { x: 30, y: -240, w: 104, h: 190 } }),
         ckick: nwMv("ckick", { damage: 10, hb: nwHb("ckick", 10, 26) }),
         special: { startup: 14, active: 1, recovery: 15, damage: 10, knockback: 9, hitstun: 20, meterCost: 30, leo: true, fRed: true },
-        belly: { startup: 16, active: 28, recovery: 18, damage: 4, knockback: 3, hitstun: 16, meterCost: 40, leo: true, fBlue: true },
+        belly: { startup: 16, active: 28, recovery: 18, damage: 5, knockback: 3, hitstun: 16, meterCost: 40, leo: true, fBlue: true },
         fire: { startup: 20, active: 30, recovery: 18, damage: 11, knockback: 6, hitstun: 32, meterCost: 45, leo: true, fChess: true },
         rage: { startup: 40, active: 60, recovery: 22, damage: 22, knockback: 18, hitstun: 40, meterCost: 100, leo: true, fCurtain: true, ultTier: 3 }
       })
@@ -6283,8 +6284,7 @@ body.tag-mode .tag-btn{display:flex!important}
             foes.forEach(o => {
               if (!(Math.abs(o.x - p.x) < 62 && o.y > GROUND_Y - 200)) return;
               const dmg = p.damage + (p.last ? 4 : 0);
-              if (glGuard(o, p.facing)) { o.hp = Math.max(1, o.hp - Math.max(1, Math.round(dmg * 0.8 * (f ? nwAtkMul(f) : 1)))); o.regenDelay = 75; o.hitstun = Math.max(o.hitstun || 0, 8); spawnVfx("vfx_shield", o.x, o.y - 110, 12, 1.2, -p.facing); playSfx("block"); return; }
-              if (hit(o, dmg, p.last ? 8 : p.knockback, p.hitstun) && p.last) o._krFrost = 60;
+              if (hit(o, dmg, p.last ? 8 : p.knockback, p.hitstun, { pierce: true }) && p.last) o._krFrost = 60;   // unblockable
             });
           }
         }
@@ -6778,7 +6778,7 @@ body.tag-mode .tag-btn{display:flex!important}
       moves: [["special", "Rinne Lotus", "จักรบัวทองลอยช้า ๆ โดน 3 ครั้ง ครั้งสุดท้ายบานระเบิด · เผากระสุนศัตรูที่ชน"], ["belly", "Inferno Palm", "ผลักฝ่ามือปล่อยไฟระยะกลาง รัว 5 ครั้ง ครั้งสุดท้ายกระเด็น"],
       ["fire", "Sixth Heaven Aura", "อมตะช่วงต้น ระเบิดรัศมีรอบตัวทั้งสองฝั่ง ใช้สวนคนบุกประชิด"], ["rage", "Tenma · Paranirmita-Vasavartin", "เปิดมณฑลบัว เสาแสงสวรรค์ตกใส่ตำแหน่งศัตรู รัว 7 ครั้ง (อมตะ) · กันได้แต่ยังเจ็บ · พังฉากระดับ 3"]] };
     ML.feath = { diff: 7, style: "สายยิงไกล · ผู้ประพันธ์ · เขียนความจริงใหม่", passive: "Observer's Exit: กันการโจมตีได้ = สลายเป็นกระดาษ วาร์ปไปโผล่ด้านหลังศัตรู (คูลดาวน์ 4 วิ)",
-      moves: [["special", "Red Truth", "ปากกาขนนกเขียนอักษรสีแดงกลางอากาศ แล้วตวัดคลื่นสีแดง ลบกระสุนศัตรูที่ชน"], ["belly", "Blue Truth: Crystal Lances", "หอกคริสตัลสีฟ้า 4 เล่มพุ่งลงทแยงหน้าเธอ ถึงกันไว้ก็ยังเข้า 80% เล่มสุดท้ายทำให้ช้า"],
+      moves: [["special", "Red Truth", "ปากกาขนนกเขียนอักษรสีแดงกลางอากาศ แล้วตวัดคลื่นสีแดง ลบกระสุนศัตรูที่ชน"], ["belly", "Blue Truth: Crystal Lances", "หอกคริสตัลสีฟ้า 4 เล่มพุ่งลงทแยงหน้าเธอ กันไม่ได้ เข้าเต็มทุกเล่ม เล่มสุดท้ายแรงกว่าและทำให้ช้า"],
       ["fire", "Checkmate", "หมายตำแหน่งศัตรู แล้วตัวคิงหมากรุกทองระเบิดขึ้นจากพื้น (กันไม่ได้ ต้องเดินหนี) ลอยกระเด็น"], ["rage", "The Author's Rewrite: Final Curtain", "ม่านปิด นาฬิกาหยุดเวลาศัตรู (กันไม่ได้) แล้วหนังสือแห่งโชคชะตาทุบ + Red X · พังฉากระดับ 3"]] };
     const ML_BTN = { special: "1", belly: "2", fire: "↓+2", rage: "3" };
     function mlKey(code) {
