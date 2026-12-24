@@ -1492,6 +1492,267 @@
       #screenSelect .cs-actions .btn { padding: 8px 12px; }
     }
   </style>
+<style>
+/* 🏆 OMNI CUP (tournament) */
+#screenTour{justify-content:flex-start;padding:14px 10px 26px}
+#trBody{width:100%;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:10px;color:#fff}
+.tr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-right:92px}
+.tr-logo{font:900 italic clamp(26px,4.2vw,42px)/1 var(--font);letter-spacing:.06em;background:linear-gradient(180deg,#fde047,#f97316 60%,#dc2626);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tr-logo small{display:block;margin-top:5px;font:800 12px var(--font);letter-spacing:.12em;-webkit-text-fill-color:#cbd5e1;color:#cbd5e1}
+.tr-code{font:800 14px var(--font);letter-spacing:.1em;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.55);border:1px solid #fde047;padding:6px 10px}
+.tr-code b{color:#fde047;font-size:20px;letter-spacing:.2em}
+.tr-code .btn{padding:4px 10px;font-size:11px}
+.tr-card{background:rgba(8,12,26,.84);border:1px solid rgba(255,255,255,.14);padding:12px 14px}
+.tr-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0}
+.tr-row>span:first-child{min-width:128px;font:800 12px var(--font);color:#fde68a;letter-spacing:.1em}
+.tr-note{font-size:12px;color:#94a3b8;margin-top:6px}
+.tr-h{font:800 13px var(--font);letter-spacing:.08em;color:#fde68a;margin:2px 0 8px}
+.tr-h b{color:#fff}
+.tr-net{float:right;color:#4ade80;font-size:11px}
+.tr-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;max-height:250px;overflow:auto;padding:2px}
+.tr-ch{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;background:#0f172a;border:1px solid #334155;color:#fff;cursor:pointer;font:700 10px var(--font)}
+.tr-ch img,.tr-ch i{width:54px;height:54px;object-fit:cover;object-position:top;font-style:normal;font-size:30px;display:flex;align-items:center;justify-content:center}
+.tr-ch span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr-ch:hover:not(:disabled){border-color:#38bdf8}
+.tr-ch.on{border-color:#fde047;box-shadow:0 0 0 2px #fde047 inset;background:#2a2108}
+.tr-ch:disabled{opacity:.25;filter:grayscale(1);cursor:not-allowed}
+.tr-pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.tr-pr{display:flex;align-items:center;gap:8px;background:#0f172a;border:1px solid #334155;padding:5px 8px;font-size:12px}
+.tr-pr.me{border-color:#38bdf8}
+.tr-pr b{font:800 12px var(--font)}
+.tr-pr span{margin-left:auto;color:#94a3b8;font-size:11px}
+.tr-act{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px}
+.tr-wait{text-align:center;color:#fde68a;font:800 13px var(--font);letter-spacing:.06em;margin:8px 0}
+.tr-st{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;justify-content:space-between;padding:10px 14px}
+.tr-st .tr-info{flex:1 1 200px;min-width:0}
+.tr-st .tr-act{margin:0}
+.tr-st .tr-wait{text-align:left;margin:4px 0 0}
+.tr-st .tr-big{width:60px;height:60px;font-size:26px}
+.tr-pk{flex:1 0 100%}
+.tr-pk .tr-pick{max-height:160px;grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}
+.tr-pk .tr-ch img,.tr-pk .tr-ch i{width:46px;height:46px;font-size:26px}
+.tr-done{justify-content:flex-start}
+.tr-done .tr-champ{flex-direction:row;align-items:center;gap:10px;padding:0}
+.tr-last{font:800 14px var(--font);margin-top:4px;color:#e2e8f0}
+.tr-vs{display:flex;align-items:center;justify-content:center;gap:12px}
+.tr-vs .side{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:96px;max-width:150px;text-align:center}
+.tr-vs .side b{font:900 italic 16px var(--font);letter-spacing:.05em}
+.tr-vs .side span{font-size:11px;color:#94a3b8}
+.tr-vs .side.me b{color:#7dd3fc}
+.tr-vs .vs{font:900 italic 34px var(--font);color:#f97316;text-shadow:0 0 14px rgba(249,115,22,.7)}
+.tr-big{width:86px;height:86px;object-fit:cover;object-position:top;border:2px solid #475569;background:#1e293b;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:34px;color:#64748b}
+.tr-champ{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0}
+.tr-st.tr-done .tr-big{width:110px;height:110px;border-color:#fde047;box-shadow:0 0 30px rgba(253,224,71,.55)}
+.tr-cupi{font-size:46px;line-height:1;animation:trBob 1.6s ease-in-out infinite}
+.tr-cn{font:900 italic 28px var(--font);color:#fde047;letter-spacing:.06em}
+.tr-fin{font:800 14px var(--font);color:#e2e8f0}
+.tr-br{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;align-items:stretch;background:rgba(8,12,26,.7);border:1px solid rgba(255,255,255,.1)}
+.tr-col{display:flex;flex-direction:column;flex:1 0 124px;min-width:124px}
+.tr-chd{text-align:center;font:800 11px var(--font);letter-spacing:.12em;color:#fde68a;padding:6px 0 4px}
+.tr-ms{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:6px}
+.tr-m{background:rgba(15,23,42,.95);border:1px solid #334155;border-left:3px solid #475569}
+.tr-m.done{border-left-color:#64748b}
+.tr-m.mine{border-left-color:#38bdf8}
+.tr-m.live{border-color:#fde047;box-shadow:0 0 12px rgba(253,224,71,.5);animation:trPulse 1.1s ease-in-out infinite}
+.tr-col.fin .tr-ms{justify-content:center}
+.tr-col.fin .tr-m{border-color:#f59e0b;transform:scale(1.08);margin:0 4px}
+.tr-e{position:relative;display:flex;align-items:center;gap:5px;height:22px;padding:0 5px;font-size:11px;font-weight:700;white-space:nowrap}
+.tr-e+.tr-e{border-top:1px solid rgba(255,255,255,.08)}
+.tr-e.w{color:#fde047}.tr-e.l{opacity:.42}.tr-e.me .tr-n{color:#7dd3fc}.tr-e.tbd{opacity:.5}
+.tr-pt{width:18px;height:18px;flex:none;object-fit:cover;object-position:top;border-radius:3px;background:#1e293b;font-style:normal;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#64748b}
+.tr-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tr-e b{min-width:9px;text-align:right;color:#fff}
+.tr-d{font-style:normal;font-size:9px;font-weight:900;padding:0 3px;border-radius:3px;color:#fff}
+.d-easy{background:#15803d}.d-normal{background:#1d4ed8}.d-hard{background:#c2410c}.d-extreme{background:#be123c}
+.tr-fl{display:none}
+.tr-e.hid>*:not(.tr-fl){visibility:hidden}
+.tr-e.hid .tr-fl{display:block;position:absolute;inset:0 6px;line-height:22px;color:#fde047;overflow:hidden;text-overflow:ellipsis}
+#trBody.drawing .tr-st{opacity:.35;pointer-events:none}
+.tr-br.s32{gap:5px}.tr-br.s32 .tr-col{flex:1 0 100px;min-width:100px}
+.tr-br.s32 .tr-e{font-size:10px;gap:3px;padding:0 3px}
+.tr-3rd{margin-top:14px}
+.tr-col.fin .tr-3rd .tr-m{transform:none;border-color:#b45309}
+.tr-h.tr-gf{color:#fde047;text-shadow:0 0 10px rgba(253,224,71,.6);font-size:15px}
+.tr-pod{font:800 13px var(--font);color:#fde68a;margin:2px 0}
+/* Grand Final show */
+#trFinalFx{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(60,30,0,.82),rgba(0,0,0,.94))}
+#trFinalFx.on{display:flex;animation:gfOut 3.5s ease forwards}
+.gf-rays{position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(253,224,71,.16) 0 8deg,transparent 8deg 20deg);animation:gfSpin 8s linear infinite}
+.gf-title{position:absolute;top:9%;left:0;right:0;text-align:center;font:900 italic clamp(40px,8vw,92px)/1 var(--font);letter-spacing:.06em;background:linear-gradient(180deg,#fff7c2,#fde047 40%,#f59e0b 70%,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(253,224,71,.7));animation:gfSlam .7s cubic-bezier(.2,1.6,.4,1) both}
+.gf-title small{display:block;font:800 clamp(12px,1.6vw,18px) var(--font);letter-spacing:.3em;-webkit-text-fill-color:#fde68a;margin-top:6px}
+.gf-side{position:absolute;top:30%;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff}
+.gf-side img{width:clamp(130px,20vw,240px);height:clamp(130px,20vw,240px);object-fit:cover;object-position:top;border:4px solid #fde047;box-shadow:0 0 40px rgba(253,224,71,.6)}
+.gf-side b{font:900 italic clamp(20px,3vw,34px) var(--font);letter-spacing:.05em}
+.gf-side span{font:800 13px var(--font);color:#fde68a;letter-spacing:.12em}
+.gf-side.l{left:7%;animation:gfInL .6s .35s cubic-bezier(.2,1.3,.4,1) both}
+.gf-side.r{right:7%;animation:gfInR .6s .35s cubic-bezier(.2,1.3,.4,1) both}
+.gf-side.r img{border-color:#f43f5e;box-shadow:0 0 40px rgba(244,63,94,.6)}
+.gf-side.l img{border-color:#38bdf8;box-shadow:0 0 40px rgba(56,189,248,.6)}
+.gf-vs{position:absolute;top:42%;font:900 italic clamp(50px,9vw,110px) var(--font);color:#f97316;text-shadow:0 0 30px rgba(249,115,22,.9),0 4px 0 #7c2d12;animation:gfSlam .5s .9s cubic-bezier(.2,1.8,.4,1) both}
+.gf-cup{position:absolute;bottom:7%;font-size:clamp(50px,7vw,80px);animation:gfUp .8s 1.3s ease both,trBob 1.6s 2.1s ease-in-out infinite}
+body.tr-final .hp-track{box-shadow:0 0 12px rgba(253,224,71,.75)}
+body.tr-final #hudTimer{border-color:#fde047!important;box-shadow:0 0 18px rgba(253,224,71,.8)}
+#trConfetti{position:fixed;inset:0;z-index:9400;pointer-events:none;display:none;overflow:hidden}
+#trConfetti.on{display:block}
+#trConfetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation-name:trFall;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes trFall{to{top:105%;margin-left:40px;transform:rotate(720deg)}}
+@keyframes gfSpin{to{transform:rotate(360deg)}}
+@keyframes gfSlam{from{transform:scale(2.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes gfInL{from{transform:translateX(-120%);opacity:0}to{transform:none;opacity:1}}
+@keyframes gfInR{from{transform:translateX(120%);opacity:0}to{transform:none;opacity:1}}
+@keyframes gfUp{from{transform:translateY(80px);opacity:0}to{transform:none;opacity:1}}
+@keyframes gfOut{0%,85%{opacity:1}100%{opacity:0}}
+@keyframes trPulse{50%{box-shadow:0 0 22px rgba(253,224,71,.85)}}
+@keyframes trBob{50%{transform:translateY(-6px)}}
+</style>
+<style>
+/* 🏅 ACHIEVEMENTS */
+#screenAch{justify-content:flex-start;padding:14px 10px 26px}
+#achBody{width:100%;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:8px;color:#fff}
+.ach-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-right:92px}
+.ach-cat{font:800 13px var(--font);letter-spacing:.14em;color:#fde68a;margin-top:8px;border-bottom:1px solid rgba(253,230,138,.25);padding-bottom:4px}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.ach-card{display:flex;gap:10px;align-items:center;background:rgba(8,12,26,.86);border:1px solid rgba(255,255,255,.12);padding:9px 10px}
+.ach-card.t-diamond{border-color:#67e8f9;box-shadow:0 0 14px rgba(103,232,249,.35)}
+.ach-card.t-gold{border-color:#fbbf24}
+.ach-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ach-info b{font:900 italic 14px var(--font);letter-spacing:.04em}
+.ach-info small{font-size:11px;color:#94a3b8;line-height:1.25}
+.ach-info em{font-style:normal;font-size:10px;color:#cbd5e1;font-weight:700}
+.ach-stars{color:#fde047;font-size:13px;letter-spacing:1px}
+.ach-stars i{font-style:normal;color:#334155}
+.ach-bar{height:5px;background:#1e293b;border-radius:3px;overflow:hidden;margin-top:3px}
+.ach-bar i{display:block;height:100%;background:linear-gradient(90deg,#f97316,#fde047)}
+/* placeholder medals (TODO: badge art not uploaded yet) */
+.ach-med{flex:none;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;position:relative;box-shadow:inset 0 -4px 0 rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.5);border:3px solid rgba(0,0,0,.35)}
+.ach-med img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.ach-med.sm{width:42px;height:42px;font-size:20px}
+.ach-med.t-wood{background:repeating-linear-gradient(100deg,#6b4423 0 5px,#8b5a2b 5px 9px,#5c3a1e 9px 13px);border-color:#3b2412}
+.ach-med.t-wood span{filter:grayscale(.6) brightness(.85)}
+.ach-med.t-bronze{background:radial-gradient(circle at 35% 30%,#f5b98a,#b8733f 55%,#7a4420);border-color:#5e3417}
+.ach-med.t-silver{background:radial-gradient(circle at 35% 30%,#ffffff,#c0c7d1 55%,#7d8794);border-color:#5b6470}
+.ach-med.t-gold{background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c518 55%,#b7860b);border-color:#8a6408}
+.ach-med.t-diamond{background:radial-gradient(circle at 35% 30%,#ffffff,#7dd3fc 45%,#6366f1 85%);border-color:#a5f3fc;box-shadow:0 0 16px rgba(125,211,252,.8),inset 0 3px 0 rgba(255,255,255,.5)}
+.ach-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ach-tools .btn{padding:5px 12px;font-size:12px}
+.ach-cur{font:800 13px var(--font);color:#fde68a;margin-right:auto}.ach-cur b{color:#fff}
+.ach-tl{margin-top:4px;font-size:10px;color:#64748b}
+.ach-tl .rt-pill{padding:3px 8px;font-size:11px}
+.hud-bar-wrap{position:relative}
+.hud-title{position:absolute;top:-18px;left:0;font:900 italic 12px var(--font);letter-spacing:.08em;color:#fde047;text-shadow:0 0 6px rgba(253,224,71,.7),0 1px 2px #000;white-space:nowrap;pointer-events:none}
+.hud-side.p2 .hud-title{left:auto;right:0}
+#achSave{position:fixed;inset:0;z-index:99000;display:none;align-items:center;justify-content:center;background:rgba(2,4,12,.75)}
+#achSave.on{display:flex}
+#achSave .sv-card{width:min(560px,92vw);padding:16px 18px;background:#0b1026;border:2px solid #38bdf8;color:#fff}
+#achSave h3{margin:0 0 6px;font:900 italic 20px var(--font)}
+#achSave p{font-size:12px;color:#94a3b8;margin:0 0 8px}
+#achSave textarea{width:100%;height:120px;background:#020617;color:#a5f3fc;border:1px solid #334155;font:11px monospace;padding:8px;resize:vertical;word-break:break-all}
+#achSave .sv-msg{min-height:16px;font-size:12px;font-weight:700;color:#fde047;margin:4px 0}
+#achSave .ec-btns{display:flex;gap:8px;justify-content:center}
+#achToast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:100000;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;background:rgba(8,12,26,.95);border:2px solid #fde047;color:#fff;transition:transform .35s ease;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#achToast.on{transform:translate(-50%,0)}
+#achToast small{display:block;font:800 10px var(--font);color:#fde68a;letter-spacing:.12em}
+#achToast b{display:block;font:900 italic 16px var(--font)}
+#endlessClear{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:rgba(2,4,12,.72)}
+#endlessClear.on{display:flex}
+#endlessClear .ec-card{text-align:center;padding:22px 28px;background:rgba(8,12,26,.96);border:2px solid #fde047;box-shadow:0 0 40px rgba(253,224,71,.35);color:#fff;max-width:520px}
+#endlessClear .ec-cup{font-size:54px;animation:trBob 1.6s ease-in-out infinite}
+#endlessClear h2{margin:4px 0;font:900 italic 34px var(--font);color:#fde047;letter-spacing:.06em}
+#endlessClear p{margin:4px 0;font-weight:700}
+#endlessClear .ec-sub{font-size:12px;color:#94a3b8;font-weight:600}
+#endlessClear .ec-btns{display:flex;gap:10px;justify-content:center;margin-top:14px}
+</style>
+<style>
+/* 🧪 LAB */
+#screenLab{justify-content:flex-start;padding:14px 10px 26px}
+#labBody{width:100%;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:10px;color:#fff}
+body.lab-on #centerBanner{display:none!important}
+.lab-mini{padding:2px 8px!important;font-size:10px!important;margin-left:6px}
+.lab-pick{max-height:300px}
+.lab-sel{background:#0f172a;color:#fff;border:1px solid #475569;padding:5px 8px;font:700 13px var(--font)}
+.lab-run{text-align:center;padding:30px 20px}
+.lab-prog{height:14px;background:#1e293b;margin:18px auto 8px;max-width:640px;border:1px solid #334155}
+.lab-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#a3e635);transition:width .25s}
+.lab-txt{font:700 13px var(--font);color:#cbd5e1}
+.lab-tab{width:100%;border-collapse:collapse;font-size:12px}
+.lab-tab th{text-align:left;color:#fde68a;font:800 11px var(--font);letter-spacing:.08em;padding:4px 6px;border-bottom:1px solid #334155}
+.lab-tab td{padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.06)}
+.lab-tab img,.lab-mx img,.lab-br img{width:24px;height:24px;object-fit:cover;object-position:top;border-radius:3px;background:#1e293b;vertical-align:middle}
+.lab-mx-wrap{overflow:auto;max-height:520px}
+.lab-mx{border-collapse:collapse;font:700 10px var(--font)}
+.lab-mx th{padding:1px;position:sticky;top:0;background:#0b1026}
+.lab-mx tr th:first-child{position:sticky;left:0;background:#0b1026;z-index:1}
+.lab-mx td{width:28px;height:26px;text-align:center;border:1px solid rgba(0,0,0,.4)}
+.lab-bars{display:flex;flex-direction:column;gap:4px}
+.lab-br{display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0}
+.lab-br span{width:220px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lab-bt{flex:1;height:12px;background:#1e293b}
+.lab-bt i{display:block;height:100%}
+.lab-br b{width:40px;text-align:right}
+.lab-tv{display:inline-block;min-width:52px;text-align:center;font:900 14px var(--font)}
+.lab-tv.up,.lab-d.up{color:#4ade80}.lab-tv.dn,.lab-d.dn{color:#f87171}
+.lab-d{font-weight:800;font-size:11px;color:#94a3b8}
+.lab-tuned{font-size:13px;border-color:#f59e0b}
+/* 🎯 COMBO TRIALS */
+#screenTrials{justify-content:flex-start;padding:14px 10px 26px}
+#triBody{width:100%;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:10px;color:#fff}
+.tri-pick{max-height:none;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.tri-pick .tr-ch img{width:72px;height:72px}
+.tri-st{font-style:normal;color:#fde047;font-size:11px;letter-spacing:1px}
+#triPanel{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:60;min-width:300px;max-width:92vw;padding:8px 12px;background:rgba(8,12,26,.88);border:2px solid #fde047;color:#fff;text-align:center;font-family:var(--font)}
+#triPanel .tp-top{display:flex;justify-content:space-between;font:800 11px var(--font);color:#fde68a;letter-spacing:.1em}
+#triPanel .tp-st{color:#fde047}
+#triPanel .tp-name{font:900 italic 17px var(--font);margin-top:2px}
+#triPanel .tp-name em{font-style:normal;color:#4ade80}
+#triPanel .tp-txt{font-size:11px;color:#94a3b8}
+#triPanel .tp-ch{display:flex;justify-content:center;align-items:center;gap:4px;margin:5px 0}
+#triPanel .tp-ch b{min-width:28px;padding:2px 6px;border:2px solid #475569;background:#0f172a;font:900 14px var(--font)}
+#triPanel .tp-ch b.on{border-color:#4ade80;background:#14532d;color:#bbf7d0}
+#triPanel .tp-ch i{font-style:normal;color:#64748b}
+#triPanel .tp-now{font:800 12px var(--font);color:#fde047;min-height:16px}
+#triPanel .tp-hint{font-size:10px;color:#64748b}
+#triPanel .tp-btns{display:flex;gap:4px;justify-content:center;margin-top:4px}
+#triPanel .tp-btns button{background:#1e293b;border:1px solid #475569;color:#fff;font:800 12px var(--font);padding:2px 10px;cursor:pointer}
+#triPanel .tp-btns button:disabled{opacity:.35;cursor:default}
+</style>
+<style>
+.stage-pill.stage-rand{border-color:#fde047!important}
+#pingBox{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9800;display:flex;gap:10px;padding:2px 10px;background:rgba(2,6,23,.75);border:1px solid rgba(255,255,255,.15);border-radius:10px;font:800 11px var(--font);letter-spacing:.05em;pointer-events:none;white-space:nowrap}
+</style>
+<style>
+body.touch-dim #touchControls,body.touch-dim #touchControlsP2{opacity:.12!important;transition:opacity .3s}
+#tauntPop{position:fixed;left:50%;top:22%;transform:translate(-50%,0) scale(.6);opacity:0;z-index:9900;pointer-events:none;text-align:center;padding:10px 22px;background:rgba(8,12,26,.92);border:3px solid #f97316;box-shadow:0 0 30px rgba(249,115,22,.6);color:#fff;transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+#tauntPop.on{opacity:1;transform:translate(-50%,0) scale(1)}
+#tauntPop small{display:block;font:800 11px var(--font);color:#fde68a;letter-spacing:.12em}
+#tauntPop b{display:block;font:900 italic clamp(26px,4vw,44px) var(--font);letter-spacing:.04em}
+#tauntBar{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:9850;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;padding:6px 10px;background:rgba(8,12,26,.9);border:1px solid #f97316;max-width:94vw}
+#tauntBar span{font:800 12px var(--font);color:#fdba74;margin-right:4px}
+#tauntBar button{background:#1e293b;border:1px solid #475569;color:#fff;font:800 12px var(--font);padding:4px 9px;cursor:pointer}
+#tauntBar button:hover:not(:disabled){border-color:#f97316}
+#tauntBar button:disabled{opacity:.35;cursor:default}
+#tauntBar kbd{font:800 10px var(--font);color:#94a3b8;margin-right:2px}
+#loadScr{position:fixed;inset:0;z-index:100500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 35%,#1b2550,#070a12 70%);color:#fff;transition:opacity .45s}
+#loadScr.out{opacity:0;pointer-events:none}
+body.ls-on #pkBar{display:none}
+#loadScr .ls-logo{font:900 italic clamp(40px,8vw,84px)/1 var(--font);letter-spacing:.06em;text-align:center;background:linear-gradient(180deg,#fde047,#f97316 60%,#dc2626);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(249,115,22,.45));animation:trBob 2.4s ease-in-out infinite}
+#loadScr .ls-logo small{display:block;font:800 clamp(11px,1.6vw,16px) var(--font);letter-spacing:.4em;-webkit-text-fill-color:#cbd5e1;margin-top:8px}
+#loadScr .ls-bar{width:min(520px,80vw);height:12px;background:#111827;border:1px solid #334155;overflow:hidden}
+#loadScr .ls-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#fde047,#f97316);transition:width .3s}
+#loadScr .ls-pct{font:800 14px var(--font);color:#cbd5e1;letter-spacing:.1em}
+#loadScr .ls-pct.err{color:#f87171;font-size:12px;text-align:center;max-width:80vw}
+#loadScr .ls-tip{min-height:20px;font:700 13px var(--font);color:#fde68a;text-align:center;max-width:80vw}
+#loadScr #lsGo{margin-top:6px}
+</style>
+<style>
+#resetAsk{position:fixed;inset:0;z-index:100200;display:none;align-items:center;justify-content:center;background:rgba(2,4,12,.78)}
+#resetAsk.on{display:flex}
+#resetAsk .ra-card{width:min(520px,92vw);padding:18px 20px;background:#0b1026;border:2px solid #f43f5e;color:#fff;text-align:center}
+#resetAsk h3{margin:0 0 8px;font:900 italic 22px var(--font);color:#fda4af}
+#resetAsk p{font-size:13px;color:#cbd5e1;margin:6px 0}
+#resetAsk .ra-keep{color:#86efac;font-weight:700}
+#resetAsk .ec-btns{display:flex;gap:10px;justify-content:center;margin-top:14px}
+#resetAsk .ra-yes,.ra-btn{background:linear-gradient(180deg,#f43f5e,#be123c)!important;color:#fff!important;border-color:#fda4af!important}
+</style>
 <style>.roster-slot.random-slot{background:radial-gradient(circle at 50% 40%,#3b2a6b,#0d0a1c)!important;box-shadow:inset 0 0 0 2px rgba(255,211,77,.55);}.roster-slot.random-slot img{object-fit:cover;}</style>
 <style>
 .ml-card{max-width:860px;width:96vw;max-height:100%;height:100%;display:flex;flex-direction:column;overflow:hidden !important;box-sizing:border-box;padding:12px 14px !important}
@@ -1827,7 +2088,7 @@ body.tag-mode .tag-btn{display:flex!important}
                 <span id="hostRoomCode">-----</span>
                 <button type="button" class="btn" id="btnCopyCode" style="padding:5px 10px; font-size:12px;">คัดลอก</button>
               </div>
-              <div class="bo-row" id="roomTypeRow"><span>MODE:</span><button type="button" class="rt-pill active" data-rt="1v1">1 vs 1</button><button type="button" class="rt-pill" data-rt="2v2">2 vs 2 TEAM</button><button type="button" class="rt-pill" data-rt="tag">TAG TEAM</button></div>
+              <div class="bo-row" id="roomTypeRow"><span>MODE:</span><button type="button" class="rt-pill active" data-rt="1v1">1 vs 1</button><button type="button" class="rt-pill" data-rt="2v2">2 vs 2 TEAM</button><button type="button" class="rt-pill" data-rt="tag">TAG TEAM</button><button type="button" class="rt-pill" data-rt="tour">🏆 TOURNAMENT</button></div>
               <p id="roomTypeHint" style="font-size:12px; color:var(--muted); margin:0 0 4px;">Classic duel: you vs 1 friend.</p>
               <div class="bo-row cpu-lobby" id="lobbyCpuRow" style="display:none"><span>CPU LEVEL:</span><button type="button" class="diff-pill" data-diff="easy">Easy</button><button type="button" class="diff-pill active" data-diff="normal">Normal</button><button type="button" class="diff-pill" data-diff="hard">Hard</button><button type="button" class="diff-pill" data-diff="extreme">Extreme</button></div>
               <div class="bo-row"><span>จำนวนรอบ:</span><button type="button" class="bo-pill active" data-bo="3">BO3</button><button type="button" class="bo-pill" data-bo="5">BO5</button><button type="button" class="bo-pill" data-bo="7">BO7</button><button type="button" class="bo-pill" data-bo="9">BO9</button></div>
@@ -1952,6 +2213,26 @@ body.tag-mode .tag-btn{display:flex!important}
             </div>
           </div>
         </section>
+        <!-- SCREEN: TOURNAMENT (OMNI CUP) -->
+        <section id="screenTour" class="screen">
+          <div id="trBody"></div>
+        </section>
+
+        <!-- SCREEN: ACHIEVEMENTS -->
+        <section id="screenAch" class="screen">
+          <div id="achBody"></div>
+        </section>
+
+        <!-- SCREEN: LAB (balance simulator) -->
+        <section id="screenLab" class="screen">
+          <div id="labBody"></div>
+        </section>
+
+        <!-- SCREEN: COMBO TRIALS -->
+        <section id="screenTrials" class="screen">
+          <div id="triBody"></div>
+        </section>
+
 
         <!-- CONTROLS MODAL -->
         <div id="controlsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ctrlTitle">
@@ -9450,6 +9731,7 @@ if (!combos[i]) return;         const c = combos[i], lost = c.hp === null ? 0 : 
         if (this._tagInv > 0) return false;                       // Tag Team: just tagged in
         if (antiMagicCut(this)) return false;                       // 🔮 Asta cut a magic skill
         if (game.daily) damage = dailyDmg(this, damage);          // Daily Challenge modifiers
+        if (game.endless && this.slot % 2 === 0) { const eb = endlessBuff(); if (eb) damage = Math.max(1, Math.round(damage * eb.dmg)); }   // Endless 50+: bots hit harder
         if (this.cfg.id === "leo") { const d = leoDefend(this, damage, knockback); if (!d) return false; damage = d[0]; knockback = d[1]; }
         if (this.cfg.id === "asta" || this.cfg.id === "sher") { const d = ncDefend(this, damage, knockback, attackerFacing); if (!d) return false; damage = d[0]; knockback = d[1]; }
         const isBlocking = (this.state === "block" || this.state === "cblock") && this.facing !== attackerFacing && !this._trueDmg
@@ -9793,7 +10075,7 @@ setup2v2();
         game.phase = "intro";
         game.phaseTimer = 95;
         updateHudValues(true);
-        const roundLabel = game.endless ? `ROUND ${game.endless.round} · ${endlessDiff().toUpperCase()}`
+        const roundLabel = game.endless ? `${endlessRoundTxt()} · ${endlessTag()}`
           : (game.p1Wins === winsNeeded() - 1 && game.p2Wins === winsNeeded() - 1) ? "FINAL ROUND" : `ROUND ${game.round}`;
         showBanner(roundLabel, 900);
         announceVoice(roundLabel, 0.8, 0.96);
@@ -10032,6 +10314,7 @@ if (game.team2) step2v2(); else {
       if (game.mode === "training") inp2 = DEMO.on ? demoInput2(p2) : computeTrainingDummyInput(p2, p1);
       else if (game.mode === "ai") inp2 = computeAIInput(p2, p1);
       else if (game.mode === "local") inp2 = readP2LocalInput();
+      else if (game.tour && game.mode === "online") { const io = tourNetInputs(p1, p2, inp1); inp1 = io[0]; inp2 = io[1]; }
       else if (tagOnline() && game.tagT) { const l1 = inp1; inp1 = tagNetInput(0, p1, p2, l1); inp2 = tagNetInput(1, p2, p1, l1); }
       else {
         const s1 = game.room && game.room.slots[1];
@@ -10295,7 +10578,7 @@ const hpT=t=>game.tag&&game.tagT?tagTeamHp(t):game.fighters.filter(f=>f.slot%2==
       else document.getElementById("hudP2Name").textContent = game.mode === "watch" ? `${n2} (AI · ${(game.watchDiff2||"normal").toUpperCase()})` : game.mode === "ai" ? `${n2} (CPU · ${game.aiDiff.toUpperCase()})` : n2 + " (P2)";
       document.getElementById("p2StripHint").style.display = game.mode === "local" ? "inline" : "none";
       ["p1Orbs", "p2Orbs"].forEach(id => { const o = document.getElementById(id); if (o) o.style.visibility = game.endless ? "hidden" : ""; });
-      if (game.endless) document.getElementById("hudP2Name").textContent = `${n2} · ROUND ${game.endless.round} · ${endlessDiff().toUpperCase()}`;
+      if (game.endless) document.getElementById("hudP2Name").textContent = `${n2} · ${endlessRoundTxt()} · ${endlessTag()}`;
     }
 
     const hudCache = {};
@@ -10874,6 +11157,7 @@ const hpT=t=>game.tag&&game.tagT?tagTeamHp(t):game.fighters.filter(f=>f.slot%2==
         animClock += 1 / 60;
         if (DEMO.on) demoStep();
         else if (game.screen === "battle") { if (game.replaying) rpTick(); else { stepBattleSimulation(); updateCombos(); rpRecord(); } }
+        else if (game.screen === "lab") labTick();
         clearEdges();
       }
       document.body.classList.toggle("local2p", game.mode === "local" && game.screen === "battle");
@@ -11553,7 +11837,7 @@ drawLeoClones(); game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
           ? `<select data-slot="${i}" title="CPU fighter"><option value=""${rnd ? " selected" : ""}>🎲 Random</option>${rnd ? opts : opts.replace(`value="${seat.char}"`, `value="${seat.char}" selected`)}</select>`
           : `<span class="nt-char">${rnd ? "🎲 Random" : charOf(seat.char).name}</span>`;
         const st = seat.kind === "cpu"
-          ? `<span class="nt-st">${R.endless && i % 2 === 1 ? "BOT · EASY → EXTREME" : "CPU · " + (game.aiDiff || "normal").toUpperCase()}</span>`
+          ? `<span class="nt-st">${R.endless && i % 2 === 1 ? "BOT · EASY → EXTREME++" : "CPU · " + (game.aiDiff || "normal").toUpperCase()}</span>`
           : `<span class="nt-st${seat.ready ? " ok" : ""}">${seat.ready ? "READY" : "picking..."}</span>`;
         return `<div class="nt-row${i === me ? " me" : ""}"><span class="nt-who">P${i + 1} · ${who(i)}</span>${pick}${st}</div>`;
       };
@@ -12483,6 +12767,7 @@ drawLeoClones(); game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
     function endlessNext() {
       const E = game.endless;
       if (game.lastWinner !== 0) { game.phase = "matchEnd"; openResultScreen(); return; }
+      if (E.round === ENDLESS_MAX && !E.beyond) { endlessClearPrompt(); return; }   // cleared round 100: continue or end the run
       // keep our team's HP: +50% heal, KO'd partner comes back with 50%
       const keep = {};
       game.fighters.forEach(f => { if (f && f.slot % 2 === 0) keep[f.slot] = { hp: f.hp, meter: f.meter }; });
@@ -12508,7 +12793,7 @@ drawLeoClones(); game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       document.getElementById("csModeBadge").textContent = `ENDLESS · ${names[k] || ""}` + (best ? ` · BEST ${best}` : "");
       if (k !== "coop" && k !== "online") {
         document.getElementById("csP2Name").textContent = "🎲 RANDOM BOTS";
-        const l = document.getElementById("csP2Label"); if (l) l.textContent = "EASY → EXTREME (every 10 rounds)";
+        const l = document.getElementById("csP2Label"); if (l) l.textContent = "EASY → EXTREME++ · 100 ROUNDS → BEYOND";
       }
       const row = document.getElementById("cpuRow");
       if (row) {
@@ -12519,7 +12804,7 @@ drawLeoClones(); game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
     (function () {
       const modal = document.createElement("div");
       modal.id = "endlessModal";
-      modal.innerHTML = `<div class="em-card"><h2>ENDLESS</h2><p>Random bots every round · win = heal 50% · bots get harder every 10 rounds</p><div class="em-btns" id="emBtns"></div></div>`;
+      modal.innerHTML = `<div class="em-card"><h2>ENDLESS</h2><p>Random bots every round · win = heal 50% · harder every 10 rounds · round 50+: bots HP ×1.5, DMG +30% · round 76+: HP ×2, DMG +70% · clear 100, then keep going (BEYOND: +25% HP, +10% DMG every 10 rounds)</p><div class="em-btns" id="emBtns"></div></div>`;
       document.body.appendChild(modal);
       const btns = modal.querySelector("#emBtns");
       const page = (list) => {
@@ -12617,6 +12902,2051 @@ drawLeoClones(); game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
         else m.addedNodes.forEach(nd => { if (nd.nodeType === 3) setT(nd); else if (nd.nodeType === 1) walk(nd); });
       })).observe(document.body, { childList: true, subtree: true, characterData: true });
     })();
+
+
+    /* =========================================================================
+       🏆 TOURNAMENT · OMNI CUP — knockout bracket of 8 / 16 / 32, drawn at random (VS CPU or online)
+       - CPU vs CPU matches are decided instantly (higher CPU level = better odds)
+       - LONE WOLF: one fighter for the whole cup · LEGION: a new fighter every match, no repeats
+       - online: host-authoritative 1v1 battles; everyone not in the match watches; empty seats are CPU
+       ========================================================================= */
+    const TOUR_DIFFS = ["easy", "normal", "hard", "extreme"];
+    const TOUR_STR = { easy: 1, normal: 2, hard: 3.5, extreme: 6 };
+    const TOUR_SPEC = 98;     // room "slot" of everyone who is only watching the match
+    const TOUR_MAXH = 8;      // humans per online cup (host + 7 friends)
+    const TOUR_RULES = {
+      lone: { name: "LONE WOLF", th: "ตัวเดียวลุยทั้งทัวร์", en: "One fighter for the whole cup" },
+      legion: { name: "LEGION", th: "เปลี่ยนตัวทุกแมตช์ · ตัวที่ใช้แล้วห้ามใช้ซ้ำ", en: "New fighter every match · no repeats" }
+    };
+    const TOUR_DL = { easy: "E", normal: "N", hard: "H", extreme: "X" };
+    let TCFG = { size: 16, bo: 3, diff: "hard", rule: "lone", char: null };
+    try { Object.assign(TCFG, JSON.parse(localStorage.getItem("omni_tourCfg") || "{}")); } catch (_) {}
+    const tcfgSave = () => { try { localStorage.setItem("omni_tourCfg", JSON.stringify(TCFG)); } catch (_) {} };
+    game.tour = null;
+    let TSAVE = null;   // the player's own settings, restored when the cup ends
+
+    const trRand = (a) => a[Math.floor(Math.random() * a.length)];
+    const trShuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const tourPool = () => netChars().map(c => c.id);
+    const tourStage = () => (trRand(STAGES) || STAGES[0]).id;
+    const tourRounds = (T) => Math.round(Math.log2(T.size));
+    function tourRoundName(T, r) {
+      const n = T.size >> r;
+      return n === 2 ? "GRAND FINAL" : n === 4 ? "SEMI-FINALS" : n === 8 ? "QUARTER-FINALS" : "ROUND OF " + n;
+    }
+    const tourIsFinalM = (T, r, m) => r === tourRounds(T) - 1 && m === 0;
+    const tourIsThird = (T, r, m) => r === tourRounds(T) - 1 && m === 1;
+    function tourMatchName(T, r, m) { return tourIsThird(T, r, m) ? "3RD PLACE MATCH" : tourRoundName(T, r); }
+    const tourBO = (T, r, m) => tourIsFinalM(T, r, m) ? T.bo + 2 : T.bo;   // the Grand Final is 2 games longer
+    function tourRoundShort(T, r) { const n = T.size >> r; return n === 2 ? "FINAL" : n === 4 ? "SEMI" : n === 8 ? "QUARTER" : "R" + n; }
+    const tourMyIdx = (T) => T ? (T.online ? T.ents.findIndex(e => e.cid === NET_CID) : 0) : -1;
+    function tourLabel(T, i, viewer) {
+      const e = T.ents[i];
+      if (!e) return "—";
+      if (i === viewer && e.k === "human") return "YOU";
+      if (e.k === "human") return e.n;
+      if (e.away) return e.n + " (CPU)";
+      return e.n;
+    }
+    function tourFree(T, e) {
+      const pool = tourPool();
+      if (T.rule !== "legion") return pool;
+      const f = pool.filter(id => !(e.u || []).includes(id));
+      return f.length ? f : pool;
+    }
+    function tourBotChar(T, e) { if (e && e.k === "cpu" && !e.c) e.c = trRand(tourFree(T, e)); }
+    function tourUse(T, e) { if (T.rule === "legion" && e && e.c) { (e.u = e.u || []).push(e.c); e.c = null; e.r = false; } }
+    const tourMatch = (T) => T.cur ? T.rounds[T.cur.r][T.cur.m] : null;
+    const tourInCur = (T, i) => { const M = tourMatch(T); return !!M && (M.a === i || M.b === i); };
+
+    function tourNew(online) {
+      return { online, phase: online ? "lobby" : "setup", size: TCFG.size, bo: TCFG.bo, diff: TCFG.diff, rule: TCFG.rule,
+        ents: [], seeds: [], rounds: [], cur: null, drawId: 0, last: null, champ: -1, pn: 1, go: 0 };
+    }
+    function tourBegin(T) {
+      if (!TSAVE) TSAVE = { aiDiff: game.aiDiff, bestOf: game.bestOf, stageId: game.stageId, cpuRandom: game.cpuRandom, p1Char: game.p1Char, p2Char: game.p2Char, p1Rand: game.p1Rand, p2Rand: game.p2Rand };
+      game.tour = T;
+    }
+    function tourEnd() {
+      if (!game.tour && !TSAVE) return;
+      game.tour = null;
+      if (TSAVE) { Object.assign(game, TSAVE); TSAVE = null; try { setAiDiffUI(); } catch (_) {} }
+      if (TA.timer) { clearInterval(TA.timer); TA.timer = 0; }
+      document.body.classList.remove("tr-final");
+    }
+
+    // ---------- the draw (like a World Cup draw: every seat is drawn from the pot)
+    function tourDraw(T) {
+      const humans = T.ents.filter(e => e.k === "human");
+      const pool = trShuffle(tourPool());
+      const ents = humans.map(e => ({ n: e.n, k: "human", pid: e.pid, cid: e.cid, c: T.rule === "lone" ? e.c : null, u: [], r: false }));
+      let n = 1, pi = 0;
+      const seen = {}, RN = ["", " II", " III", " IV"];
+      while (ents.length < T.size) {
+        const c = T.rule === "lone" ? pool[pi++ % pool.length] : null;
+        const nm = c ? charOf(c).name + (RN[seen[c] = (seen[c] || 0) + 1] !== undefined ? RN[seen[c] - 1] : " " + seen[c]) : "CPU " + n;
+        n++;
+        ents.push({ n: nm, k: "cpu", d: T.diff === "random" ? trRand(TOUR_DIFFS) : T.diff, c, u: [] });
+      }
+      T.ents = ents;
+      T.seeds = tourSeed(T, ents);
+      T.rounds = [[]];
+      for (let i = 0; i < T.size / 2; i++) T.rounds[0].push({ a: T.seeds[2 * i], b: T.seeds[2 * i + 1], w: -1 });
+      T.drawId = 1 + Math.floor(Math.random() * 1e9);
+      T.phase = "bracket"; T.last = null; T.champ = -1; T.cur = null; T.go = 0;
+      tourAdvance(T);
+    }
+
+    // seeded draw: the strongest half is spread over the bracket and drawn against the weaker half,
+    // so Extreme bots never meet each other in round 1 and the top two seeds can only meet in the final
+    function tourSeedOrder(n) { let o = [1]; while (o.length < n) { const m = o.length * 2 + 1; o = o.flatMap(x => [x, m - x]); } return o; }
+    function tourSeed(T, ents) {
+      const str = (e) => e.k === "human" ? TOUR_STR.hard : (TOUR_STR[e.d] || 2);
+      const idx = trShuffle(ents.map((_, i) => i)).sort((a, b) => str(ents[b]) - str(ents[a]));
+      const half = T.size / 2, top = idx.slice(0, half), bot = trShuffle(idx.slice(half)), seeds = [];
+      tourSeedOrder(half).forEach((rank, p) => { const pr = trShuffle([top[rank - 1], bot[p]]); seeds.push(pr[0], pr[1]); });
+      return seeds;
+    }
+    // CPU vs CPU: decided right away, game by game, so the score looks real
+    function tourSim(T, M) {
+      const A = T.ents[M.a], B = T.ents[M.b];
+      tourBotChar(T, A); tourBotChar(T, B);
+      const sa = TOUR_STR[A.d] || 2, sb = TOUR_STR[B.d] || 2;
+      const r = T.rounds.findIndex(ms => ms.includes(M)), m = r >= 0 ? T.rounds[r].indexOf(M) : -1;
+      const p = 0.5 + (sa / (sa + sb) - 0.5) * 0.85, need = Math.ceil(tourBO(T, r, m) / 2);
+      let a = 0, b = 0;
+      while (a < need && b < need) { if (Math.random() < p) a++; else b++; }
+      M.sa = a; M.sb = b; M.w = a > b ? M.a : M.b; M.ca = A.c; M.cb = B.c; M.sim = 1;
+      tourUse(T, A); tourUse(T, B);
+    }
+    // CPU vs CPU matches of this round are decided while you fight; their results stay hidden until your match ends
+    function tourSimRound(T, r) {
+      T.rounds[r].forEach(M => { if (M.w < 0 && T.ents[M.a].k !== "human" && T.ents[M.b].k !== "human") { tourSim(T, M); M.rv = 0; } });
+    }
+    function tourRecord(T, M, wIdx, sa, sb) {
+      T.rounds[T.cur.r].forEach(X => { if (X.rv === 0) X.rv = 1; });
+      M.w = wIdx; M.sa = sa; M.sb = sb; M.ca = T.ents[M.a].c; M.cb = T.ents[M.b].c;
+      tourUse(T, T.ents[M.a]); tourUse(T, T.ents[M.b]);
+      T.last = { r: T.cur.r, m: T.cur.m };
+      T.cur = null; T.go = 0;
+    }
+    // play out every CPU-only match, then point at the next match that has a human in it
+    function tourAdvance(T) {
+      const R = tourRounds(T);
+      for (let guard = 0; guard < 8; guard++) {
+        const r = T.rounds.length - 1, ms = T.rounds[r];
+        const order = ms.map((_, i) => i);
+        if (r === R - 1 && ms.length > 1) order.reverse();   // 3rd place match first, then the Grand Final
+        const lv = order.find(i => ms[i].w < 0 && (T.ents[ms[i].a].k === "human" || T.ents[ms[i].b].k === "human"));
+        const live = lv === undefined ? -1 : lv;
+        if (live >= 0) {
+          const key = r + ":" + live, M = ms[live];
+          if (!T.cur || T.cur.k !== key) { T.cur = { r, m: live, k: key }; T.go = 0; [M.a, M.b].forEach(i => { T.ents[i].r = false; }); }
+          [M.a, M.b].forEach(i => tourBotChar(T, T.ents[i]));
+          return;
+        }
+        T.cur = null;
+        ms.forEach(M => { if (M.w < 0) tourSim(T, M); });   // no human left in this round: play out the rest
+        if (r >= R - 1) {
+          T.champ = ms[0].w; T.second = ms[0].w === ms[0].a ? ms[0].b : ms[0].a; T.third = ms[1] ? ms[1].w : -1;
+          T.phase = "done"; return;
+        }
+        const nx = [];
+        for (let i = 0; i < ms.length; i += 2) nx.push({ a: ms[i].w, b: ms[i + 1].w, w: -1 });
+        if (r === R - 2 && ms.length === 2) { const lo = (M) => M.w === M.a ? M.b : M.a; nx.push({ a: lo(ms[0]), b: lo(ms[1]), w: -1 }); }   // semi-final losers
+        T.rounds.push(nx);
+      }
+    }
+
+    // ---------- actions (pick / ready / settings) — guests send them to the host
+    function tourApply(T, ei, msg) {
+      const e = T.ents[ei];
+      if (!e || e.k !== "human") return;
+      if (msg.type === "tourPick") {
+        const c = msg.c === "random" ? trRand(tourFree(T, e)) : msg.c;
+        if (!netCharOk(c)) return;
+        if (T.phase === "lobby" || T.phase === "setup") { e.c = c; e.r = true; }
+        else if (T.phase === "bracket" && tourInCur(T, ei) && T.rule === "legion" && tourFree(T, e).includes(c)) { e.c = c; e.r = false; }
+        else return;
+      } else if (msg.type === "tourReady") {
+        if (T.phase !== "bracket" || !tourInCur(T, ei) || !e.c || T.go) return;
+        e.r = true;
+      } else return;
+      if (T.online) { tourPush(); tourMaybeStart(); }
+      renderTour();
+    }
+    function tourAct(type, c) {
+      const T = game.tour;
+      if (!T) return;
+      if (T.online && isGuest()) { netSend({ type, c }); return; }
+      tourApply(T, tourMyIdx(T), { type, c });
+    }
+    function tourSetOpt(k, v) {
+      const T = game.tour;
+      if (!T || (T.phase !== "setup" && T.phase !== "lobby") || (T.online && !isHost())) return;
+      if (k === "size" || k === "bo") v = +v;
+      if (k === "size" && v < T.ents.filter(e => e.k === "human").length) return;
+      T[k] = v; TCFG[k] = v; tcfgSave();
+      if (T.online) tourPush();
+      renderTour();
+    }
+    function tourCanDraw(T) {
+      if (T.phase !== "setup" && T.phase !== "lobby") return false;
+      if (T.online && !isHost()) return false;
+      return T.rule === "legion" || T.ents.filter(e => e.k === "human").every(e => e.c);
+    }
+
+    // ---------- VS CPU
+    function tourOpenOffline() {
+      initAudio(); cleanupPeer(); tourEnd();
+      game.mode = "ai";
+      const T = tourNew(false);
+      T.ents = [{ n: "YOU", k: "human", c: netCharOk(TCFG.char) ? TCFG.char : null, r: false, u: [] }];
+      tourBegin(T);
+      showScreen("tour");
+    }
+    function tourFightOffline() {
+      const T = game.tour, M = T && tourMatch(T);
+      if (!M || T.online || T.phase !== "bracket") return;
+      const me = T.ents[M.a].k === "human" ? M.a : M.b, op = me === M.a ? M.b : M.a;
+      if (!T.ents[me].c) return;
+      tourBotChar(T, T.ents[op]);
+      T.cur.sl = [me, op];
+      Object.assign(game, { mode: "ai", team2: false, tag: false, endless: null, daily: null, p1Rand: false, p2Rand: false, cpuRandom: false, _tagRand: null });
+      game.p1Char = T.ents[me].c; game.p2Char = T.ents[op].c;
+      game.aiDiff = T.ents[op].d || "normal";
+      game.bestOf = tourBO(T, T.cur.r, T.cur.m); game.stageId = tourStage();
+      tourSimRound(T, T.cur.r);
+      T.phase = "match";
+      tourSave();
+      startMatch();
+    }
+
+    // ---------- online
+    function tourOpenOnline() {
+      initAudio(); cleanupPeer(); tourEnd();
+      game.mode = "online";
+      setRoomType("tour");
+      document.getElementById("hostRoomCode").textContent = "-----";
+      setLobbyStatus(TX("สร้างห้อง Tournament แล้วส่งรหัสให้เพื่อน หรือกรอกรหัสห้องของเพื่อน", "Create a TOURNAMENT room and send the code to friends, or join a friend's room."));
+      showScreen("lobby");
+    }
+    function tourPush() {
+      if (!isHost() || !game.room || !game.room.tour) return;
+      netSend(roomMsg("tour"));
+      if (game.screen === "tour") renderTour();
+    }
+    function tourMaybeStart() {
+      const T = game.tour;
+      if (!isHost() || !T || T.phase !== "bracket" || !T.cur || T.go) return;
+      const M = tourMatch(T), key = T.cur.k;
+      const hs = [M.a, M.b].map(i => T.ents[i]).filter(e => e.k === "human");
+      if (!hs.length) { tourAdvance(T); tourPush(); return; }
+      if (!hs.every(e => e.r && e.c)) return;
+      T.go = 1; tourPush();
+      setTimeout(() => {
+        if (game.tour !== T) return;
+        T.go = 0;
+        if (T.phase !== "bracket" || !T.cur || T.cur.k !== key) { tourPush(); return; }
+        const M2 = tourMatch(T);
+        if (![M2.a, M2.b].map(i => T.ents[i]).filter(e => e.k === "human").every(e => e.r && e.c)) { tourPush(); return; }
+        tourNetStart();
+      }, 1800);
+    }
+    function tourNetStart() {
+      const T = game.tour, R = game.room, M = T && tourMatch(T);
+      if (!isHost() || !R || !M) return;
+      [M.a, M.b].forEach(i => tourBotChar(T, T.ents[i]));
+      const sl = T.ents[M.a].k === "human" ? [M.a, M.b] : [M.b, M.a];
+      const seat = (i) => { const e = T.ents[i]; return e.k === "human"
+        ? { kind: "human", id: e.pid, cid: e.cid, char: e.c, ready: true }
+        : { kind: "cpu", id: null, cid: null, char: e.c, ready: true, rnd: false, diff: e.d || "normal" }; };
+      R.slots = [seat(sl[0]), seat(sl[1])];
+      R.tag = false; R.endless = false; R.rematch = [];
+      tourSimRound(T, T.cur.r);
+      T.cur.sl = sl; T.phase = "match";
+      game.remoteInputs = {}; game.waitSeats = {};
+      for (const g of game.guests.values()) { const k = R.slots.findIndex(s => s.kind === "human" && s.id === g.conn.peer); g.slot = k >= 0 ? k : TOUR_SPEC; }
+      const hk = R.slots.findIndex(s => s.id === "host");
+      game.mySlot = hk >= 0 ? hk : TOUR_SPEC;
+      Object.assign(game, { team2: false, tag: false, endless: null, daily: null });
+      game.bestOf = tourBO(T, T.cur.r, T.cur.m); game.stageId = tourStage();
+      for (const g of game.guests.values()) if (g.conn.open) { try { g.conn.send(Object.assign(roomMsg("tourGo"), { slot: g.slot })); } catch (_) {} }
+      syncLocalFromRoom();
+      startMatch();
+    }
+    function tourAfterNetMatch(T) {
+      for (const g of game.guests.values()) g.slot = TOUR_SPEC;
+      game.mySlot = TOUR_SPEC; game.remoteInputs = {}; game.waitSeats = {}; netWaitUI(null);
+      T.ents.forEach(e => { if (e.k === "human" && e.pid !== "host" && !game.guests.has(e.pid)) { e.k = "cpu"; e.d = e.d || "normal"; e.away = 1; e.r = false; } });
+      if (game.room) game.room.slots = [{ kind: "human", id: "host", char: game.p1Char, ready: false }, { kind: "cpu", id: null, char: game.p2Char, ready: true }];
+    }
+    // a match is over (host / offline): write it into the bracket and go back to it
+    function tourMatchOver(ffSlot) {
+      const T = game.tour;
+      if (!T || T.phase !== "match" || !T.cur || !T.cur.sl) return;
+      const M = tourMatch(T), sl = T.cur.sl, need = Math.ceil(tourBO(T, T.cur.r, T.cur.m) / 2);
+      let s0 = game.p1Wins, s1 = game.p2Wins, w0 = s0 >= need || (s1 < need && s0 > s1);
+      const ff = ffSlot === 0 || ffSlot === 1;
+      if (ff) { w0 = ffSlot === 1; if (w0) { s0 = need; s1 = Math.min(s1, need - 1); } else { s1 = need; s0 = Math.min(s0, need - 1); } }
+      const sa = sl[0] === M.a ? s0 : s1, sb = sl[0] === M.a ? s1 : s0;
+      tourRecord(T, M, w0 ? sl[0] : sl[1], sa, sb);
+      if (ff) M.ff = sl[ffSlot];
+      T.phase = "bracket";
+      if (T.online) tourAfterNetMatch(T);
+      tourAdvance(T);
+      tourSave();
+      showScreen("tour");
+      if (T.online) tourPush();
+    }
+    // VS CPU cups are saved, so closing the game mid-match counts as a forfeit (no escaping a loss)
+    function tourSave() {
+      const T = game.tour;
+      try {
+        if (T && !T.online && T.phase !== "setup") localStorage.setItem("omni_tourSave", JSON.stringify(T));
+      } catch (_) {}
+    }
+    const tourDropSave = () => { try { localStorage.removeItem("omni_tourSave"); } catch (_) {} };
+    function tourLoadSave() {
+      let T = null;
+      try { T = JSON.parse(localStorage.getItem("omni_tourSave") || "null"); } catch (_) {}
+      if (!T || !T.ents || T.online || T.phase === "setup") return null;
+      if (T.phase === "match" && T.cur) {   // left during a match -> that match is lost
+        const M = tourMatch(T), me = T.ents[M.a].k === "human" ? M.a : M.b, w = me === M.a ? M.b : M.a, need = Math.ceil(tourBO(T, T.cur.r, T.cur.m) / 2);
+        tourRecord(T, M, w, M.a === w ? need : 0, M.b === w ? need : 0);
+        M.ff = me; T.phase = "bracket"; T.unseen = 1;
+        tourAdvance(T);
+        try { localStorage.setItem("omni_tourSave", JSON.stringify(T)); } catch (_) {}
+      }
+      return T;
+    }
+    function tourContinue() {
+      const T = tourLoadSave();
+      if (!T) return;
+      initAudio(); cleanupPeer(); tourEnd();
+      game.mode = "ai";
+      TA.id = T.drawId; TA.champ = T.drawId;   // no draw animation / confetti again
+      delete T.unseen;
+      tourBegin(T);
+      showScreen("tour");
+    }
+    tourLoadSave();   // apply a pending forfeit right away
+
+    function tourAccept(conn) {
+      conn.on("open", () => {
+        const R = game.room, T = R && R.tour;
+        if (!T || !isHost()) { try { conn.close(); } catch (_) {} return; }
+        const cid = conn.metadata && conn.metadata.cid;
+        let ei = cid ? T.ents.findIndex(e => e.cid === cid && e.pid !== "host") : -1;
+        const rejoin = ei >= 0;
+        if (!rejoin) {
+          const humans = T.ents.filter(e => e.k === "human").length;
+          if (T.phase !== "lobby" || humans >= Math.min(TOUR_MAXH, T.size)) {
+            try { conn.send({ type: "full", why: T.phase !== "lobby" ? "busy" : "full" }); } catch (_) {}
+            setTimeout(() => { try { conn.close(); } catch (_) {} }, 600);
+            return;
+          }
+          T.pn = (T.pn || 1) + 1;
+          T.ents.push({ n: "PLAYER " + T.pn, k: "human", pid: conn.peer, cid, c: null, r: false, u: [] });
+          ei = T.ents.length - 1;
+        } else {
+          const e = T.ents[ei];
+          for (const [pid, g] of game.guests) if (pid === e.pid) game.guests.delete(pid);   // forget the dead link
+          e.pid = conn.peer; e.k = "human"; delete e.away;
+        }
+        let slot = TOUR_SPEC;
+        if (game.screen === "battle" && cid) {
+          const k = R.slots.findIndex(s => s.cid === cid);
+          if (k >= 0) { R.slots[k] = { kind: "human", id: conn.peer, cid, char: R.slots[k].char, ready: true }; slot = k; delete game.waitSeats[k]; }
+        }
+        game.guests.set(conn.peer, { conn, slot });
+        delete game.remoteInputs[slot];
+        try { conn.send({ type: "welcome", slot, room: "1v1", rejoin, tour: true }); } catch (_) {}
+        if (game.screen === "battle") {
+          try { conn.send(Object.assign(roomMsg("tourResume"), { slot, p1Wins: game.p1Wins, p2Wins: game.p2Wins, round: game.round })); } catch (_) {}
+          hostPushRoom(); hostWaitBroadcast();
+          showBanner(slot === TOUR_SPEC ? "A PLAYER IS BACK (WATCHING)" : `P${slot + 1} RECONNECTED!`, 1300);
+          return;
+        }
+        if (T.phase === "bracket") tourAdvance(T);
+        tourPush();
+      });
+      conn.on("data", (msg) => hostOnData(conn, msg));
+      const drop = () => hostDrop(conn);
+      conn.on("close", drop);
+      conn.on("error", drop);
+    }
+
+    // in-battle inputs of an online cup match: the host may be either fighter, or only watching
+    function tourNetInputs(p1, p2, local) {
+      return [p1, p2].map((f, k) => {
+        if (k === game.mySlot) return local;
+        const seat = game.room && game.room.slots[k];
+        if (seat && seat.kind === "human") return netTakeInput(k);
+        f._aiDiffForce = (seat && seat.diff) || "normal";
+        return computeAIInput(f, k ? p1 : p2);
+      });
+    }
+
+    // ---------- hooks into the existing game
+    screens.tour = document.getElementById("screenTour");
+    { const _hwt = hostWaitTick;
+      hostWaitTick = function () {
+        const r = _hwt(), T = game.tour, R = game.room;
+        if (T && T.online && T.phase === "match" && T.cur && T.cur.sl && R && game.screen === "battle") {
+          for (let k = 0; k < 2; k++) if (R.slots[k] && R.slots[k].kind === "cpu" && T.ents[T.cur.sl[k]].k === "human") { tourMatchOver(k); return true; }
+        }
+        return r;
+      }; }
+    { const _ss = showScreen;
+      showScreen = function (name) {
+        const T = game.tour;
+        if (T && !T.online && T.phase === "match" && game.screen === "battle" && name !== "battle" && name !== "tour") { tourMatchOver(0); return; }
+        const rb = document.getElementById("btnPauseRestart");
+        if (rb) rb.style.display = T && name === "battle" ? "none" : "";
+        const pm = document.getElementById("btnPauseMenu");
+        if (pm) { if (!pm.dataset.t0) pm.dataset.t0 = pm.textContent; pm.textContent = T && !T.online && name === "battle" ? TX("ยอมแพ้ (ปรับแพ้แมตช์นี้)", "FORFEIT (lose this match)") : pm.dataset.t0; }
+        if (game.tour && name !== "tour" && name !== "battle") tourEnd();
+        _ss(name);
+        if (name === "tour") renderTour();
+      }; }
+    { const _ors = openResultScreen;
+      openResultScreen = function () {
+        if (!game.tour) return _ors();
+        if (game.replaying) return;
+        if (isGuest()) return;   // guests wait for the host's bracket update
+        tourMatchOver();
+      }; }
+    { const _uhl = updateHudLabels;
+      updateHudLabels = function () {
+        _uhl();
+        const T = game.tour;
+        if (!T || !T.cur || !T.cur.sl) return;
+        const me = tourMyIdx(T);
+        const lab = (i, id) => { const e = T.ents[i]; return charOf(id).name.toUpperCase() + " · " + (i === me ? "YOU" : e.k === "human" ? e.n : "CPU " + (e.d || "normal").toUpperCase()); };
+        document.getElementById("hudP1Name").textContent = lab(T.cur.sl[0], game.p1Char);
+        const fin = tourIsFinalM(T, T.cur.r, T.cur.m);
+        document.getElementById("hudP2Name").textContent = lab(T.cur.sl[1], game.p2Char) + " · " + (fin ? "GRAND FINAL" : tourIsThird(T, T.cur.r, T.cur.m) ? "3RD PLACE" : tourRoundShort(T, T.cur.r));
+        document.body.classList.toggle("tr-final", fin && game.screen === "battle");
+      }; }
+    { const _cp = cleanupPeer;
+      cleanupPeer = function (keepRoom) { if (game.tour && game.tour.online) tourEnd(); return _cp(keepRoom); }; }
+    { const _srt = setRoomType;
+      setRoomType = function (t) {
+        game.roomTour = t === "tour";
+        _srt(game.roomTour ? "1v1" : t);
+        document.querySelectorAll("#roomTypeRow .rt-pill").forEach(b => b.classList.toggle("active", b.dataset.rt === (game.roomTour ? "tour" : game.roomTag ? "tag" : game.roomType)));
+        const hint = document.getElementById("roomTypeHint");
+        if (hint && game.roomTour) hint.textContent = `Knockout cup of 8 / 16 / 32, drawn at random. Up to ${TOUR_MAXH} players; every empty seat is a CPU.`;
+      }; }
+    { const _nr = newRoom;
+      newRoom = function (type) {
+        _nr(type);
+        if (!game.roomTour || game.endless) return;
+        const T = tourNew(true);
+        T.code = game.roomCode;
+        T.ents = [{ n: "HOST", k: "human", pid: "host", cid: NET_CID, c: netCharOk(TCFG.char) ? TCFG.char : null, r: false, u: [] }];
+        game.room.tour = T; game.room.tag = false; game.team2 = false; game.tag = false;
+        tourBegin(T);
+        setTimeout(() => { if (isHost() && game.tour === T && game.screen === "lobby") showScreen("tour"); }, 0);
+      }; }
+    { const _ha = hostAccept;
+      hostAccept = function (conn) { return game.room && game.room.tour ? tourAccept(conn) : _ha(conn); }; }
+    { const _hod = hostOnData;
+      hostOnData = function (conn, msg) {
+        const T = game.room && game.room.tour;
+        if (!T || !msg) return _hod(conn, msg);
+        if (msg.type === "tourPick" || msg.type === "tourReady") {
+          const g = game.guests.get(conn.peer);
+          if (g && g.conn === conn) tourApply(T, T.ents.findIndex(e => e.pid === conn.peer), msg);
+          return;
+        }
+        if (msg.type === "pick" || msg.type === "team" || msg.type === "rematchReady") return;
+        return _hod(conn, msg);
+      }; }
+    { const _hd = hostDrop;
+      hostDrop = function (conn) {
+        const R = game.room, T = R && R.tour;
+        if (!T) return _hd(conn);
+        const g = game.guests.get(conn.peer);
+        if (!g || g.conn !== conn) return;
+        if (game.screen === "battle" && (g.slot === 0 || g.slot === 1)) { _hd(conn); return; }   // seat waits 60 s, then a CPU (the bracket is fixed after the match)
+        game.guests.delete(conn.peer);
+        delete game.remoteInputs[g.slot];
+        const ei = T.ents.findIndex(e => e.pid === conn.peer);
+        if (ei >= 0) {
+          if (T.phase === "lobby") T.ents.splice(ei, 1);
+          else { const e = T.ents[ei]; e.k = "cpu"; e.d = e.d || "normal"; e.away = 1; e.r = false; }
+        }
+        if (T.phase === "bracket") { tourAdvance(T); tourMaybeStart(); }
+        tourPush();
+      }; }
+    { const _god = guestOnData;
+      guestOnData = function (msg) {
+        if (!msg || !msg.type) return;
+        const tr = !!((msg.room && msg.room.tour) || msg.tour);
+        if (msg.type === "welcome" && msg.tour) {
+          game.mode = "online"; game.mySlot = msg.slot | 0; game.team2 = false; game.tag = false;
+          netRememberRoom(game.roomCode);
+          if (msg.rejoin) { netReconnect.stop(); netWaitUI(null); game.netFrozen = false; }
+          setLobbyStatus(TX("เข้าห้อง Tournament แล้ว!", "Joined the tournament room!"), "ok");
+          return;
+        }
+        if (msg.type === "tour" || (msg.type === "room" && tr)) {
+          if (!game.tour) tourBegin({});
+          applyRoomMsg(msg);
+          game.tour = game.room.tour;
+          if (msg.type === "tour" && game.screen !== "tour" && !(game.screen === "battle" && game.tour.phase === "match")) showScreen("tour");
+          else if (msg.type === "room" && game.screen === "lobby") showScreen("tour");
+          else if (game.screen === "tour") renderTour();
+          return;
+        }
+        if (msg.type === "tourGo" || msg.type === "tourResume") {
+          if (!game.tour) tourBegin({});
+          applyRoomMsg(msg);
+          game.tour = game.room.tour;
+          game.mySlot = msg.slot | 0;
+          if (msg.type === "tourResume") { netReconnect.stop(); netWaitUI(null); }
+          startMatch();
+          if (msg.type === "tourResume") { game.p1Wins = msg.p1Wins; game.p2Wins = msg.p2Wins; game.round = msg.round; updateHudLabels(); }
+          return;
+        }
+        if (game.tour && (msg.type === "matchEnd" || msg.type === "toSelect" || msg.type === "startMatch" || msg.type === "rematch")) return;
+        return _god(msg);
+      }; }
+    { const _mb = menuBuild;
+      menuBuild = function () {
+        _mb();
+        const list = document.getElementById("mgList");
+        if (!list || document.getElementById("mgTour")) return;
+        let cont = null;
+        const main = menuItem("Tournament" + sub(TX("น็อคเอาท์ 8 · 16 · 32 คน · จับสลาก", "Knockout cup · 8 · 16 · 32 · random draw")), () => {
+          const sv = tourLoadSave();
+          cont.dataset.view = sv && (sv.phase !== "done" || sv.unseen) ? "tour" : "none";
+          if (sv) cont.innerHTML = (sv.unseen ? TX("ผลทัวร์ (ปรับแพ้)", "Cup result (forfeit)") : TX("เล่นต่อ", "Continue cup")) + sub(sv.unseen ? TX("คุณออกระหว่างแมตช์", "You left during a match") : `${sv.size} · ${sv.cur ? tourRoundName(sv, sv.cur.r) : ""}`);
+          menuSetView("tour");
+        });
+        main.id = "mgTour"; main.dataset.view = "main";
+        const endless = document.getElementById("btnModeEndless");
+        list.insertBefore(main, endless && endless.parentElement === list ? endless : null);
+        const add = (el) => { el.dataset.view = "tour"; list.appendChild(el); };
+        cont = menuItem("Continue cup", tourContinue); add(cont); cont.dataset.view = "none";
+        add(menuItem("VS CPU" + sub(TX("คุณ + บอทเต็มสาย", "You vs a bracket of CPUs")), tourOpenOffline));
+        add(menuItem("Online" + sub(TX("เล่นกับเพื่อน · ที่ว่างเป็นบอท", "With friends · empty seats are CPU")), tourOpenOnline));
+        const back = menuItem("← " + TX("ย้อนกลับ", "Back"), () => menuSetView("main")); back.classList.add("mg-back"); add(back);
+        MENU.titles.tour = "TOURNAMENT · " + TX("เลือกรูปแบบ", "choose format");
+        menuSetView("main");
+      }; }
+
+    // ---------- Grand Final: a longer intro with a full-screen show, gold HUD, confetti for the champion
+    { const _smT = startMatch;
+      startMatch = function () {
+        _smT();
+        const T = game.tour;
+        if (!T || !T.cur || T.phase !== "match" || !tourIsFinalM(T, T.cur.r, T.cur.m)) { document.body.classList.remove("tr-final"); return; }
+        if (!isGuest()) game.phaseTimer += 210;   // fighters wait while the show plays (guests follow the host)
+        tourFinalFx(T);
+      }; }
+    function tourFinalFx(T) {
+      let el = document.getElementById("trFinalFx");
+      if (!el) { el = document.createElement("div"); el.id = "trFinalFx"; document.body.appendChild(el); }
+      const me = tourMyIdx(T), sl = T.cur.sl || [];
+      const side = (i, c, cls) => `<div class="gf-side ${cls}"><img data-c="${c}" alt=""><b>${charOf(c).name}</b><span>${tourLabel(T, i, me)}</span></div>`;
+      el.innerHTML = `<div class="gf-rays"></div><div class="gf-title">GRAND FINAL<small>OMNI CUP · BO${game.bestOf}</small></div>` +
+        side(sl[0], game.p1Char, "l") + `<div class="gf-vs">VS</div>` + side(sl[1], game.p2Char, "r") + `<div class="gf-cup">🏆</div>`;
+      el.querySelectorAll("img[data-c]").forEach(im => { im.src = portraitOf(im.dataset.c); });
+      el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
+      if (typeof playSfx === "function") playSfx("special");
+      setTimeout(() => { try { announceVoice("GRAND FINAL", 0.7, 0.9); } catch (_) {} }, 600);
+      clearTimeout(tourFinalFx._t);
+      tourFinalFx._t = setTimeout(() => el.classList.remove("on"), 3500);
+    }
+    function tourConfetti() {
+      let el = document.getElementById("trConfetti");
+      if (!el) { el = document.createElement("div"); el.id = "trConfetti"; document.body.appendChild(el); }
+      const cols = ["#fde047", "#f97316", "#38bdf8", "#f43f5e", "#a3e635", "#ffffff"];
+      el.innerHTML = Array.from({ length: 90 }, () => `<i style="left:${Math.random() * 100}%;background:${trRand(cols)};animation-delay:${(Math.random() * 1.2).toFixed(2)}s;animation-duration:${(2.4 + Math.random() * 1.6).toFixed(2)}s;transform:rotate(${Math.floor(Math.random() * 360)}deg)"></i>`).join("");
+      el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
+      clearTimeout(tourConfetti._t); tourConfetti._t = setTimeout(() => el.classList.remove("on"), 4800);
+    }
+
+    // ---------- the screen
+    const TA = { id: 0, t0: 0, timer: 0, champ: 0 };
+    const trDiffName = (d) => d === "random" ? "🎲 RANDOM" : (d || "normal").toUpperCase();
+    function trImg(c, cls) { return c ? `<img class="${cls}" data-c="${c}" alt="">` : `<i class="${cls} q">?</i>`; }
+    function trPills(T, k, vals, label, can, dis) {
+      return `<div class="tr-row"><span>${label}</span>` + vals.map(([v, txt]) =>
+        `<button type="button" class="rt-pill${String(T[k]) === String(v) ? " active" : ""}" data-act="set" data-k="${k}" data-v="${v}"${!can || (dis && dis(v)) ? " disabled" : ""}>${txt}</button>`).join("") + `</div>`;
+    }
+    function trPicker(T, e, sel) {
+      const free = tourFree(T, e);
+      return `<div class="tr-pick">` + tourPool().map(id =>
+        `<button type="button" class="tr-ch${id === sel ? " on" : ""}" data-act="pick" data-c="${id}"${free.includes(id) ? "" : " disabled"}><img data-c="${id}" alt=""><span>${charOf(id).name}</span></button>`).join("") +
+        `<button type="button" class="tr-ch rnd" data-act="pick" data-c="random"><i>🎲</i><span>RANDOM</span></button></div>`;
+    }
+    function trSetupHTML(T, me) {
+      const can = !T.online || isHost(), humans = T.ents.filter(e => e.k === "human").length;
+      const mine = T.ents[me];
+      let h = `<div class="tr-card">`;
+      h += trPills(T, "size", [[8, "8"], [16, "16"], [32, "32"]], TX("จำนวนคน", "FIGHTERS"), can, v => v < humans);
+      h += trPills(T, "bo", [[1, "BO1"], [3, "BO3"], [5, "BO5"]], TX("แมตช์ละ", "MATCH"), can);
+      h += trPills(T, "diff", [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"], ["extreme", "Extreme"], ["random", "🎲 Random"]], TX("ระดับบอท", "CPU LEVEL"), can);
+      h += trPills(T, "rule", [["lone", "🐺 LONE WOLF"], ["legion", "⚔️ LEGION"]], TX("กติกาตัวละคร", "FIGHTER RULE"), can);
+      h += `<div class="tr-note">${TOUR_RULES[T.rule].name}: ${TX(TOUR_RULES[T.rule].th, TOUR_RULES[T.rule].en)}${T.diff === "random" ? " · " + TX("บอทแต่ละตัวได้ระดับสุ่ม", "every CPU gets a random level") : ""} · ${TX(`ชิงที่ 3 + Grand Final เป็น BO${T.bo + 2}`, `3rd place match + Grand Final is BO${T.bo + 2}`)}</div>`;
+      h += `</div>`;
+      h += `<div class="tr-act">`;
+      if (can) h += `<button type="button" class="btn btn-primary" data-act="draw" data-main="1"${tourCanDraw(T) ? "" : " disabled"}>🎲 ${TX("จับสลากแบ่งสาย", "DRAW THE BRACKET")}</button>`;
+      if (can) { if (!tourCanDraw(T)) h += `<div class="tr-wait">${T.online ? TX("รอทุกคนเลือกตัว", "Everyone must pick a fighter") : TX("เลือกตัวละครด้านล่างก่อน", "Pick your fighter below")}</div>`; }
+      else h += `<div class="tr-wait">${TX("รอ Host จับสลาก...", "Waiting for the host to draw the bracket...")}</div>`;
+      h += `<button type="button" class="btn" data-act="leave">${T.online ? TX("ออกจากห้อง", "LEAVE ROOM") : TX("กลับ", "BACK")}</button></div>`;
+      if (T.online) {
+        h += `<div class="tr-card"><div class="tr-h">${TX("ผู้เล่นในห้อง", "PLAYERS")} ${humans}/${Math.min(TOUR_MAXH, T.size)} <span class="tr-net" id="trNet"></span></div><div class="tr-pl">` +
+          T.ents.map((e, i) => `<div class="tr-pr${i === me ? " me" : ""}">${trImg(T.rule === "lone" ? e.c : null, "tr-pt")}<b>${i === me ? "YOU" : e.n}</b><span>${T.rule === "lone" ? (e.c ? charOf(e.c).name + " ✓" : TX("กำลังเลือก...", "picking...")) : TX("เลือกตัวก่อนแต่ละแมตช์", "picks before each match")}</span></div>`).join("") +
+          `</div><div class="tr-note">${humans < T.size ? TX(`อีก ${T.size - humans} ที่เป็นบอท`, `${T.size - humans} seats will be CPU`) : ""}</div></div>`;
+      }
+      if (T.rule === "lone" && mine) h += `<div class="tr-card"><div class="tr-h">${TX("ตัวละครของคุณ (ใช้ทั้งทัวร์)", "YOUR FIGHTER (for the whole cup)")}: <b>${mine.c ? charOf(mine.c).name : "—"}</b></div>${trPicker(T, mine, mine.c)}</div>`;
+      return h;
+    }
+    function trFinish(T, me) {
+      if (me < 0) return "";
+      if (T.champ === me) return "🏆 " + TX("คุณคือแชมป์!", "YOU ARE THE CHAMPION!");
+      const fr = T.rounds[T.rounds.length - 1] || [];
+      if (T.phase === "done" && T.second === me && !(fr[0] && fr[0].ff === me)) return "🥈 " + TX("รองแชมป์", "RUNNER-UP");
+      if (T.phase === "done" && T.third === me) return "🥉 " + TX("อันดับ 3", "3RD PLACE");
+      if (T.phase === "done" && fr[1] && (fr[1].a === me || fr[1].b === me) && fr[1].ff !== me) return TX("อันดับ 4", "4TH PLACE");
+      for (let r = 0; r < T.rounds.length; r++) {
+        const M = T.rounds[r].find(M => M.a === me || M.b === me);
+        if (M && M.w >= 0 && M.w !== me && M.ff === me) return "🏳️ " + TX("ปรับแพ้ใน ", "FORFEIT in the ") + tourRoundName(T, r) + " · " + TX("คุณออกระหว่างแมตช์", "you left the match");
+        if (M && M.w >= 0 && M.w !== me) return TX("คุณตกรอบ ", "You went out in the ") + tourRoundName(T, r) + " · " + TX("แพ้ ", "lost to ") + tourLabel(T, M.w, me) + ` ${Math.max(M.sa, M.sb)}-${Math.min(M.sa, M.sb)}`;
+      }
+      return "";
+    }
+    function trStatusHTML(T, me) {
+      const host = !T.online || isHost();
+      let last = "";
+      if (T.last) {
+        const L = T.rounds[T.last.r][T.last.m], lo = L.w === L.a ? L.b : L.a, ws = Math.max(L.sa, L.sb), ls = Math.min(L.sa, L.sb);
+        last = `${tourLabel(T, L.w, me)} ${TX("ชนะ", "beat")} ${tourLabel(T, lo, me)} ${ws}-${ls}`;
+        const myNext = T.cur && tourInCur(T, me) ? tourMatchName(T, T.cur.r, T.cur.m) : "";
+        if (L.w === me) last = `✅ ${TX("ชนะ", "VICTORY")} ${ws}-${ls} vs ${tourLabel(T, lo, me)}` + (myNext ? ` → ${myNext}` : "");
+        else if (lo === me) last = myNext ? `❌ ${TX("แพ้รอบรอง", "Lost the semi-final")} ${ws}-${ls} · → ${myNext}` : `❌ ${TX("ตกรอบ", "ELIMINATED")} · ${tourLabel(T, L.w, me)} ${ws}-${ls}`;
+        if (L.ff === me) last = `🏳️ ${TX("ปรับแพ้ (ออกระหว่างแมตช์)", "FORFEIT — you left the match")} · ${tourLabel(T, L.w, me)} ${TX("เข้ารอบ", "goes through")}`;
+        else if (L.ff >= 0) last += ` (${tourLabel(T, L.ff, me)} ${TX("ออกจากเกม", "left")} · FORFEIT)`;
+        last = `<div class="tr-last">${last}</div>`;
+      }
+      const leave = `<button type="button" class="btn" data-act="leave">${T.online ? TX("ออกจากห้อง", "LEAVE ROOM") : T.phase === "done" ? TX("หน้าหลัก", "MAIN MENU") : TX("บันทึก & ออก", "SAVE & EXIT")}</button>`;
+      if (T.phase === "done") {
+        const c = T.ents[T.champ], fm = T.rounds[T.rounds.length - 1][0], cc = fm.w === fm.a ? fm.ca : fm.cb;
+        let btn = "";
+        if (!T.online) btn = `<button type="button" class="btn btn-primary" data-act="again" data-main="1">${TX("เล่นอีกครั้ง", "PLAY AGAIN")}</button>`;
+        else if (host) btn = `<button type="button" class="btn btn-primary" data-act="again" data-main="1">${TX("ทัวร์ใหม่", "NEW CUP")}</button>`;
+        return `<div class="tr-card tr-st tr-done"><div class="tr-champ"><div class="tr-cupi">🏆</div>${trImg(cc || c.c, "tr-big")}</div>` +
+          `<div class="tr-info"><div class="tr-h">OMNI CUP ${TX("แชมป์", "CHAMPION")}</div><div class="tr-cn">${tourLabel(T, T.champ, me)}</div><div class="tr-note">${cc ? charOf(cc).name : ""}${c.k === "cpu" ? " · CPU " + (c.d || "").toUpperCase() : ""}</div><div class="tr-pod">🥇 ${tourLabel(T, T.champ, me)}${T.second >= 0 ? " · 🥈 " + tourLabel(T, T.second, me) : ""}${T.third >= 0 ? " · 🥉 " + tourLabel(T, T.third, me) : ""}</div><div class="tr-fin">${trFinish(T, me)}</div>${me >= 0 && T.ents[me] && T.ents[me].k === "human" ? "" : last}</div>` +
+          `<div class="tr-act">${btn}${leave}</div></div>`;
+      }
+      const M = tourMatch(T);
+      let h = `<div class="tr-card tr-st">`, act = "", pick = "";
+      if (M) {
+        const side = (i) => { const e = T.ents[i]; return `<div class="side${i === me ? " me" : ""}">${trImg(e.c, "tr-big")}<b>${tourLabel(T, i, me)}</b><span>${e.c ? charOf(e.c).name : TX("ยังไม่เลือก", "not picked")}${e.k === "cpu" ? " · CPU " + (e.d || "normal").toUpperCase() : T.online && e.r ? " · READY ✓" : ""}</span></div>`; };
+        const pend = T.rounds[T.cur.r].filter(X => X.w < 0 || X.rv === 0).length - 1;
+        const fin = tourIsFinalM(T, T.cur.r, T.cur.m);
+        h += `<div class="tr-info"><div class="tr-h${fin ? " tr-gf" : ""}">${fin ? "🏆 " : ""}${tourMatchName(T, T.cur.r, T.cur.m)} · BO${tourBO(T, T.cur.r, T.cur.m)} · ${TX("แมตช์ถัดไป", "NEXT MATCH")}</div>${last}${pend > 0 ? `<div class="tr-note">${TX(`ผลอีก ${pend} คู่จะรู้หลังแมตช์นี้จบ`, `${pend} other result${pend > 1 ? "s" : ""} will be revealed after this match`)}</div>` : ""}`;
+        const inIt = M.a === me || M.b === me, e = T.ents[me];
+        if (T.phase === "match") h += `<div class="tr-wait">${TX("กำลังแข่ง...", "Match in progress...")}</div>`;
+        else if (inIt && e) {
+          if (T.rule === "legion" && !(T.online && e.r)) pick = `<div class="tr-pk"><div class="tr-h">${TX("เลือกตัวสำหรับแมตช์นี้ (ตัวที่ใช้แล้วเป็นสีเทา)", "Pick your fighter for this match (used fighters are greyed out)")}</div>${trPicker(T, e, e.c)}</div>`;
+          if (!T.online) act = `<button type="button" class="btn btn-primary" data-act="fight" data-main="1"${e.c ? "" : " disabled"}>⚔️ FIGHT!</button>`;
+          else if (T.go) h += `<div class="tr-wait">${TX("กำลังเริ่ม...", "STARTING...")}</div>`;
+          else if (e.r) h += `<div class="tr-wait">READY ✓ · ${TX("รออีกฝ่าย...", "waiting for your opponent...")}</div>`;
+          else act = `<button type="button" class="btn btn-primary" data-act="ready" data-main="1"${e.c ? "" : " disabled"}>READY</button>`;
+        } else {
+          h += `<div class="tr-wait">${T.go ? TX("กำลังเริ่ม...", "STARTING...") : T.online ? TX("รอผู้เล่นในแมตช์นี้กด READY · คุณจะได้ดูสด", "Waiting for these players to press READY · you will watch it live") : ""}</div>`;
+        }
+        h += `</div><div class="tr-vs">${side(M.a)}<div class="vs">VS</div>${side(M.b)}</div>`;
+      } else h += `<div class="tr-info">${last}</div>`;
+      return h + `<div class="tr-act">${act}${leave}</div>${pick}</div>`;
+    }
+    function trBracketHTML(T, me) {
+      const R = tourRounds(T);
+      const entry = (r, i, M, side) => {
+        const idx = M ? (side ? M.b : M.a) : -1, ent = T.ents[idx];
+        const seed = r === 0 ? ` data-seed="${2 * i + side}"` : "";
+        if (!ent) return `<div class="tr-e tbd"${seed}><i class="tr-pt q"></i><span class="tr-n">—</span><span class="tr-fl"></span></div>`;
+        const done = M.w >= 0 && M.rv !== 0, ch = done ? (side ? M.cb : M.ca) : ent.c, sc = done ? (side ? M.sb : M.sa) + (M.ff === idx ? " FF" : "") : "";
+        const cls = (done ? (M.w === idx ? " w" : " l") : "") + (idx === me ? " me" : "");
+        const badge = ent.k === "cpu" ? `<em class="tr-d d-${ent.d}">${TOUR_DL[ent.d] || "N"}</em>` : "";
+        return `<div class="tr-e${cls}"${seed} title="${tourLabel(T, idx, me)}${ch ? " · " + charOf(ch).name : ""}${ent.k === "cpu" ? " · CPU " + (ent.d || "").toUpperCase() : ""}">${trImg(ch, "tr-pt")}<span class="tr-n">${tourLabel(T, idx, me)}</span>${badge}<b>${sc}</b><span class="tr-fl"></span></div>`;
+      };
+      const match = (r, i) => {
+        const M = T.rounds[r] && T.rounds[r][i];
+        const live = T.cur && T.cur.r === r && T.cur.m === i, mine = M && (M.a === me || M.b === me);
+        return `<div class="tr-m${live ? " live" : ""}${mine ? " mine" : ""}${M && M.w >= 0 && M.rv !== 0 ? " done" : ""}">${entry(r, i, M, 0)}${entry(r, i, M, 1)}</div>`;
+      };
+      const col = (r, from, to, fin) => {
+        let h = `<div class="tr-col${fin ? " fin" : ""}"><div class="tr-chd">${fin ? "🏆 GRAND FINAL" : tourRoundShort(T, r)}</div><div class="tr-ms">`;
+        for (let i = from; i < to; i++) h += match(r, i);
+        if (fin) h += `<div class="tr-3rd"><div class="tr-chd">🥉 3RD PLACE</div>${match(r, 1)}</div>`;
+        return h + `</div></div>`;
+      };
+      let h = `<div class="tr-br s${T.size}">`;
+      for (let r = 0; r < R - 1; r++) { const n = T.size >> (r + 1); h += col(r, 0, n / 2); }
+      h += col(R - 1, 0, 1, true);
+      for (let r = R - 2; r >= 0; r--) { const n = T.size >> (r + 1); h += col(r, n / 2, n); }
+      return h + `</div>`;
+    }
+    function renderTour() {
+      const body = document.getElementById("trBody"), T = game.tour;
+      if (!body) return;
+      if (!T) { body.innerHTML = ""; return; }
+      const me = tourMyIdx(T);
+      let h = `<div class="tr-top"><div class="tr-logo">OMNI CUP<small>${T.size} FIGHTERS · BO${T.bo} · CPU ${trDiffName(T.diff)} · ${TOUR_RULES[T.rule].name}${T.online ? " · ONLINE" : " · VS CPU"}</small></div>`;
+      if (T.online && T.code) h += `<div class="tr-code">ROOM <b>${T.code}</b>${isHost() ? ` <button type="button" class="btn" data-act="copy">${TX("คัดลอก", "COPY")}</button>` : ""}</div>`;
+      h += `</div>`;
+      if (T.phase === "setup" || T.phase === "lobby") h += trSetupHTML(T, me);
+      else h += trStatusHTML(T, me) + trBracketHTML(T, me);
+      body.innerHTML = h;
+      if (!T.online && T.phase !== "setup" && T.phase !== "done") tourSave();
+      body.querySelectorAll("img[data-c]").forEach(im => { im.src = portraitOf(im.dataset.c); });
+      trNetLine();
+      if (T.drawId && T.phase !== "setup" && T.phase !== "lobby" && TA.id !== T.drawId) {
+        TA.id = T.drawId; TA.t0 = performance.now();
+        if (TA.timer) clearInterval(TA.timer);
+        TA.timer = setInterval(tourAnimTick, 55);
+        if (typeof playSfx === "function") playSfx("special");
+      }
+      tourAnimTick();
+      document.body.classList.remove("tr-final");
+      if (T.phase === "done" && TA.champ !== T.drawId && T.champ >= 0) {
+        TA.champ = T.drawId;
+        if (!T.unseen) { tourConfetti(); if (typeof playSfx === "function") playSfx("perfect"); }
+      }
+    }
+    // draw ceremony: the first-round seats flicker through names, then lock in one by one
+    function tourAnimTick() {
+      const T = game.tour, body = document.getElementById("trBody");
+      if (!T || !body || game.screen !== "tour" || !TA.timer) { if (body) body.classList.remove("drawing"); return; }
+      const k = Math.floor((performance.now() - TA.t0) / 1700 * T.size);
+      const names = T.ents.map((_, i) => tourLabel(T, i, tourMyIdx(T)));
+      body.querySelectorAll(".tr-e[data-seed]").forEach(el => {
+        const hid = +el.dataset.seed >= k;
+        el.classList.toggle("hid", hid);
+        if (hid) { const f = el.querySelector(".tr-fl"); if (f) f.textContent = trRand(names); }
+      });
+      body.classList.toggle("drawing", k < T.size);
+      if (k >= T.size) { clearInterval(TA.timer); TA.timer = 0; if (typeof playSfx === "function") playSfx("block"); }
+    }
+    function trNetLine() {
+      const el = document.getElementById("trNet");
+      if (!el) return;
+      const t = isHost() ? (game.peer && game.peer.open ? "● ONLINE" : "connecting...") : "";
+      if (el.textContent !== t) el.textContent = t;
+    }
+    setInterval(() => { if (game.screen === "tour" && game.tour && game.tour.phase === "lobby") trNetLine(); }, 800);
+
+    document.getElementById("screenTour").addEventListener("click", (ev) => {
+      const b = ev.target.closest && ev.target.closest("[data-act]");
+      const T = game.tour;
+      if (TA.timer && T && ev.target.closest(".tr-br")) { TA.t0 = -1e9; tourAnimTick(); }   // tap the bracket to skip the draw
+      if (!b || b.disabled || !T) return;
+      initAudio();
+      const act = b.dataset.act;
+      if (act === "set") tourSetOpt(b.dataset.k, b.dataset.v);
+      else if (act === "pick") {
+        if (T.phase === "setup" || T.phase === "lobby") { if (b.dataset.c !== "random") { TCFG.char = b.dataset.c; tcfgSave(); } }
+        tourAct("tourPick", b.dataset.c);
+      }
+      else if (act === "ready") tourAct("tourReady");
+      else if (act === "draw") { if (tourCanDraw(T)) { tourDraw(T); if (T.online) tourPush(); renderTour(); } }
+      else if (act === "fight") tourFightOffline();
+      else if (act === "again") {
+        if (!T.online) { tourDropSave(); const c = T.rule === "lone" ? (T.ents.find(e => e.k === "human") || {}).c : null; const N = tourNew(false); N.ents = [{ n: "YOU", k: "human", c: c || (netCharOk(TCFG.char) ? TCFG.char : null), r: false, u: [] }]; game.tour = N; renderTour(); }
+        else if (isHost()) {
+          const N = tourNew(true); N.code = T.code; N.pn = T.pn;
+          const ents = T.ents.filter(e => e.k === "human" && (e.pid === "host" || game.guests.has(e.pid)));
+          N.ents = ents.map(e => ({ n: e.n, k: "human", pid: e.pid, cid: e.cid, c: N.rule === "lone" ? e.c || null : null, r: false, u: [] }));
+          game.room.tour = N; game.tour = N; tourPush(); renderTour();
+        }
+      }
+      else if (act === "copy") { const code = T.code; if (code && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(() => { b.textContent = "✓"; }).catch(() => {}); }
+      else if (act === "leave") { if (!T.online && T.phase === "done") tourDropSave(); cleanupPeer(); showScreen("menu"); }
+    });
+    window.addEventListener("keydown", (e) => {
+      if (game.screen !== "tour" || e.repeat) return;
+      if (e.code === "Enter" || e.code === "NumpadEnter") {
+        const b = document.querySelector("#trBody [data-main]:not(:disabled)");
+        if (b) { e.preventDefault(); b.click(); }
+      }
+    });
+
+    /* =========================================================================
+       ♾️ ENDLESS 100 — the run ends at round 100 (clear it = win)
+       rounds 50-75: enemy bots HP ×1.5 · DMG +30% (EXTREME+) · rounds 76-100: HP ×2 · DMG +70% (EXTREME++)
+       ========================================================================= */
+    const ENDLESS_MAX = 100;
+    // after 100 (BEYOND): every 10 rounds the bots get another HP +25% and DMG +10%
+    function endlessBuff(r) {
+      r = r || (game.endless ? game.endless.round : 1);
+      if (r > ENDLESS_MAX) { const lv = Math.floor((r - ENDLESS_MAX - 1) / 10) + 1; return { hp: 2 + 0.25 * lv, dmg: 1.7 + 0.1 * lv, tag: "EXTREME+++ Lv" + lv, lv }; }
+      return r >= 76 ? { hp: 2, dmg: 1.7, tag: "EXTREME++" } : r >= 50 ? { hp: 1.5, dmg: 1.3, tag: "EXTREME+" } : null;
+    }
+    const endlessRoundTxt = () => { const r = game.endless ? game.endless.round : 1; return r > ENDLESS_MAX ? `ROUND ${r} · BEYOND` : `ROUND ${r}/${ENDLESS_MAX}`; };
+    // cleared round 100: keep going or end the run here
+    function endlessClearPrompt() {
+      const E = game.endless;
+      game.phase = "clear";
+      if (game.mode === "online") {   // online: no stop, the run just keeps going
+        E.beyond = true; game.phase = "roundEnd";
+        showBanner("🏆 ENDLESS CLEAR 100! · BEYOND", 2200);
+        endlessNext();
+        return;
+      }
+      let el = document.getElementById("endlessClear");
+      if (!el) {
+        el = document.createElement("div"); el.id = "endlessClear";
+        el.innerHTML = `<div class="ec-card"><div class="ec-cup">🏆</div><h2>ENDLESS CLEAR!</h2><p>100 / 100 · ${TX("รอดครบ 100 รอบ!", "You survived all 100 rounds!")}</p>` +
+          `<p class="ec-sub">${TX("เล่นต่อ: บอทแรงขึ้นทุก 10 รอบ (HP +25%, DMG +10%) · แพ้เมื่อไหร่เริ่มรอบ 1 ใหม่ · สถิติ BEST นับต่อ", "Keep going: bots get HP +25% and DMG +10% every 10 rounds · lose and the next run starts at round 1 · your BEST keeps counting")}</p>` +
+          `<div class="ec-btns"><button type="button" class="btn btn-primary" data-ec="go">▶ CONTINUE (101+)</button><button type="button" class="btn" data-ec="end">END RUN</button></div></div>`;
+        document.body.appendChild(el);
+        el.addEventListener("click", (e) => {
+          const b = e.target.closest && e.target.closest("[data-ec]");
+          if (!b || !game.endless || game.phase !== "clear") return;
+          initAudio(); el.classList.remove("on");
+          if (b.dataset.ec === "go") { game.endless.beyond = true; game.phase = "roundEnd"; endlessNext(); }
+          else { game.endless.round = ENDLESS_MAX + 1; game.endless.endRun = true; game.phase = "matchEnd"; openResultScreen(); }
+        });
+        window.addEventListener("keydown", (e) => {
+          if (!el.classList.contains("on") || (e.code !== "Enter" && e.code !== "NumpadEnter")) return;
+          e.preventDefault(); e.stopImmediatePropagation(); el.querySelector('[data-ec="go"]').click();
+        }, true);
+      }
+      el.classList.add("on");
+      if (typeof playSfx === "function") playSfx("perfect");
+    }
+    function endlessTag() { const b = game.endless && endlessBuff(); return b ? b.tag : endlessDiff().toUpperCase(); }
+    { const _sr = startRound;
+      startRound = function () {
+        _sr();
+        const E = game.endless, b = E && endlessBuff();
+        if (!b) return;
+        game.fighters.forEach(f => { if (f && f.slot % 2 === 1) { f.maxHp *= b.hp; f.hp = f.maxHp; } });
+        updateHudValues(true);
+        if (E.round === 50 || E.round === 76 || (E.round > ENDLESS_MAX && (E.round - ENDLESS_MAX - 1) % 10 === 0)) setTimeout(() => { if (game.screen === "battle") showBanner(`⚠️ BOTS POWER UP · HP ×${b.hp} · DMG +${Math.round((b.dmg - 1) * 100)}%`, 1800); }, 1000);
+      }; }
+    { const _orn = openResultScreenNow;
+      openResultScreenNow = function () {
+        _orn();
+        const E = game.endless;
+        if (E && E.endRun) {
+          document.getElementById("resultWinnerText").textContent = `🏆 ENDLESS CLEAR! ${ENDLESS_MAX}/${ENDLESS_MAX}`;
+          document.getElementById("resultScoreText").textContent = TX("คุณรอดครบ 100 รอบ!", "You survived all 100 rounds!");
+        }
+        achAfterResult();
+      }; }
+
+    /* =========================================================================
+       🏅 ACHIEVEMENTS — 30 badges, 0-5 stars each, saved on this device
+       Training & Watch never count · Versus (same device) only counts Warrior & Flawless
+       ========================================================================= */
+    // TODO: badge art not uploaded yet — every badge uses a placeholder medal (emoji on a coloured coin).
+    //       When the art is ready, set img: "packs/badges/<id>.png" (square, 256×256) on each badge below.
+    const ACH = [
+      { id: "warrior", cat: 0, ico: "⚔️", img: null, name: "Warrior", th: "ชนะแมตช์ (ทุกโหมด)", en: "Win matches (any mode)", t: [10, 50, 200, 500, 1000] },
+      { id: "flawless", cat: 0, ico: "✨", img: null, name: "Flawless", th: "ชนะยกแบบ PERFECT", en: "Win rounds with a PERFECT", t: [5, 25, 100, 250, 500] },
+      { id: "untouch", cat: 0, ico: "🛡️", img: null, name: "Untouchable", th: "ชนะทั้งแมตช์ BO3+ แบบ PERFECT ทุกยก", en: "Win a BO3+ match with a PERFECT in every round", t: [1, 5, 20, 50, 100] },
+      { id: "clock", cat: 0, ico: "⏱️", img: null, name: "Beat the Clock", th: "ชนะยกด้วย TIME OVER", en: "Win rounds on TIME OVER", t: [5, 20, 50, 100, 200] },
+      { id: "comeback", cat: 0, ico: "🔄", img: null, name: "Comeback Kid", th: "ชนะแมตช์ที่แพ้ยกแรก", en: "Win a match after losing the first round", t: [3, 10, 30, 75, 150] },
+      { id: "hard", cat: 1, ico: "💪", img: null, name: "Hard Worker", th: "ชนะบอท Hard ขึ้นไป", en: "Beat Hard (or Extreme) CPUs", t: [10, 50, 100, 250, 500] },
+      { id: "extreme", cat: 1, ico: "💀", img: null, name: "Extreme Slayer", th: "ชนะบอท Extreme", en: "Beat Extreme CPUs", t: [5, 25, 100, 250, 500] },
+      { id: "xperf", cat: 1, ico: "👑", img: null, name: "Extreme Perfection", th: "PERFECT บอท Extreme (นับเป็นยก)", en: "PERFECT rounds vs Extreme CPUs", t: [1, 5, 15, 40, 100] },
+      { id: "team", cat: 1, ico: "🤝", img: null, name: "Team Player", th: "ชนะแมตช์ 2v2", en: "Win 2v2 matches", t: [10, 50, 150, 300, 600] },
+      { id: "tag", cat: 1, ico: "🔁", img: null, name: "Tag Master", th: "ชนะ Tag Team โดยสลับตัว 3 ครั้งขึ้นไป", en: "Win Tag Team matches with 3+ tags", t: [5, 25, 75, 150, 300] },
+      { id: "survivor", cat: 2, ico: "♾️", img: null, name: "Immortal Survivor", th: "สถิติ Endless ไกลสุด (รอบ) · ★5 = รอดครบ 100", en: "Best Endless run (rounds) · ★5 = clear all 100", t: [10, 25, 50, 75, 100] },
+      { id: "marathon", cat: 2, ico: "🏃", img: null, name: "Marathon", th: "รอบ Endless ที่ชนะ รวมทุกครั้ง", en: "Endless rounds won, all runs", t: [100, 500, 1500, 3000, 5000] },
+      { id: "daily", cat: 2, ico: "📅", img: null, name: "Daily Grind", th: "ผ่าน Daily Challenge (วัน)", en: "Daily Challenges cleared", t: [1, 10, 30, 100, 365] },
+      { id: "streak", cat: 2, ico: "🔥", img: null, name: "On Fire", th: "ผ่าน Daily ติดกันสูงสุด (วัน)", en: "Best Daily streak (days)", t: [3, 7, 14, 30, 60] },
+      { id: "dstars", cat: 2, ico: "⭐", img: null, name: "Star Collector", th: "ดาวความยากจาก Daily ที่ผ่าน รวม", en: "Difficulty stars from cleared Dailies", t: [10, 50, 150, 400, 1000] },
+      { id: "semi", cat: 3, ico: "🎟️", img: null, name: "Contender", th: "เข้ารอบรองชนะเลิศ OMNI CUP", en: "Reach an OMNI CUP semi-final", t: [3, 10, 25, 50, 100] },
+      { id: "cup", cat: 3, ico: "🏆", img: null, name: "Champion", th: "ได้แชมป์ OMNI CUP (ขนาดไหนก็ได้)", en: "Win an OMNI CUP (any size)", t: [1, 5, 15, 40, 100] },
+      { id: "world", cat: 3, ico: "🌍", img: null, name: "World Champion", th: "แชมป์ 32 คน + บอท Extreme", en: "Win a 32-fighter cup on Extreme", t: [1, 3, 10, 25, 50] },
+      { id: "lone", cat: 3, ico: "🐺", img: null, name: "Lone Wolf", th: "แชมป์กติกา LONE WOLF", en: "Win a LONE WOLF cup", t: [1, 5, 15, 30, 60] },
+      { id: "legion", cat: 3, ico: "🛡", img: null, name: "Legion Commander", th: "แชมป์กติกา LEGION", en: "Win a LEGION cup", t: [1, 5, 15, 30, 60] },
+      { id: "giant", cat: 3, ico: "🗡️", img: null, name: "Giant Killer", th: "ชนะบอท Extreme ในทัวร์", en: "Beat Extreme CPUs in a cup", t: [5, 25, 75, 150, 300] },
+      { id: "online", cat: 4, ico: "🌐", img: null, name: "Connected", th: "เล่นออนไลน์ (แมตช์)", en: "Online matches played", t: [10, 50, 150, 400, 1000] },
+      { id: "rival", cat: 4, ico: "🥊", img: null, name: "Friendly Rivalry", th: "ชนะคนจริงออนไลน์", en: "Online wins vs real players", t: [10, 50, 150, 300, 500] },
+      { id: "host4", cat: 4, ico: "🎉", img: null, name: "Party Host", th: "เป็น Host ห้องที่มี 4 คนขึ้นไป", en: "Host a room with 4+ players", t: [1, 5, 20, 50, 100] },
+      { id: "boss", cat: 4, ico: "📡", img: null, name: "Bracket Boss", th: "แชมป์ Tournament ออนไลน์", en: "Win an online cup", t: [1, 3, 10, 25, 50] },
+      { id: "counter", cat: 5, ico: "🎯", img: null, name: "Counter-Pick", th: "ใช้ Doom ชนะ Eleven", en: "Beat Eleven as Doom", t: [5, 25, 75, 150, 300] },
+      { id: "roster", cat: 5, ico: "📚", img: null, name: "Roster Master", th: "จำนวนตัวละครที่ชนะครบ 25 ครั้ง · ★5 = ทุกตัว", en: "Fighters with 25+ wins · ★5 = all of them", t: [3, 8, 15, 20, 0] },
+      { id: "onetrick", cat: 5, ico: "🎭", img: null, name: "One-Trick", th: "ชนะด้วยตัวเดียวกัน (ตัวที่ชนะเยอะสุด)", en: "Wins with your most-played fighter", t: [50, 150, 300, 600, 1000] },
+      { id: "ruin", cat: 5, ico: "🌋", img: null, name: "Doomed World", th: "ชนะแมตช์ที่ฉากพังระหว่างสู้", en: "Win matches where the stage got ruined", t: [10, 50, 150, 300, 500] },
+      { id: "complete", cat: 5, ico: "💠", img: null, name: "Completionist", th: "ดาวรวมจาก 29 badge (เต็ม 145)", en: "Total stars from the other 29 badges (of 145)", t: [25, 50, 85, 115, 145] }
+    ];
+    const ACH_CATS = ["BASICS", "ARCADE", "ENDLESS & DAILY", "TOURNAMENT", "ONLINE", "CHARACTERS"];
+    let A = { c: {}, ch: {}, best: {}, seen: {}, tk: [] };
+    try { const v = JSON.parse(localStorage.getItem("omni_ach") || "null"); if (v) A = Object.assign(A, v); } catch (_) {}
+    const achSave = () => { try { localStorage.setItem("omni_ach", JSON.stringify(A)); } catch (_) {} };
+    const achAdd = (k, n) => { A.c[k] = (A.c[k] || 0) + (n || 1); };
+
+    function achValue(b) {
+      const st = (() => { try { return dailyStore(); } catch (_) { return {}; } })();
+      switch (b.id) {
+        case "survivor": return A.best.endless || 0;
+        case "daily": return Object.keys(st.done || {}).length;
+        case "streak": return Math.max(st.best || 0, (() => { try { return dailyStreak(st); } catch (_) { return 0; } })());
+        case "roster": return Object.values(A.ch).filter(n => n >= 25).length;
+        case "onetrick": return Math.max(0, ...Object.values(A.ch));
+        case "complete": return ACH.filter(x => x.id !== "complete").reduce((s, x) => s + achStars(x), 0);
+        default: return A.c[b.id] || 0;
+      }
+    }
+    const achGoals = (b) => b.id === "roster" ? [3, 8, 15, 20, Math.max(21, netChars().length)] : b.t;
+    function achStars(b, v) { if (v === undefined) v = achValue(b); return achGoals(b).filter(g => v >= g).length; }
+
+    // which team is "me": offline = side 0 · online = my seat's team · Training / Watch / spectators = none
+    function achSide() {
+      if (game.mode === "watch" || game.mode === "training" || DEMO.on) return -1;
+      if (game.mode === "online") return game.mySlot < 4 ? game.mySlot % 2 : -1;
+      return 0;
+    }
+    function achOppDiff(side) {
+      if (game.mode === "ai") return game.endless ? endlessDiff() : game.daily ? game.daily.diff : game.aiDiff;
+      if (game.mode === "online" && game.room) {
+        if (game.endless) return endlessDiff();
+        const foes = game.room.slots.filter((s, i) => i % 2 !== side);
+        return foes.length && foes.every(s => s.kind === "cpu") ? (foes[0].diff || game.aiDiff || "normal") : null;
+      }
+      return null;
+    }
+    const achOppHuman = (side) => game.mode === "online" && !!game.room && game.room.slots.some((s, i) => i % 2 !== side && s.kind === "human");
+    function achMyChar(side) {
+      const f = game.mode === "online" ? game.fighters[game.mySlot] : game.fighters[side];
+      return (f && f.cfg && f.cfg.id) || (side ? game.p2Char : game.p1Char);
+    }
+
+    // ---- a round ended (host / offline from finishRound, guests from the host's snapshots)
+    function achRoundEnd(w, perfect, timeover, ruin) {
+      const side = achSide();
+      (game._achLog = game._achLog || []).push({ w, p: !!perfect, r: !!ruin });
+      if (side < 0 || w !== side) return;
+      if (perfect) achAdd("flawless");
+      if (game.mode === "local") return achNotify();
+      if (timeover) achAdd("clock");
+      const d = achOppDiff(side);
+      if (perfect && d === "extreme") achAdd("xperf");
+      if (game.endless) {
+        achAdd("marathon");
+        if (d === "hard" || d === "extreme") achAdd("hard");
+        if (d === "extreme") achAdd("extreme");
+      }
+      achNotify();
+    }
+    // ---- a match ended. o (cup matches): { won, oppD, oppH, my, opp, tour }
+    function achMatchEnd(o) {
+      const side = achSide();
+      if (side < 0) return;
+      o = o || {};
+      const log = game._achLog || [];
+      const won = o.won !== undefined ? o.won : (side === 0 ? game.p1Wins > game.p2Wins : game.p2Wins > game.p1Wins);
+      if (won) achAdd("warrior");
+      if (game.mode === "local") return achNotify();
+      const d = o.oppD !== undefined ? o.oppD : achOppDiff(side);
+      const oppH = o.oppH !== undefined ? o.oppH : achOppHuman(side);
+      if (game.mode === "online") achAdd("online");
+      if (won) {
+        if (game.bestOf >= 3 && log.length >= 2 && log.every(e => e.w === side && e.p)) achAdd("untouch");
+        if (log.length >= 2 && log[0].w >= 0 && log[0].w !== side) achAdd("comeback");
+        if (d === "hard" || d === "extreme") achAdd("hard");
+        if (d === "extreme") { achAdd("extreme"); if (o.tour) achAdd("giant"); }
+        if (game.team2) achAdd("team");
+        if (game.tag && (game._achSwaps || 0) >= 3) achAdd("tag");
+        if (oppH) achAdd("rival");
+        if (log.some(e => e.r)) achAdd("ruin");
+        const my = o.my || achMyChar(side), opp = o.opp || (side ? game.p1Char : game.p2Char);
+        if (my) A.ch[my] = (A.ch[my] || 0) + 1;
+        if (!game.team2 && my === "doom" && opp === "eleven") achAdd("counter");
+      }
+      achNotify();
+    }
+    function achAfterResult() {
+      if (game._achDone || game.tour) return;
+      game._achDone = true;
+      const E = game.endless;
+      if (E) {
+        if (achSide() < 0) return;
+        const cleared = E.endRun ? ENDLESS_MAX : Math.max(0, E.round - 1);
+        A.best.endless = Math.max(A.best.endless || 0, cleared);
+        if (cleared >= ENDLESS_MAX) achAdd("warrior");
+        achNotify();
+        return;
+      }
+      achMatchEnd();
+    }
+    // ---- OMNI CUP: read the bracket (works the same for VS CPU, the host and every guest)
+    function achTourCheck(T) {
+      const me = tourMyIdx(T);
+      if (!T || !T.drawId || me < 0 || !T.ents[me] || T.ents[me].k !== "human") return;
+      const mark = (k) => { if (A.tk.includes(k)) return false; A.tk.push(k); if (A.tk.length > 120) A.tk.shift(); return true; };
+      let ch = false;
+      if (T.last) {
+        const L = T.rounds[T.last.r] && T.rounds[T.last.r][T.last.m];
+        if (L && (L.a === me || L.b === me) && mark(`${T.drawId}:${T.last.r}:${T.last.m}`)) {
+          ch = true;
+          if (L.ff === undefined) {
+            const op = L.a === me ? L.b : L.a, oe = T.ents[op];
+            achMatchEnd({ won: L.w === me, oppD: oe.k === "cpu" ? oe.d : null, oppH: oe.k === "human", my: L.a === me ? L.ca : L.cb, opp: L.a === me ? L.cb : L.ca, tour: true });
+          }
+        }
+      }
+      const R = tourRounds(T);
+      if (T.rounds.length >= R - 1 && T.rounds[R - 2] && T.rounds[R - 2].some(M => M.a === me || M.b === me) && mark(T.drawId + ":semi")) { achAdd("semi"); ch = true; }
+      if (T.phase === "done" && T.champ === me && mark(T.drawId + ":champ")) {
+        achAdd("cup");
+        if (T.size === 32 && T.diff === "extreme") achAdd("world");
+        achAdd(T.rule === "lone" ? "lone" : "legion");
+        if (T.online) achAdd("boss");
+        ch = true;
+      }
+      if (ch) achNotify();
+    }
+
+    // ---- unlock pop-ups
+    const achQ = [];
+    function achNotify() {
+      ACH.forEach(b => {
+        const s = achStars(b), was = A.seen[b.id] || 0;
+        if (s > was) { A.seen[b.id] = s; achQ.push([b, s]); }
+      });
+      achSave();
+      achToastPump();
+    }
+    function achToastPump() {
+      let el = document.getElementById("achToast");
+      if (!el) { el = document.createElement("div"); el.id = "achToast"; document.body.appendChild(el); }
+      if (el.classList.contains("on") || !achQ.length) return;
+      const [b, s] = achQ.shift();
+      el.innerHTML = `${achMedal(b, s, "sm")}<div><small>🏅 ${TX("ปลดล็อก BADGE", "BADGE UNLOCKED")}</small><b>${b.name}</b><span class="ach-stars">${"★".repeat(s)}${"☆".repeat(5 - s)}</span></div>`;
+      achFixImgs(el);
+      el.classList.add("on");
+      if (typeof playSfx === "function") playSfx("perfect");
+      setTimeout(() => { el.classList.remove("on"); setTimeout(achToastPump, 450); }, 2800);
+    }
+
+    // ---- hooks
+    { const _fr = finishRound;
+      finishRound = function (reason) {
+        _fr(reason);
+        const w = game.lastWinner;
+        const rep = (t) => game.fighters.find(f => f && f.slot % 2 === t && f.hp > 0) || game.fighters[t];
+        const f = w >= 0 ? rep(w) : null;
+        achRoundEnd(w, !!f && f.hp >= f.maxHp, reason !== "ko", !!game.ruin);
+      }; }
+    { const _ahs = applyHostState;
+      applyHostState = function (s) {
+        const a = game.p1Wins, b = game.p2Wins;
+        _ahs(s);
+        const w = game.p1Wins > a ? 0 : game.p2Wins > b ? 1 : -1;
+        if (w < 0) return;
+        const rep = game.fighters.find(f => f && f.slot % 2 === w && f.hp > 0) || game.fighters[w];
+        achRoundEnd(w, !!rep && rep.hp >= rep.maxHp, game.timeLimit > 0 && game.timer <= 0, !!game.ruin);
+      }; }
+    { const _sm = startMatch;
+      startMatch = function () {
+        game._achLog = []; game._achDone = false; game._achSwaps = 0;
+        if (game.endless) { delete game.endless.beyond; delete game.endless.endRun; }   // every run starts fresh at round 1
+        const ec = document.getElementById("endlessClear"); if (ec) ec.classList.remove("on");
+        _sm();
+        if (isHost() && game.room && !game.room._achH && 1 + game.guests.size >= 4) { game.room._achH = 1; achAdd("host4"); achNotify(); }
+      }; }
+    { const _tp = tagPress;
+      tagPress = function () { if (game.tag && game.screen === "battle") game._achSwaps = (game._achSwaps || 0) + 1; return _tp(); }; }
+    { const _dr = dailyOnResult;
+      dailyOnResult = function () {
+        const d = game.daily, st0 = dailyStore(), was = !!(d && st0.done && st0.done[d.key]);
+        _dr();
+        const st = dailyStore();
+        if (d && !was && st.done && st.done[d.key]) { achAdd("dstars", d.stars || 1); achNotify(); }
+      }; }
+    { const _rt = renderTour;
+      renderTour = function () { _rt(); if (game.tour) achTourCheck(game.tour); }; }
+
+    // ---- the Achievements screen
+    function achTier(s) { return s >= 5 ? "diamond" : s === 4 ? "gold" : s === 3 ? "silver" : s >= 1 ? "bronze" : "wood"; }
+    function achMedal(b, s, size) {
+      return `<div class="ach-med t-${achTier(s)}${size ? " " + size : ""}">${b.img ? `<img data-ach="${b.img}" alt="">` : `<span>${b.ico}</span>`}</div>`;
+    }
+    function achFixImgs(root) { root.querySelectorAll("img[data-ach]").forEach(im => { im.src = im.dataset.ach; }); }
+    function renderAch() {
+      const body = document.getElementById("achBody");
+      if (!body) return;
+      const all = ACH.map(b => { const v = achValue(b), s = achStars(b, v); return { b, v, s }; });
+      const tot = all.reduce((a, x) => a + x.s, 0), maxed = all.filter(x => x.s >= 5).length;
+      let h = `<div class="ach-top"><div class="tr-logo">ACHIEVEMENTS<small>${tot} / ${ACH.length * 5} ★ · ${maxed} ${TX("อันเต็ม 5 ดาว", "maxed")}</small></div>` +
+        `<button type="button" class="btn" id="achBack">${TX("กลับ", "BACK")}</button></div>` +
+        `<div class="tr-note">${TX("โหมด Training และ Watch ไม่นับ · Versus เครื่องเดียวนับแค่ Warrior กับ Flawless · ข้อมูลเก็บในเครื่องนี้", "Training & Watch don't count · Versus (same device) only counts Warrior & Flawless · saved on this device")}</div>`;
+      ACH_CATS.forEach((cn, ci) => {
+        h += `<div class="ach-cat">${cn}</div><div class="ach-grid">`;
+        all.filter(x => x.b.cat === ci).forEach(({ b, v, s }) => {
+          const g = achGoals(b), next = g[s], prev = s ? g[s - 1] : 0;
+          const pct = s >= 5 ? 100 : Math.max(0, Math.min(100, (v - prev) / Math.max(1, next - prev) * 100));
+          h += `<div class="ach-card t-${achTier(s)}" data-id="${b.id}">${achMedal(b, s)}<div class="ach-info"><b>${b.name}</b><span class="ach-stars">${"★".repeat(s)}<i>${"★".repeat(5 - s)}</i></span>` +
+            `<small>${TX(b.th, b.en)}</small><div class="ach-bar"><i style="width:${pct}%"></i></div>` +
+            `<em>${s >= 5 ? "MAX · " + v.toLocaleString() : v.toLocaleString() + " / " + next.toLocaleString()}</em></div></div>`;
+        });
+        h += `</div>`;
+      });
+      body.innerHTML = h;
+      achFixImgs(body);
+    }
+    screens.ach = document.getElementById("screenAch");
+    { const _ss2 = showScreen;
+      showScreen = function (name) { _ss2(name); if (name === "ach") renderAch(); }; }
+    document.getElementById("screenAch").addEventListener("click", (e) => {
+      if (e.target.closest && e.target.closest("#achBack")) { initAudio(); showScreen("menu"); }
+    });
+    window.addEventListener("keydown", (e) => { if (game.screen === "ach" && (e.code === "Escape" || e.code === "Backspace")) { e.preventDefault(); showScreen("menu"); } });
+    { const _mb2 = menuBuild;
+      menuBuild = function () {
+        _mb2();
+        const list = document.getElementById("mgList");
+        if (!list || document.getElementById("mgAch")) return;
+        const it = menuItem("Achievements" + sub(TX("Badge 30 อัน · อันละ 5 ดาว", "30 badges · 5 stars each")), () => showScreen("ach"));
+        it.id = "mgAch"; it.dataset.view = "main";
+        const watch = [...list.querySelectorAll(".mg-item")].find(el => el.dataset.view === "main" && el.textContent.trim().startsWith("Watch"));
+        list.insertBefore(it, watch ? watch.nextSibling : null);
+        menuSetView("main");
+      }; }
+    // stars already earned from old Daily saves show up without a pop-up storm
+    ACH.forEach(b => { if (A.seen[b.id] === undefined) A.seen[b.id] = achStars(b); });
+    achSave();
+
+    /* =========================================================================
+       🎖️ TITLES — only a 5★ badge unlocks its title · shown above the fighter name (VS CPU and online)
+       ========================================================================= */
+    const ACH_TITLE = { warrior: "Warlord", flawless: "The Flawless", untouch: "Untouchable", clock: "Timekeeper", comeback: "Comeback King",
+      hard: "The Grinder", extreme: "Extreme Slayer", xperf: "God of Perfection", team: "Squad Leader", tag: "Tag Maestro",
+      survivor: "Immortal", marathon: "Endless Runner", daily: "Daily Devotee", streak: "Unstoppable Flame", dstars: "Starlord",
+      semi: "Eternal Contender", cup: "Champion", world: "World Champion", lone: "Lone Wolf", legion: "Legion Commander",
+      giant: "Giant Killer", online: "Netrunner", rival: "Rival Crusher", host4: "Party King", boss: "Bracket Boss",
+      counter: "Doom's Hand", roster: "Roster Master", onetrick: "One-Trick Legend", ruin: "World Breaker", complete: "OMNI LEGEND" };
+    let ACH_EQ = ""; try { ACH_EQ = localStorage.getItem("omni_title") || ""; } catch (_) {}
+    function achMyTitle() {
+      const b = ACH.find(x => x.id === ACH_EQ);
+      return b && achStars(b) >= 5 ? ACH_TITLE[b.id] : "";
+    }
+    function achEquip(id) {
+      ACH_EQ = ACH_EQ === id ? "" : id;
+      try { localStorage.setItem("omni_title", ACH_EQ); } catch (_) {}
+      achSendTitle();
+      renderAch();
+    }
+    // online: every player's title travels with the room (keyed by seat id: "host" or the guest's peer id)
+    game.titles = {};
+    function achSendTitle() {
+      if (isGuest()) netSend({ type: "title", t: achMyTitle() });
+      else if (isHost()) { game.titles.host = achMyTitle(); if (game.room && game.room.tour) tourPush(); else hostPushRoom(); }
+    }
+    { const _rm = roomMsg;
+      roomMsg = function (type) { if (isHost()) game.titles.host = achMyTitle(); return Object.assign(_rm(type), { titles: game.titles }); }; }
+    { const _arm = applyRoomMsg;
+      applyRoomMsg = function (msg) { _arm(msg); if (msg && msg.titles) game.titles = msg.titles; }; }
+    { const _hod2 = hostOnData;
+      hostOnData = function (conn, msg) {
+        if (msg && msg.type === "title") {
+          const g = game.guests.get(conn.peer);
+          if (g && g.conn === conn) { game.titles[conn.peer] = String(msg.t || "").slice(0, 32); if (game.room && game.room.tour) tourPush(); else hostPushRoom(); }
+          return;
+        }
+        return _hod2(conn, msg);
+      }; }
+    { const _god2 = guestOnData;
+      guestOnData = function (msg) { _god2(msg); if (msg && msg.type === "welcome") netSend({ type: "title", t: achMyTitle() }); }; }
+    function achHudTitles() {
+      const set = (k, t) => {
+        const name = document.getElementById(k === 0 ? "hudP1Name" : "hudP2Name");
+        const wrap = name && name.closest(".hud-bar-wrap");
+        if (!wrap) return;
+        let el = wrap.querySelector(".hud-title");
+        if (!el) { el = document.createElement("div"); el.className = "hud-title"; wrap.insertBefore(el, wrap.firstChild); }
+        el.textContent = t ? "★ " + t.toUpperCase() + " ★" : "";
+        el.style.display = t ? "" : "none";
+      };
+      let t0 = "", t1 = "";
+      if (game.mode === "online" && game.room) {
+        const tt = (k) => { const s = game.room.slots[k]; if (!s || s.kind !== "human") return ""; return s.id === (game.peer && game.peer.id) ? achMyTitle() : (game.titles[s.id] || ""); };
+        t0 = tt(0); t1 = tt(1);
+        if (isHost()) { if (game.room.slots[0] && game.room.slots[0].id === "host") t0 = achMyTitle(); if (game.room.slots[1] && game.room.slots[1].id === "host") t1 = achMyTitle(); }
+      } else if (game.mode !== "watch" && game.mode !== "training") t0 = achMyTitle();
+      set(0, t0); set(1, t1);
+    }
+    { const _uhl2 = updateHudLabels;
+      updateHudLabels = function () { _uhl2(); try { achHudTitles(); } catch (_) {} }; }
+
+    /* =========================================================================
+       💾 SAVE CODE — move badges, titles and records to another device (no server)
+       ========================================================================= */
+    const SAVE_KEYS = (k) => k === "omni_ach" || k === "omni_title" || k === "omni_daily" || k === "omni_tourCfg" || k.startsWith("omni_endlessBest_");
+    const achHash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+    function achExportCode() {
+      const d = {};
+      try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (SAVE_KEYS(k)) d[k] = localStorage.getItem(k); } } catch (_) {}
+      const body = btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+      return "OMNI1-" + body + "-" + achHash(body);
+    }
+    function achImportCode(code) {
+      const m = String(code || "").trim().replace(/\s+/g, "").match(/^OMNI1-([A-Za-z0-9+/=]+)-([a-z0-9]+)$/);
+      if (!m || achHash(m[1]) !== m[2]) return false;
+      let d;
+      try { d = JSON.parse(decodeURIComponent(escape(atob(m[1])))); } catch (_) { return false; }
+      if (!d || typeof d !== "object") return false;
+      try { Object.keys(d).forEach(k => { if (SAVE_KEYS(k) && typeof d[k] === "string") localStorage.setItem(k, d[k]); }); } catch (_) { return false; }
+      return true;
+    }
+    function achSaveModal(mode) {
+      let el = document.getElementById("achSave");
+      if (!el) {
+        el = document.createElement("div"); el.id = "achSave"; document.body.appendChild(el);
+        el.addEventListener("click", (e) => {
+          const b = e.target.closest && e.target.closest("[data-sv]");
+          if (e.target === el || (b && b.dataset.sv === "close")) { el.classList.remove("on"); return; }
+          if (!b) return;
+          const ta = el.querySelector("textarea"), msg = el.querySelector(".sv-msg");
+          if (b.dataset.sv === "copy") { ta.select(); if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(() => { msg.textContent = TX("คัดลอกแล้ว ✓", "Copied ✓"); }).catch(() => {}); }
+          if (b.dataset.sv === "apply") {
+            if (achImportCode(ta.value)) { msg.textContent = TX("นำเข้าสำเร็จ! กำลังโหลดใหม่...", "Imported! Reloading..."); setTimeout(() => location.reload(), 700); }
+            else msg.textContent = TX("โค้ดไม่ถูกต้อง", "That code is not valid.");
+          }
+        });
+      }
+      const exp = mode === "export";
+      el.innerHTML = `<div class="sv-card"><h3>${exp ? "📤 EXPORT SAVE" : "📥 IMPORT SAVE"}</h3>` +
+        `<p>${exp ? TX("ก๊อปโค้ดนี้ไปวางในหน้า Import ของอีกเครื่อง (badge · ฉายา · สถิติ Endless · Daily)", "Copy this code and paste it into IMPORT on the other device (badges · titles · Endless records · Daily)") : TX("วางโค้ดจากอีกเครื่อง · ข้อมูลในเครื่องนี้จะถูกแทนที่", "Paste a code from your other device · this device's progress will be replaced")}</p>` +
+        `<textarea spellcheck="false"${exp ? " readonly" : ""} placeholder="OMNI1-...">${exp ? achExportCode() : ""}</textarea><div class="sv-msg"></div>` +
+        `<div class="ec-btns">${exp ? `<button type="button" class="btn btn-primary" data-sv="copy">${TX("คัดลอก", "COPY")}</button>` : `<button type="button" class="btn btn-primary" data-sv="apply">${TX("นำเข้า", "IMPORT")}</button>`}<button type="button" class="btn" data-sv="close">${TX("ปิด", "CLOSE")}</button></div></div>`;
+      el.classList.add("on");
+      const ta = el.querySelector("textarea"); if (exp) ta.select(); else ta.focus();
+    }
+
+    // Achievements screen: title buttons + save buttons
+    { const _ra = renderAch;
+      renderAch = function () {
+        _ra();
+        const body = document.getElementById("achBody");
+        if (!body) return;
+        const top = body.querySelector(".ach-top");
+        if (top) {
+          const t = achMyTitle();
+          const bar = document.createElement("div"); bar.className = "ach-tools";
+          bar.innerHTML = `<span class="ach-cur">🎖 ${TX("ฉายา", "TITLE")}: <b>${t || TX("ยังไม่ได้ใส่", "none")}</b></span>` +
+            `<button type="button" class="btn" data-sv-open="export">📤 EXPORT</button><button type="button" class="btn" data-sv-open="import">📥 IMPORT</button>`;
+          top.after(bar);
+        }
+        body.querySelectorAll(".ach-card").forEach((card) => {
+          const b = ACH.find(x => x.id === card.dataset.id);
+          if (!b) return;
+          const ok = achStars(b) >= 5, eq = ACH_EQ === b.id && ok;
+          const row = document.createElement("div"); row.className = "ach-tl";
+          row.innerHTML = ok ? `<button type="button" class="rt-pill${eq ? " active" : ""}" data-eq="${b.id}">${eq ? "✓ " : ""}🎖 ${ACH_TITLE[b.id]}</button>`
+            : `<span>🔒 ${TX("ฉายา", "Title")}: ${ACH_TITLE[b.id]} (★5)</span>`;
+          card.querySelector(".ach-info").appendChild(row);
+        });
+      }; }
+    document.getElementById("screenAch").addEventListener("click", (e) => {
+      const eq = e.target.closest && e.target.closest("[data-eq]");
+      if (eq) { initAudio(); achEquip(eq.dataset.eq); return; }
+      const sv = e.target.closest && e.target.closest("[data-sv-open]");
+      if (sv) { initAudio(); achSaveModal(sv.dataset.svOpen); }
+    });
+
+    /* =========================================================================
+       🧪 LAB — CPU vs CPU balance simulator (Watch → Lab)
+       Runs real fights with the normal game code at full speed, no drawing and no sound,
+       then shows a ranking, a win-rate matrix and the most one-sided matchups.
+       ========================================================================= */
+    const LAB = { on: false, view: "setup", queue: [], qi: 0, res: null, frames: 0, t0: 0, saved: null, cur: null, fps: 0 };
+    let LCFG = { mode: "rr", focus: "doom", dA: "hard", dB: "hard", n: 10, chars: null, tune: {}, tsel: "doom" };
+    try { Object.assign(LCFG, JSON.parse(localStorage.getItem("omni_labCfg") || "{}")); } catch (_) {}
+    const lcfgSave = () => { try { localStorage.setItem("omni_labCfg", JSON.stringify(LCFG)); } catch (_) {} };
+    const LAB_FRAMES_EST = 2600;
+    LCFG.tune = LCFG.tune || {};
+    // 🔧 tuning: HP / damage changes that only exist inside the Lab (the real game is untouched)
+    const labTune = (id) => (LAB.on && LAB.res && LAB.res.tune && LAB.res.tune[id]) || null;
+    const labTuneTxt = (tu) => Object.keys(tu || {}).filter(id => tu[id].hp || tu[id].dmg).map(id => `${charOf(id).name}${tu[id].hp ? " HP " + (tu[id].hp > 0 ? "+" : "") + tu[id].hp + "%" : ""}${tu[id].dmg ? " DMG " + (tu[id].dmg > 0 ? "+" : "") + tu[id].dmg + "%" : ""}`).join(" · ");
+    function labHook() {   // installed when first used, so it sits outside every fighter's own receiveHit wrapper
+      if (labHook.done) return; labHook.done = true;
+    { const _rhL = Fighter.prototype.receiveHit;
+      Fighter.prototype.receiveHit = function (damage) {
+        if (LAB.on) {
+          const atk = game._hitAtk || game.fighters.find(f => f && f !== this);
+          const tu = atk && atk.cfg && labTune(atk.cfg.id);
+          if (tu && tu.dmg) { const a = Array.from(arguments); a[0] = Math.max(1, Math.round(damage * (1 + tu.dmg / 100))); return _rhL.apply(this, a); }
+        }
+        return _rhL.apply(this, arguments);
+      }; }
+
+    }
+    { const _srL = startRound;
+      startRound = function () {
+        _srL();
+        if (!LAB.on) return;
+        game.fighters.forEach(f => { const tu = f && labTune(f.cfg.id); if (tu && tu.hp) { f.maxHp *= 1 + tu.hp / 100; f.hp = f.maxHp; } });
+      }; }
+    try { LAB.rate = +localStorage.getItem("omni_labRate") || 0; } catch (_) {}   // average frames per fight, refined while the Lab runs
+
+    function labChars() {
+      const pool = netChars().map(c => c.id);
+      const sel = Array.isArray(LCFG.chars) ? LCFG.chars.filter(id => pool.includes(id)) : pool;
+      return sel;
+    }
+    function labPairs() {
+      const ch = labChars(), out = [];
+      if (LCFG.mode === "ova") {
+        const f = netCharOk(LCFG.focus) ? LCFG.focus : ch[0];
+        ch.filter(id => id !== f).forEach(id => out.push([f, id, LCFG.dA, LCFG.dB]));
+      } else {
+        for (let i = 0; i < ch.length; i++) for (let j = i + 1; j < ch.length; j++) out.push([ch[i], ch[j], LCFG.dA, LCFG.dA]);
+      }
+      return out;
+    }
+    function labStart() {
+      const pairs = labPairs();
+      if (!pairs.length) return;
+      labHook();
+      LAB.queue = [];
+      pairs.forEach(([a, b, da, db]) => { for (let g = 0; g < LCFG.n; g++) LAB.queue.push({ a, b, da, db, sw: g % 2 === 1 }); });   // swap sides every other game
+      LAB.prev = LAB.res ? Object.fromEntries(labStats().rows.map(r => [r.id, r.pct])) : null;
+      LAB.prevMode = LAB.res ? LAB.res.mode + LAB.res.focus : "";
+      LAB.qi = 0; LAB.res = { w: {}, d: {}, time: {}, ko: {}, n: 0, mode: LCFG.mode, focus: LCFG.focus, dA: LCFG.dA, dB: LCFG.dB, per: LCFG.n, tune: JSON.parse(JSON.stringify(LCFG.tune || {})) };
+      if (LAB.prevMode !== LAB.res.mode + LAB.res.focus) LAB.prev = null;
+      LAB.saved = { mode: game.mode, p1Char: game.p1Char, p2Char: game.p2Char, watchDiff1: game.watchDiff1, watchDiff2: game.watchDiff2, bestOf: game.bestOf,
+        timeLimit: game.timeLimit, hpMult: game.hpMult, stageId: game.stageId, sfxEnabled: game.sfxEnabled, team2: game.team2, tag: game.tag, p1Rand: game.p1Rand, p2Rand: game.p2Rand };
+      LAB.on = true; LAB.view = "run"; LAB.t0 = performance.now(); LAB.fps = 0; LAB.done = 0; LAB.tf = 0;
+      document.body.classList.add("lab-on");
+      game.sfxEnabled = false;
+      labNext();
+      renderLab();
+    }
+    function labNext() {
+      if (!LAB.on) return;
+      if (LAB.qi >= LAB.queue.length) { labFinish(); return; }
+      const q = LAB.cur = LAB.queue[LAB.qi];
+      Object.assign(game, { mode: "watch", team2: false, tag: false, endless: null, daily: null, p1Rand: false, p2Rand: false, cpuRandom: false, _tagRand: null });
+      game.p1Char = q.sw ? q.b : q.a; game.p2Char = q.sw ? q.a : q.b;
+      game.watchDiff1 = q.sw ? q.db : q.da; game.watchDiff2 = q.sw ? q.da : q.db;
+      game.bestOf = 1; game.timeLimit = 99; game.hpMult = 1; game.stageId = "school";
+      LAB.frames = 0;
+      startMatch();
+    }
+    function labRecord(leftWon, rightWon) {
+      const q = LAB.cur, R = LAB.res;
+      if (!q) return;
+      const aWon = q.sw ? rightWon : leftWon, bWon = q.sw ? leftWon : rightWon;
+      const k = q.a + "|" + q.b;
+      R.w[k] = R.w[k] || [0, 0]; R.d[k] = R.d[k] || 0;
+      if (aWon) R.w[k][0]++; else if (bWon) R.w[k][1]++; else R.d[k]++;
+      R.time[k] = (R.time[k] || 0) + LAB.frames;
+      R.n++;
+      LAB.done++;
+      LAB.qi++;
+      labNext();
+    }
+    function labTick() {
+      if (!LAB.on) return;
+      const t0 = performance.now();
+      while (LAB.on && performance.now() - t0 < 9) {
+        if ((game.phase === "intro" || game.phase === "roundEnd") && game.phaseTimer > 1) game.phaseTimer = 1;   // skip the waiting parts
+        const q = LAB.cur;
+        stepBattleSimulation();
+        LAB.frames++; LAB.tf++;
+        if (LAB.cur !== q) continue;   // a new fight started inside this step
+        if (game.round > 3 || LAB.frames > 99 * 60 * 3 + 900) {   // endless draws: call it
+          const [p1, p2] = game.fighters;
+          const h1 = p1 ? p1.hp / p1.maxHp : 0, h2 = p2 ? p2.hp / p2.maxHp : 0;
+          labRecord(h1 > h2, h2 > h1);
+        }
+      }
+      LAB.fps = LAB.frames;
+      if (performance.now() - (LAB._ui || 0) > 250) { LAB._ui = performance.now(); labRenderRun(); }
+    }
+    function labFinish() {
+      LAB.on = false; LAB.view = "results"; LAB.cur = null;
+      document.body.classList.remove("lab-on");
+      if (LAB.saved) { Object.assign(game, LAB.saved); LAB.saved = null; }
+      LAB.elapsed = performance.now() - LAB.t0;
+      if (LAB.tf > 20000) { LAB.rate = LAB.tf / (LAB.elapsed / 1000); try { localStorage.setItem("omni_labRate", String(Math.round(LAB.rate))); } catch (_) {} }
+      game.fighters = []; game.projectiles = []; game.vfx = [];
+      showScreen("lab");
+    }
+    function labStop() { if (!LAB.on) return; LAB.queue.length = LAB.qi; labFinish(); }
+
+    // ---- results
+    function labStats() {
+      const R = LAB.res, st = {};
+      const add = (id) => st[id] || (st[id] = { id, w: 0, l: 0, d: 0, t: 0, n: 0 });
+      Object.keys(R.w).forEach(k => {
+        const [a, b] = k.split("|"), [wa, wb] = R.w[k], d = R.d[k] || 0, n = wa + wb + d;
+        const A = add(a), B = add(b);
+        A.w += wa; A.l += wb; A.d += d; B.w += wb; B.l += wa; B.d += d;
+        A.n += n; B.n += n; A.t += R.time[k] || 0; B.t += R.time[k] || 0;
+      });
+      const rows = Object.values(st).map(x => Object.assign(x, { pct: x.n ? (x.w + x.d / 2) / x.n * 100 : 0 })).sort((p, q) => q.pct - p.pct);
+      const mu = Object.keys(R.w).map(k => { const [a, b] = k.split("|"), [wa, wb] = R.w[k], d = R.d[k] || 0, n = wa + wb + d; return { a, b, pa: n ? (wa + d / 2) / n * 100 : 50, n }; });
+      return { rows, mu };
+    }
+    function labPct(a, b) {
+      const R = LAB.res, k1 = a + "|" + b, k2 = b + "|" + a;
+      if (R.w[k1]) { const [x, y] = R.w[k1], d = R.d[k1] || 0, n = x + y + d; return n ? (x + d / 2) / n * 100 : null; }
+      if (R.w[k2]) { const [x, y] = R.w[k2], d = R.d[k2] || 0, n = x + y + d; return n ? (y + d / 2) / n * 100 : null; }
+      return null;
+    }
+    const labCol = (p) => p === null ? "transparent" : `hsl(${Math.round(Math.max(0, Math.min(120, (p - 20) / 60 * 120)))},70%,${p >= 45 && p <= 55 ? 26 : 34}%)`;
+    function labCsv() {
+      const { rows } = labStats(), ids = rows.map(r => r.id);
+      let out = (labTuneTxt(LAB.res.tune) ? "tuning: " + labTuneTxt(LAB.res.tune) + "\n" : "") + "fighter,win%,W,L,D,avg_sec\n" + rows.map(r => `${charOf(r.id).name},${r.pct.toFixed(1)},${r.w},${r.l},${r.d},${(r.t / Math.max(1, r.n) / 60).toFixed(1)}`).join("\n");
+      out += "\n\nrow beats col %," + ids.map(id => charOf(id).name).join(",") + "\n";
+      out += ids.map(a => charOf(a).name + "," + ids.map(b => { const p = a === b ? null : labPct(a, b); return p === null ? "" : p.toFixed(0); }).join(",")).join("\n");
+      return out;
+    }
+
+    // ---- screen
+    const labEta = (n) => { const ms = n * LAB_FRAMES_EST / Math.max(1000, LAB.rate || 9000) * 1000; const m = Math.round(ms / 60000); return m < 1 ? "< 1 min" : "~" + m + " min"; };
+    function labRenderSetup() {
+      const ch = labChars(), pool = netChars(), pairs = labPairs(), total = pairs.length * LCFG.n;
+      const pill = (k, v, txt) => `<button type="button" class="rt-pill${String(LCFG[k]) === String(v) ? " active" : ""}" data-lk="${k}" data-lv="${v}">${txt}</button>`;
+      const dif = (k) => ["easy", "normal", "hard", "extreme"].map(d => pill(k, d, d[0].toUpperCase() + d.slice(1))).join("");
+      let h = `<div class="ach-top"><div class="tr-logo">LAB<small>${TX("ห้องทดลองสมดุลตัวละคร · บอทสู้บอท", "Balance simulator · CPU vs CPU")}</small></div><button type="button" class="btn" data-la="back">${TX("กลับ", "BACK")}</button></div>`;
+      h += `<div class="tr-card">`;
+      h += `<div class="tr-row"><span>${TX("รูปแบบ", "FORMAT")}</span>${pill("mode", "rr", TX("ทุกคู่ (Round robin)", "ROUND ROBIN · everyone vs everyone"))}${pill("mode", "ova", TX("ตัวเดียว vs ทุกตัว", "ONE VS ALL"))}</div>`;
+      if (LCFG.mode === "ova") {
+        h += `<div class="tr-row"><span>${TX("ตัวหลัก", "FOCUS FIGHTER")}</span><select class="lab-sel" data-lk="focus">${pool.map(c => `<option value="${c.id}"${c.id === LCFG.focus ? " selected" : ""}>${c.name}</option>`).join("")}</select></div>`;
+        h += `<div class="tr-row"><span>${TX("ระดับตัวหลัก", "FOCUS LEVEL")}</span>${dif("dA")}</div><div class="tr-row"><span>${TX("ระดับคู่แข่ง", "OPPONENT LEVEL")}</span>${dif("dB")}</div>`;
+      } else h += `<div class="tr-row"><span>${TX("ระดับบอท", "CPU LEVEL")}</span>${dif("dA")}</div>`;
+      h += `<div class="tr-row"><span>${TX("เกมต่อคู่", "GAMES / MATCHUP")}</span>${pill("n", 10, "10")}${pill("n", 50, "50")}${pill("n", 100, "100")}</div>`;
+      h += `<div class="tr-note">${TX("แต่ละเกม = 1 ยก 99 วิ ฉากเดียวกัน · สลับฝั่งซ้ายขวาทุกเกม · ไม่นับ badge", "Each game = 1 round, 99 s, same stage · sides swap every game · doesn't count for badges")}</div></div>`;
+      const ts = netCharOk(LCFG.tsel) ? LCFG.tsel : pool[0].id, tv = LCFG.tune[ts] || { hp: 0, dmg: 0 };
+      const step = (k, d) => `<button type="button" class="rt-pill" data-tn="${k}" data-td="${d}">${d > 0 ? "+" : ""}${d}%</button>`;
+      const val = (v) => `<b class="lab-tv ${v > 0 ? "up" : v < 0 ? "dn" : ""}">${v > 0 ? "+" : ""}${v}%</b>`;
+      h += `<div class="tr-card"><div class="tr-h">🔧 ${TX("ปรับค่า (เฉพาะใน Lab · เกมจริงไม่เปลี่ยน)", "TUNING (Lab only · the real game is not changed)")}</div>` +
+        `<div class="tr-row"><span>${TX("ตัวที่จะปรับ", "FIGHTER")}</span><select class="lab-sel" data-lk="tsel">${pool.map(c => `<option value="${c.id}"${c.id === ts ? " selected" : ""}>${c.name}${LCFG.tune[c.id] && (LCFG.tune[c.id].hp || LCFG.tune[c.id].dmg) ? " 🔧" : ""}</option>`).join("")}</select></div>` +
+        `<div class="tr-row"><span>HP</span>${step("hp", -10)}${step("hp", -5)}${val(tv.hp)}${step("hp", 5)}${step("hp", 10)}</div>` +
+        `<div class="tr-row"><span>${TX("ดาเมจ", "DAMAGE")}</span>${step("dmg", -10)}${step("dmg", -5)}${val(tv.dmg)}${step("dmg", 5)}${step("dmg", 10)}</div>` +
+        `<div class="tr-note">${labTuneTxt(LCFG.tune) || TX("ยังไม่ได้ปรับ", "No changes yet")} ${labTuneTxt(LCFG.tune) ? `<button type="button" class="btn lab-mini" data-la="untune">${TX("ล้างทั้งหมด", "RESET ALL")}</button>` : ""}</div></div>`;
+      h += `<div class="tr-card"><div class="tr-h">${TX("ตัวละคร", "FIGHTERS")} ${ch.length}/${pool.length} <button type="button" class="btn lab-mini" data-la="all">ALL</button><button type="button" class="btn lab-mini" data-la="none">NONE</button></div><div class="tr-pick lab-pick">` +
+        pool.map(c => `<button type="button" class="tr-ch${ch.includes(c.id) ? " on" : ""}" data-lc="${c.id}"><img data-c="${c.id}" alt=""><span>${c.name}</span></button>`).join("") + `</div></div>`;
+      h += `<div class="tr-act"><div class="tr-wait">${pairs.length} ${TX("คู่", "matchups")} × ${LCFG.n} = <b>${total.toLocaleString()}</b> ${TX("ไฟต์", "fights")} · ${labEta(total)}</div>` +
+        `<button type="button" class="btn btn-primary" data-la="start"${total ? "" : " disabled"}>🧪 ${TX("เริ่มจำลอง", "RUN SIMULATION")}</button>` +
+        (LAB.res ? `<button type="button" class="btn" data-la="results">${TX("ผลล่าสุด", "LAST RESULTS")}</button>` : "") + `</div>`;
+      return h;
+    }
+    function labRenderRun() {
+      const body = document.getElementById("labBody");
+      if (!body || game.screen !== "lab") return;
+      const n = LAB.queue.length, i = LAB.qi, q = LAB.cur;
+      const el = (performance.now() - LAB.t0) / 1000, rate = i ? el / i : 0, eta = rate * (n - i);
+      let bar = body.querySelector(".lab-run");
+      if (!bar) {
+        body.innerHTML = `<div class="tr-card lab-run"><div class="tr-logo">LAB<small>${TX("กำลังจำลอง...", "SIMULATING...")}</small></div><div class="lab-prog"><i></i></div><div class="lab-txt"></div>` +
+          `<div class="tr-act"><button type="button" class="btn" data-la="stop">■ STOP</button></div></div>`;
+        bar = body.querySelector(".lab-run");
+      }
+      bar.querySelector(".lab-prog i").style.width = (n ? i / n * 100 : 0) + "%";
+      bar.querySelector(".lab-txt").textContent = `${i.toLocaleString()} / ${n.toLocaleString()} · ${q ? charOf(q.a).name + " vs " + charOf(q.b).name : ""} · ${Math.round(el)} s` + (i > 2 ? ` · ETA ${Math.ceil(eta / 60)} min` : "");
+    }
+    function labRenderResults() {
+      const R = LAB.res, { rows, mu } = labStats();
+      let h = `<div class="ach-top"><div class="tr-logo">LAB RESULTS<small>${R.n.toLocaleString()} ${TX("ไฟต์", "fights")} · ${R.mode === "ova" ? "ONE VS ALL · " + charOf(R.focus).name + " " + R.dA.toUpperCase() + " vs " + R.dB.toUpperCase() : "ROUND ROBIN · " + R.dA.toUpperCase()} · ${Math.round((LAB.elapsed || 0) / 1000)} s</small></div>` +
+        `<div class="ach-tools"><button type="button" class="btn" data-la="csv">📋 COPY CSV</button><button type="button" class="btn" data-la="setup">${TX("ตั้งค่าใหม่", "NEW TEST")}</button><button type="button" class="btn" data-la="back">${TX("กลับ", "BACK")}</button></div></div>`;
+      const tt = labTuneTxt(R.tune);
+      if (tt) h += `<div class="tr-card lab-tuned">🔧 ${TX("ปรับค่า", "TUNED")}: <b>${tt}</b>${LAB.prev ? " · " + TX("Δ = เทียบกับรอบก่อน", "Δ = change vs the previous run") : ""}</div>`;
+      const dl = (id, p) => { if (!LAB.prev || LAB.prev[id] === undefined) return ""; const d = p - LAB.prev[id]; return `<span class="lab-d ${d > 0.5 ? "up" : d < -0.5 ? "dn" : ""}">${d > 0 ? "+" : ""}${d.toFixed(1)}</span>`; };
+      if (R.mode === "ova") {
+        const f = R.focus, list = mu.map(m => ({ o: m.a === f ? m.b : m.a, p: m.a === f ? m.pa : 100 - m.pa })).sort((a, b) => b.p - a.p);
+        const all = rows.find(r => r.id === f);
+        h += `<div class="tr-card"><div class="tr-h">${charOf(f).name} · ${TX("ชนะรวม", "overall")} <b>${all ? all.pct.toFixed(1) : 0}%</b> ${all ? dl(f, all.pct) : ""}</div><div class="lab-bars">` +
+          list.map(x => `<div class="lab-br"><img data-c="${x.o}" alt=""><span>vs ${charOf(x.o).name}</span><div class="lab-bt"><i style="width:${x.p}%;background:${labCol(x.p)}"></i></div><b>${x.p.toFixed(0)}%</b></div>`).join("") + `</div></div>`;
+      } else {
+        h += `<div class="tr-card"><div class="tr-h">${TX("อันดับ (ชนะ % · เสมอนับครึ่ง)", "RANKING (win % · draws count half)")}</div><table class="lab-tab"><tr><th>#</th><th></th><th>FIGHTER</th><th>WIN %</th><th>W-L-D</th><th>AVG</th><th>${LAB.prev ? "Δ" : ""}</th><th></th></tr>` +
+          rows.map((r, i) => `<tr><td>${i + 1}</td><td><img data-c="${r.id}" alt=""></td><td>${charOf(r.id).name}</td><td style="color:${labCol(r.pct)}"><b>${r.pct.toFixed(1)}%</b></td><td>${r.w}-${r.l}-${r.d}</td><td>${(r.t / Math.max(1, r.n) / 60).toFixed(0)}s</td><td>${dl(r.id, r.pct)}</td><td>${R.tune && R.tune[r.id] && (R.tune[r.id].hp || R.tune[r.id].dmg) ? "🔧 " : ""}${r.pct >= 60 ? "🔺 " + TX("แรงเกิน?", "too strong?") : r.pct <= 40 ? "🔻 " + TX("อ่อนเกิน?", "too weak?") : ""}</td></tr>`).join("") + `</table></div>`;
+        const ids = rows.map(r => r.id);
+        h += `<div class="tr-card"><div class="tr-h">${TX("ตาราง win-rate (แถว ชนะ คอลัมน์ %)", "MATCHUP MATRIX (row beats column, %)")}</div><div class="lab-mx-wrap"><table class="lab-mx"><tr><th></th>${ids.map(id => `<th><img data-c="${id}" alt="" title="${charOf(id).name}"></th>`).join("")}</tr>` +
+          ids.map(a => `<tr><th><img data-c="${a}" alt="" title="${charOf(a).name}"></th>${ids.map(b => { const p = a === b ? null : labPct(a, b); return `<td style="background:${labCol(p)}" title="${charOf(a).name} vs ${charOf(b).name}">${p === null ? "" : p.toFixed(0)}</td>`; }).join("")}</tr>`).join("") + `</table></div></div>`;
+        const lop = mu.slice().sort((x, y) => Math.abs(y.pa - 50) - Math.abs(x.pa - 50)).slice(0, 8);
+        h += `<div class="tr-card"><div class="tr-h">${TX("คู่ที่ขาดลอยที่สุด", "MOST ONE-SIDED MATCHUPS")}</div>` +
+          lop.map(m => { const w = m.pa >= 50 ? m.a : m.b, l = w === m.a ? m.b : m.a, p = Math.max(m.pa, 100 - m.pa); return `<div class="lab-br"><img data-c="${w}" alt=""><span>${charOf(w).name} ${TX("ชนะ", "beats")} ${charOf(l).name}</span><div class="lab-bt"><i style="width:${p}%;background:${labCol(p)}"></i></div><b>${p.toFixed(0)}%</b></div>`; }).join("") +
+          `<div class="tr-note">${R.per < 50 ? TX("10 เกมต่อคู่ยังเหวี่ยงได้เยอะ ลอง 50-100 เพื่อผลที่แม่นขึ้น", "10 games per matchup is still noisy · try 50-100 for a reliable read") : ""}</div></div>`;
+      }
+      return h;
+    }
+    function renderLab() {
+      const body = document.getElementById("labBody");
+      if (!body) return;
+      if (LAB.on) { body.innerHTML = ""; labRenderRun(); return; }
+      body.innerHTML = LAB.view === "results" && LAB.res ? labRenderResults() : labRenderSetup();
+      body.querySelectorAll("img[data-c]").forEach(im => { im.src = portraitOf(im.dataset.c); });
+    }
+    screens.lab = document.getElementById("screenLab");
+    { const _ss3 = showScreen;
+      showScreen = function (name) {
+        if (LAB.on && name === "battle") name = "lab";   // the Lab runs fights without showing them
+        if (LAB.on && name !== "lab") labStop();
+        _ss3(name);
+        if (name === "lab" && !LAB.on) renderLab();
+      }; }
+    { const _ors2 = openResultScreen;
+      openResultScreen = function () {
+        if (LAB.on) { labRecord(game.p1Wins > game.p2Wins, game.p2Wins > game.p1Wins); return; }
+        return _ors2();
+      }; }
+    { const _play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () { if (LAB.on) return Promise.resolve(); return _play.apply(this, arguments); }; }
+    document.getElementById("screenLab").addEventListener("click", (e) => {
+      const t = e.target.closest ? e.target : null;
+      if (!t) return;
+      const k = t.closest("[data-lk]"), c = t.closest("[data-lc]"), a = t.closest("[data-la]");
+      const tn = t.closest("[data-tn]");
+      if (tn) {
+        initAudio();
+        const id = netCharOk(LCFG.tsel) ? LCFG.tsel : netChars()[0].id, cur = LCFG.tune[id] || { hp: 0, dmg: 0 };
+        cur[tn.dataset.tn] = Math.max(-50, Math.min(50, cur[tn.dataset.tn] + +tn.dataset.td));
+        if (cur.hp || cur.dmg) LCFG.tune[id] = cur; else delete LCFG.tune[id];
+        lcfgSave(); renderLab(); return;
+      }
+      if (k && k.tagName === "BUTTON") { initAudio(); LCFG[k.dataset.lk] = k.dataset.lk === "n" ? +k.dataset.lv : k.dataset.lv; lcfgSave(); renderLab(); return; }
+      if (c) { initAudio(); const ch = labChars(); LCFG.chars = ch.includes(c.dataset.lc) ? ch.filter(x => x !== c.dataset.lc) : ch.concat(c.dataset.lc); lcfgSave(); renderLab(); return; }
+      if (!a) return;
+      initAudio();
+      const act = a.dataset.la;
+      if (act === "back") showScreen("menu");
+      else if (act === "all") { LCFG.chars = null; lcfgSave(); renderLab(); }
+      else if (act === "none") { LCFG.chars = []; lcfgSave(); renderLab(); }
+      else if (act === "untune") { LCFG.tune = {}; lcfgSave(); renderLab(); }
+      else if (act === "start") labStart();
+      else if (act === "stop") labStop();
+      else if (act === "results") { LAB.view = "results"; renderLab(); }
+      else if (act === "setup") { LAB.view = "setup"; renderLab(); }
+      else if (act === "csv") { const txt = labCsv(); if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => { a.textContent = "✓ COPIED"; }).catch(() => {}); }
+    });
+    document.getElementById("screenLab").addEventListener("change", (e) => {
+      const s = e.target.closest && e.target.closest("select[data-lk]");
+      if (s) { LCFG[s.dataset.lk] = s.value; lcfgSave(); renderLab(); }
+    });
+    window.addEventListener("keydown", (e) => { if (game.screen === "lab" && !LAB.on && e.code === "Escape") { e.preventDefault(); showScreen("menu"); } });
+    { const _mb3 = menuBuild;
+      menuBuild = function () {
+        _mb3();
+        const list = document.getElementById("mgList");
+        if (!list || document.getElementById("mgLab")) return;
+        const it = menuItem("Lab" + sub(TX("จำลองบอทสู้กัน ดูตาราง win-rate", "Simulate CPU fights · win-rate tables")), () => { LAB.view = LAB.view === "results" && LAB.res ? "results" : "setup"; showScreen("lab"); });
+        it.id = "mgLab"; it.dataset.view = "watch";
+        const back = [...list.querySelectorAll(".mg-item")].find(el => el.dataset.view === "watch" && el.classList.contains("mg-back"));
+        list.insertBefore(it, back || null);
+        menuSetView("main");
+      }; }
+
+    /* =========================================================================
+       🎯 COMBO TRIALS — 5 per fighter, built from each fighter's own skills (Training → Combo Trials)
+       A combo = hits that land while the dummy is still reeling from the last one.
+       ========================================================================= */
+    // A trial combo = each hit lands while the dummy is still reeling, or up to TRI_GRACE frames after it recovers
+    const TRI = { on: false, id: null, i: 0, seq: [], dmg: 0, idle: 0, done: false, t: 0 };
+    let TPROG = {}; try { TPROG = JSON.parse(localStorage.getItem("omni_trials") || "{}") || {}; } catch (_) {}
+    const triSave = () => { try { localStorage.setItem("omni_trials", JSON.stringify(TPROG)); } catch (_) {} };
+    const TRI_KEY = { lpunch: "light", hpunch: "hpunch", hkick: "heavy", cpunch: "light", ckick: "heavy", special: "special", belly: "belly", fire: "belly", rage: "rage" };
+    function triKeyLabel(k) {
+      const kb = keyBindings.p1, m = (b) => mlKey(kb[b]);
+      return k === "cpunch" ? "↓" + m("light") : k === "ckick" ? "↓" + m("heavy") : k === "fire" ? "↓" + m("belly") : k === "air" ? "↑+" + m("light") : TRI_KEY[k] ? m(TRI_KEY[k]) : k;
+    }
+    function triSkill(id, k) { const d = ML[id]; const r = d && d.moves && d.moves.find(x => x[0] === k); return r ? TX(r[1], r[1]) : k.toUpperCase(); }
+    // trials are built from frame data so every one can be done: a follow-up only links if it starts
+    // within ~9 frames (the time the dummy stays reeling + the combo counter's short grace window)
+    // a follow-up links if it starts before the combo counter resets; every trial keeps 3+ frames of slack so a human can do it
+    const TRI_SLACK = 3, TRI_GRACE = 16;
+    function triWin(m) { return m ? m.hitstun - (m.active - 1) - m.recovery + TRI_GRACE - 1 : 0; }
+    // checked with a frame-perfect bot pressing 3 frames late: these skills don't link reliably (special behaviour), Gil's heavy is too slow,
+    // and Luffy's 4th jab is a big string-ender, so his longest jab combo is 4 hits
+    const TRI_FIX = { noSkill: ["eleven", "hanuman", "ethan", "gil", "feath"], noFin: ["gil"], maxHits: { luffy: 4 } };
+    function triList(id) {
+      const c = charOf(id), M = (c && c.moves) || {}, Lp = M.lpunch || { hitstun: 16, active: 5, recovery: 8, damage: 7, startup: 4 };
+      const win = triWin(Lp) - TRI_SLACK;
+      const fast = (k) => M[k] && M[k].startup <= win && (M[k].damage || 0) > 0 && !M[k].projectileSpeed;
+      const fin = TRI_FIX.noFin.includes(id) ? null : fast("hpunch") ? "hpunch" : fast("hkick") ? "hkick" : null;
+      const sk = TRI_FIX.noSkill.includes(id) ? null : fast("belly") ? "belly" : fast("fire") ? "fire" : null;   // skill 2 first: the easiest input
+      const mx = TRI_FIX.maxHits[id] || 6;
+      const dL = Lp.damage || 6;
+      const d4 = Math.min(30, Math.floor(Math.min(5, mx) * dL * 0.85)), d5 = mx < 6 ? 30 : Math.min(40, Math.floor(6 * dL * 0.85));
+      const L = [
+        fin ? { name: "Basic Chain", need: ["lpunch", "lpunch", fin], txt: TX("ต่อยเบา 2 ที แล้วปิดด้วยท่าหนักทันที", "Two light punches, then a heavy finisher right away") }
+            : { name: "Jab Chain", need: ["lpunch", "lpunch", "lpunch"], txt: TX("ต่อยเบา 3 ทีติดกัน (กดทันทีที่ท่าแรกจบ)", "Three light punches in a row (press as soon as each one ends)") },
+        { name: "Four-Hit Rush", min: 4, txt: TX("คอมโบ 4 hit ขึ้นไป (ท่าอะไรก็ได้)", "Any combo of 4+ hits") }
+      ];
+      if (sk) L.push({ name: "Skill Link: " + triSkill(id, sk), min: 3, has: sk, chips: ["lpunch", "lpunch", sk], txt: TX("คอมโบ 3 hit+ ที่มีสกิลนี้ (กดทันทีหลังต่อยเบาโดน)", "3+ hit combo with this skill (press it right after a light punch lands)") });
+      else if (mx >= 5) L.push({ name: "Five-Hit Rush", min: 5, txt: TX("คอมโบ 5 hit ขึ้นไป", "Any combo of 5+ hits") });
+      else L.push({ name: "String Finisher", need: ["lpunch", "lpunch", "lpunch", "lpunch"], txt: TX("ต่อยเบา 4 ที (ทีที่ 4 เป็นท่าปิดหนัก)", "Four light punches (the 4th is a big finisher)") });
+      L.push({ name: "Heavy Damage", dmg: d4, txt: TX(`ทำดาเมจ ${d4}+ ในคอมโบเดียว`, `Deal ${d4}+ damage in one combo`) });
+      const m5 = Math.min(6, mx);
+      L.push({ name: "Grand Combo", min: m5, dmg: d5, txt: TX(`คอมโบ ${m5} hit+ และดาเมจ ${d5}+`, `${m5}+ hits and ${d5}+ damage in one combo`) });
+      return L;
+    }
+    function triCheck(t, seq) {
+      if (t.need) return seq.length >= t.need.length && t.need.every((k, i) => seq[seq.length - t.need.length + i] === k);
+      if (seq.length < (t.min || 0)) return false;
+      if (t.dmg && TRI.dmg < t.dmg) return false;
+      if (t.has) return seq.includes(t.has);
+      return true;
+    }
+    const triDone = (id) => (TPROG[id] || []).filter(Boolean).length;
+
+    // which move landed: the attacker's state for normal hits, the last skill it used for projectiles
+    function triHook() {   // installed when first used, so it sits outside every fighter's own receiveHit wrapper
+      if (triHook.done) return; triHook.done = true;
+    { const _ss4 = Fighter.prototype.setState;
+      Fighter.prototype.setState = function (st) { if (st === "special" || st === "fire" || st === "belly" || st === "rage") this._lastSkill = st; return _ss4.apply(this, arguments); }; }
+    { const _rh = Fighter.prototype.receiveHit;
+      Fighter.prototype.receiveHit = function () {
+        const wasHit = TRI.seq.length > 0 && (this.state === "hit" || animClock <= TRI.until), hp0 = this.hp;
+        const r = _rh.apply(this, arguments);
+        if (TRI.on && game.mode === "training" && this.slot === 1 && this.hp < hp0 && !TRI.done) {
+          const atk = game._hitAtk || game.fighters[0];
+          let k = game._hitAtk ? atk.state : (atk && atk._lastSkill) || "special";
+          if (k === "jpunch" || k === "jkick") k = "air";
+          if (!wasHit) { TRI.seq = []; TRI.dmg = 0; }
+          TRI.seq.push(k); TRI.dmg += hp0 - this.hp; TRI.idle = 0;
+          TRI.until = animClock + ((this.hitstun || 0) + TRI_GRACE) / 60;   // the next hit must land before this
+          const t = triList(TRI.id)[TRI.i];
+          if (t && triCheck(t, TRI.seq)) triClear();
+          triPanel();
+        }
+        return r;
+      }; }
+
+    }
+    function triClear() {
+      TRI.done = true;
+      (TPROG[TRI.id] = TPROG[TRI.id] || [false, false, false, false, false])[TRI.i] = true;
+      triSave();
+      if (typeof playSfx === "function") playSfx("perfect");
+      showBanner("TRIAL CLEAR!", 1100);
+      clearTimeout(TRI._t);
+      TRI._t = setTimeout(() => { if (!TRI.on) return; if (TRI.i < 4) triGo(TRI.i + 1); else { TRI.done = false; triPanel(); } }, 1400);
+    }
+    function triGo(i) {
+      TRI.i = Math.max(0, Math.min(4, i)); TRI.seq = []; TRI.dmg = 0; TRI.done = false;
+      const [p1, p2] = game.fighters;
+      if (p1) p1.meter = 100;
+      if (p1 && p2) {   // corner setup: the dummy against the right wall, so knockback can't push it out of reach
+        p2.hp = p2.maxHp; p2.x = W - 60; p2.vx = 0; p2.setState("idle");
+        p1.x = W - 60 - 95; p1.vx = 0; p1.facing = 1; p2.facing = -1; p1.setState("idle");
+      }
+      triPanel();
+    }
+    // per frame: the combo ends when the dummy recovers
+    function triTick() {
+      if (!TRI.on || game.screen !== "battle" || game.mode !== "training") return;
+      const d = game.fighters[1];
+      if (d && d.state !== "hit" && TRI.seq.length && animClock > TRI.until) { TRI.seq = []; TRI.dmg = 0; triPanel(); }
+      if (game.fighters[0] && game.fighters[0].meter < 100) game.fighters[0].meter = Math.min(100, game.fighters[0].meter + 1.5);   // skills always ready
+    }
+    setInterval(triTick, 16);
+    function triPanel() {
+      let el = document.getElementById("triPanel");
+      if (!TRI.on || game.screen !== "battle") { if (el) el.style.display = "none"; return; }
+      if (!el) {
+        el = document.createElement("div"); el.id = "triPanel"; document.body.appendChild(el);
+        el.addEventListener("click", (e) => {
+          const b = e.target.closest && e.target.closest("[data-tr]");
+          if (!b) return;
+          initAudio();
+          if (b.dataset.tr === "prev") triGo(TRI.i - 1);
+          else if (b.dataset.tr === "next") triGo(TRI.i + 1);
+          else if (b.dataset.tr === "reset") triGo(TRI.i);
+          else if (b.dataset.tr === "exit") { TRI.on = false; triPanel(); showScreen("trials"); }
+        });
+      }
+      el.style.display = "";
+      const L = triList(TRI.id), t = L[TRI.i], prog = TPROG[TRI.id] || [];
+      const cs = t.need || t.chips;
+      const chips = cs ? cs.map((k, i) => {
+        const got = (() => { for (let n = Math.min(cs.length, TRI.seq.length); n > 0; n--) if (cs.slice(0, n).every((x, j) => TRI.seq[TRI.seq.length - n + j] === x)) return n; return 0; })();
+        return `<b class="${i < got || TRI.done ? "on" : ""}">${triKeyLabel(k)}</b>`;
+      }).join("<i>→</i>") : "";
+      el.innerHTML = `<div class="tp-top"><span>🎯 TRIAL ${TRI.i + 1}/5</span><span class="tp-st">${L.map((_, i) => prog[i] ? "★" : "☆").join("")}</span></div>` +
+        `<div class="tp-name">${t.name}${TRI.done || prog[TRI.i] ? ' <em>✔</em>' : ""}</div><div class="tp-txt">${t.txt}</div>` +
+        (chips ? `<div class="tp-ch">${chips}</div>` : "") +
+        `<div class="tp-now">${TRI.seq.length ? `${TRI.seq.length} HIT · ${Math.round(TRI.dmg)} DMG · ${TRI.seq.slice(-6).map(triKeyLabel).join(" ")}` : TX("เริ่มคอมโบได้เลย", "Start your combo")}</div>` +
+        `<div class="tp-hint">${TX("↺ = กลับไปมุมใหม่", "↺ = back to the corner")}</div><div class="tp-btns"><button type="button" data-tr="prev"${TRI.i ? "" : " disabled"}>◀</button><button type="button" data-tr="reset">↺</button><button type="button" data-tr="next"${TRI.i < 4 ? "" : " disabled"}>▶</button><button type="button" data-tr="exit">✕</button></div>`;
+    }
+    function triStart(id) {
+      initAudio(); cleanupPeer(); triHook();
+      TRI.on = true; TRI.id = id; TRI.i = Math.max(0, (TPROG[id] || []).findIndex(x => !x)); if (TRI.i < 0) TRI.i = 0;
+      Object.assign(game, { mode: "training", team2: false, tag: false, endless: null, daily: null, p1Rand: false, p2Rand: false, cpuRandom: false });
+      game.p1Char = id; game.p2Char = "teakub"; game.p1Ready = game.p2Ready = true;
+      game.trainingDummy = "stand";
+      document.querySelectorAll("#trainingBar .train-pill[data-dummy]").forEach(b => b.classList.toggle("active", b.dataset.dummy === "stand"));
+      startMatch();
+      setTimeout(() => triGo(TRI.i), 50);
+    }
+    { const _ss5 = showScreen;
+      showScreen = function (name) {
+        if (name !== "battle" && name !== "trials") TRI.on = false;
+        _ss5(name);
+        if (name === "trials") renderTrials();
+        triPanel();
+      }; }
+    function renderTrials() {
+      const body = document.getElementById("triBody");
+      if (!body) return;
+      const pool = netChars(), tot = pool.reduce((s, c) => s + triDone(c.id), 0);
+      body.innerHTML = `<div class="ach-top"><div class="tr-logo">COMBO TRIALS<small>${tot} / ${pool.length * 5} ★ · ${TX("ตัวละ 5 โจทย์", "5 trials per fighter")}</small></div><button type="button" class="btn" data-tb="back">${TX("กลับ", "BACK")}</button></div>` +
+        `<div class="tr-note">${TX("เลือกตัวละคร แล้วทำคอมโบตามโจทย์ใส่หุ่นซ้อม · พลังเต็มตลอด · ◀ ▶ เปลี่ยนโจทย์ · ✕ กลับมาหน้านี้", "Pick a fighter and land each combo on the dummy · meter stays full · ◀ ▶ switch trials · ✕ comes back here")}</div>` +
+        `<div class="tr-pick tri-pick">` + pool.map(c => { const n = triDone(c.id); return `<button type="button" class="tr-ch${n >= 5 ? " on" : ""}" data-tc="${c.id}"><img data-c="${c.id}" alt=""><span>${c.name}</span><em class="tri-st">${"★".repeat(n)}${"☆".repeat(5 - n)}</em></button>`; }).join("") + `</div>`;
+      body.querySelectorAll("img[data-c]").forEach(im => { im.src = portraitOf(im.dataset.c); });
+    }
+    screens.trials = document.getElementById("screenTrials");
+    document.getElementById("screenTrials").addEventListener("click", (e) => {
+      const c = e.target.closest && e.target.closest("[data-tc]"), b = e.target.closest && e.target.closest("[data-tb]");
+      if (c) triStart(c.dataset.tc);
+      else if (b) { initAudio(); showScreen("menu"); }
+    });
+    window.addEventListener("keydown", (e) => { if (game.screen === "trials" && e.code === "Escape") { e.preventDefault(); showScreen("menu"); } });
+    { const _mb4 = menuBuild;
+      menuBuild = function () {
+        _mb4();
+        const list = document.getElementById("mgList");
+        if (!list || document.getElementById("mgTrials")) return;
+        const it = menuItem("Combo Trials" + sub(TX("โจทย์คอมโบ ตัวละ 5 ข้อ", "5 combo challenges per fighter")), () => showScreen("trials"));
+        it.id = "mgTrials"; it.dataset.view = "training";
+        const back = [...list.querySelectorAll(".mg-item")].find(el => el.dataset.view === "training" && el.classList.contains("mg-back"));
+        list.insertBefore(it, back || null);
+        menuSetView("main");
+      }; }
+
+    /* =========================================================================
+       🎲 RANDOM STAGE — a stage pill that picks a new stage every match (online: the host rolls it)
+       ========================================================================= */
+    try { game.stageRand = localStorage.getItem("omni_stageRand") === "1"; } catch (_) { game.stageRand = false; }
+    function stageRoll() { const pool = STAGES.filter(s => s.id !== game.stageId); game.stageId = (pool[Math.floor(Math.random() * pool.length)] || STAGES[0]).id; }
+    const stageRandOk = () => game.stageRand && !game.tour && !game.daily && !LAB.on && game.mode !== "training" && !TRI.on;
+    { const _rcs = renderCharSelect;
+      renderCharSelect = function () {
+        _rcs();
+        const pills = document.getElementById("stagePills");
+        if (!pills) return;
+        const guest = game.mode === "online" && game.onlineRole === "guest";
+        const on = game.stageRand && !guest;
+        if (on) pills.querySelectorAll(".stage-pill").forEach(b => b.classList.remove("active"));
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "stage-pill stage-rand" + (on ? " active" : "");
+        b.textContent = "🎲 " + TX("สุ่มฉากทุกแมตช์", "RANDOM STAGE (every match)");
+        b.disabled = guest;
+        b.addEventListener("click", () => { game.stageRand = true; try { localStorage.setItem("omni_stageRand", "1"); } catch (_) {} broadcastSelectSync(); renderCharSelect(); });
+        pills.insertBefore(b, pills.firstChild);
+        pills.querySelectorAll(".stage-pill:not(.stage-rand)").forEach(p => p.addEventListener("click", () => { game.stageRand = false; try { localStorage.setItem("omni_stageRand", "0"); } catch (_) {} setTimeout(renderCharSelect, 0); }, true));
+      }; }
+    // offline: roll right before the match · online: the host rolls before telling everyone to start
+    { const _smX = startMatch;
+      startMatch = function () {
+        if (stageRandOk() && game.mode !== "online") stageRoll();
+        _smX();
+        if (stageRandOk()) { const st = STAGES.find(s => s.id === game.stageId); if (st) setTimeout(() => { if (game.screen === "battle" && game.round === 1) showBanner("🎲 " + st.name.replace(/\s*\([^)]*\)/g, ""), 1300); }, 950); }
+      }; }
+    { const _rmX = roomMsg;
+      roomMsg = function (type) { if (type === "startMatch" && isHost() && stageRandOk()) stageRoll(); return _rmX(type); }; }
+
+    /* =========================================================================
+       📶 PING — round-trip time to the other players, shown while online
+       ========================================================================= */
+    const PING = { me: 0, guests: {} };
+    setInterval(() => {
+      if (game.mode !== "online") return;
+      const t = Math.round(performance.now());
+      if (isHost()) for (const g of game.guests.values()) { if (g.conn.open) { try { g.conn.send({ type: "hping", t }); } catch (_) {} } }
+      else if (isGuest() && game.conn && game.conn.open) netSend({ type: "gping", t });
+    }, 1000);
+    { const _hodP = hostOnData;
+      hostOnData = function (conn, msg) {
+        if (msg && msg.type === "gping") { try { conn.send({ type: "gpong", t: msg.t }); } catch (_) {} return; }
+        if (msg && msg.type === "hpong") { PING.guests[conn.peer] = Math.max(1, Math.round(performance.now() - msg.t)); return; }
+        return _hodP(conn, msg);
+      }; }
+    { const _godP = guestOnData;
+      guestOnData = function (msg) {
+        if (msg && msg.type === "hping") { netSend({ type: "hpong", t: msg.t }); return; }
+        if (msg && msg.type === "gpong") { PING.me = Math.max(1, Math.round(performance.now() - msg.t)); return; }
+        return _godP(msg);
+      }; }
+    function pingUI() {
+      let el = document.getElementById("pingBox");
+      const on = game.mode === "online" && (isHost() ? game.guests.size > 0 : isGuest() && !!game.conn);
+      if (!on) { if (el) el.style.display = "none"; return; }
+      if (!el) { el = document.createElement("div"); el.id = "pingBox"; document.body.appendChild(el); }
+      const col = (ms) => !ms ? "#94a3b8" : ms < 80 ? "#4ade80" : ms < 150 ? "#fde047" : "#f87171";
+      const item = (label, ms) => `<span style="color:${col(ms)}">● ${label}${ms ? ms + " ms" : "…"}</span>`;
+      let h;
+      if (isHost()) {
+        const R = game.room, list = [...game.guests.entries()].map(([pid, g]) => {
+          const e = R && R.tour ? R.tour.ents.find(x => x.pid === pid) : null;
+          const name = e ? e.n + " " : (g.slot >= 0 && g.slot < 4 ? "P" + (g.slot + 1) + " " : "");
+          return item(name, PING.guests[pid]);
+        });
+        h = list.join("");
+      } else h = item(TX("ปิง ", "PING "), PING.me);
+      if (el.__h !== h) { el.innerHTML = h; el.__h = h; }
+      el.style.display = "";
+    }
+    setInterval(pingUI, 500);
+
+    /* =========================================================================
+       🔇 MUTE ALL — the 🔊 button next to Settings silences everything (sfx, music, voices, announcer, YouTube)
+       The separate sound settings are kept as they are and come back when you unmute.
+       ========================================================================= */
+    let MUTE_ALL = false; try { MUTE_ALL = localStorage.getItem("omni_muteAll") === "1"; } catch (_) {}
+    const MUTE_MEDIA = new Set();
+    { const _playM = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () { MUTE_MEDIA.add(this); this.muted = MUTE_ALL; return _playM.apply(this, arguments); }; }
+    if (window.speechSynthesis) { const _speak = window.speechSynthesis.speak.bind(window.speechSynthesis); window.speechSynthesis.speak = (u) => { if (!MUTE_ALL) _speak(u); }; }
+    function muteCtx() {
+      if (!audioCtx) return;
+      if (!audioCtx.__muteWrap) {   // other code resumes the context on clicks: keep it asleep while muted
+        const _res = audioCtx.resume.bind(audioCtx);
+        audioCtx.resume = () => MUTE_ALL ? Promise.resolve() : _res();
+        audioCtx.__muteWrap = _res;
+      }
+      if (MUTE_ALL) { try { audioCtx.suspend(); } catch (_) {} } else audioCtx.__muteWrap().then(() => { try { syncBgm(); } catch (_) {} }).catch(() => {});
+    }
+    { const _ia = initAudio;
+      initAudio = function () { _ia(); muteCtx(); }; }
+    function applyMuteAll() {
+      MUTE_MEDIA.forEach(a => { try { a.muted = MUTE_ALL; } catch (_) {} });
+      document.querySelectorAll("audio, video").forEach(a => { a.muted = MUTE_ALL; });
+      if (MUTE_ALL && window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+      try { if (typeof YTM !== "undefined" && YTM.player) { if (MUTE_ALL) YTM.player.mute(); else YTM.player.unMute(); } } catch (_) {}
+      muteCtx();
+      const b = document.getElementById("btnQuickUi");
+      if (b) { b.textContent = MUTE_ALL ? "🔇" : "🔊"; b.classList.toggle("off", MUTE_ALL); b.title = MUTE_ALL ? TX("เปิดเสียงทั้งหมด", "Unmute all") : TX("ปิดเสียงทั้งหมด", "Mute all"); }
+    }
+    { // the old quick button only switched UI clicks: replace it with a clean copy that mutes everything
+      const old = document.getElementById("btnQuickUi");
+      if (old) {
+        const nb = old.cloneNode(true);
+        nb.setAttribute("aria-label", "Mute all");
+        old.replaceWith(nb);
+        nb.addEventListener("click", () => {
+          MUTE_ALL = !MUTE_ALL;
+          try { localStorage.setItem("omni_muteAll", MUTE_ALL ? "1" : "0"); } catch (_) {}
+          if (!MUTE_ALL) { initAudio(); }
+          applyMuteAll();
+          if (!MUTE_ALL && typeof playSfx === "function") setTimeout(() => playSfx("block"), 80);
+        });
+      }
+      applyMuteAll();
+    }
+
+    /* =========================================================================
+       📱 AUTO-HIDE TOUCH BUTTONS — fade the on-screen buttons while you play with a keyboard / gamepad
+       (Settings → Controls, next to Touch Controls)
+       ========================================================================= */
+    let TOUCH_AUTO = true; try { TOUCH_AUTO = localStorage.getItem("omni_touchAuto") !== "0"; } catch (_) {}
+    { const t = document.getElementById("btnToggleTouch");
+      if (t) {
+        const b = document.createElement("button");
+        b.type = "button"; b.id = "btnTouchAuto"; b.className = "sound-toggle"; b.style.marginLeft = "6px";
+        const paint = () => { b.textContent = TX("ซ่อนอัตโนมัติ: ", "Auto-hide: ") + (TOUCH_AUTO ? "ON" : "OFF"); b.classList.toggle("off", !TOUCH_AUTO); b.title = TX("จางปุ่มบนจอลงเมื่อกดคีย์บอร์ดหรือจอย แตะจอเพื่อให้กลับมา", "Fade the on-screen buttons while you use a keyboard or gamepad · touch the screen to bring them back"); };
+        b.addEventListener("click", () => { initAudio(); TOUCH_AUTO = !TOUCH_AUTO; try { localStorage.setItem("omni_touchAuto", TOUCH_AUTO ? "1" : "0"); } catch (_) {} if (!TOUCH_AUTO) document.body.classList.remove("touch-dim"); paint(); });
+        t.after(b); paint();
+      } }
+    window.addEventListener("keydown", (e) => {
+      if (!TOUCH_AUTO || e.repeat || (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) return;
+      document.body.classList.add("touch-dim");
+    });
+    window.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") document.body.classList.remove("touch-dim"); }, true);
+    window.addEventListener("touchstart", () => document.body.classList.remove("touch-dim"), { capture: true, passive: true });
+    setInterval(() => {   // a gamepad counts as "not touch" too
+      if (!TOUCH_AUTO || !navigator.getGamepads) return;
+      const pads = navigator.getGamepads();
+      for (const p of pads) if (p && p.buttons.some(x => x.pressed)) { document.body.classList.add("touch-dim"); break; }
+    }, 300);
+
+    /* =========================================================================
+       😎 VICTORY TAUNTS — the winner of an online match can pop a short message on everyone's screen
+       ========================================================================= */
+    const TAUNTS = ["GG EZ 😎", TX("อีกตา!", "ONE MORE!"), "TOO EASY 💀", "GG WP 🤝"];
+    const TNT = { can: false, used: 0, last: 0 };
+    function tauntName() {
+      const T = game.tour;
+      if (T) { const e = T.ents[tourMyIdx(T)]; return e ? e.n : "PLAYER"; }
+      return isHost() ? "HOST" : (game.mySlot >= 0 && game.mySlot < 4 ? "P" + (game.mySlot + 1) : "PLAYER");
+    }
+    function tauntShow(name, i) {
+      let el = document.getElementById("tauntPop");
+      if (!el) { el = document.createElement("div"); el.id = "tauntPop"; document.body.appendChild(el); }
+      el.innerHTML = `<small>${String(name).replace(/[<>&]/g, "")}</small><b>${TAUNTS[i] || ""}</b>`;
+      el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
+      if (typeof playSfx === "function") playSfx("taunt");
+      clearTimeout(tauntShow._t); tauntShow._t = setTimeout(() => el.classList.remove("on"), 2600);
+    }
+    function tauntSend(i) {
+      if (!TNT.can || game.mode !== "online" || TNT.used >= 3 || performance.now() - TNT.last < 2500) return;
+      TNT.used++; TNT.last = performance.now();
+      const msg = { type: "taunt", i, n: tauntName() };
+      if (isHost()) netSend(msg); else netSend(msg);
+      tauntShow(msg.n, i);
+      tauntBar();
+    }
+    { const _hodT = hostOnData;
+      hostOnData = function (conn, msg) {
+        if (msg && msg.type === "taunt") {
+          const g = game.guests.get(conn.peer);
+          if (!g || g.conn !== conn) return;
+          const i = Math.max(0, Math.min(TAUNTS.length - 1, msg.i | 0)), n = String(msg.n || "PLAYER").slice(0, 20);
+          for (const [pid, o] of game.guests) if (pid !== conn.peer && o.conn.open) { try { o.conn.send({ type: "taunt", i, n }); } catch (_) {} }   // relay to everyone else
+          tauntShow(n, i);
+          return;
+        }
+        return _hodT(conn, msg);
+      }; }
+    { const _godT = guestOnData;
+      guestOnData = function (msg) { if (msg && msg.type === "taunt") { tauntShow(msg.n, msg.i | 0); return; } return _godT(msg); }; }
+    function tauntBar() {
+      let el = document.getElementById("tauntBar");
+      const show = TNT.can && game.mode === "online" && (game.screen === "result" || game.screen === "tour");
+      if (!show) { if (el) el.style.display = "none"; return; }
+      if (!el) {
+        el = document.createElement("div"); el.id = "tauntBar"; document.body.appendChild(el);
+        el.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-tn]"); if (b) tauntSend(+b.dataset.tn); });
+      }
+      const left = 3 - TNT.used;
+      el.innerHTML = `<span>😎 ${TX("ชนะแล้ว! แซวเพื่อน", "YOU WON! TAUNT")} (${left})</span>` + TAUNTS.map((t, i) => `<button type="button" data-tn="${i}"${left <= 0 ? " disabled" : ""}><kbd>${i + 1}</kbd> ${t}</button>`).join("");
+      el.style.display = "";
+    }
+    // who may taunt: the winner, right after the match (result screen · or the cup bracket for the last match)
+    function tauntArm(won) { TNT.can = !!won; TNT.used = 0; tauntBar(); }
+    { const _orT = openResultScreenNow;
+      openResultScreenNow = function () {
+        _orT();
+        if (game.mode !== "online" || game.endless) return tauntArm(false);
+        const side = game.mySlot < 4 ? game.mySlot % 2 : -1;
+        tauntArm(side >= 0 && (side === 0 ? game.p1Wins > game.p2Wins : game.p2Wins > game.p1Wins));
+      }; }
+    { const _rtT = renderTour;
+      renderTour = function () {
+        _rtT();
+        const T = game.tour;
+        if (!T || !T.online) return;
+        const key = T.drawId + ":" + (T.last ? T.last.r + ":" + T.last.m : "");
+        if (TNT.key !== key) {
+          TNT.key = key;
+          const me = tourMyIdx(T), L = T.last && T.rounds[T.last.r][T.last.m];
+          tauntArm(!!L && L.w === me && L.ff === undefined);
+        } else tauntBar();
+      }; }
+    { const _smT2 = startMatch;
+      startMatch = function () { TNT.can = false; tauntBar(); return _smT2(); }; }
+    { const _ssT = showScreen;
+      showScreen = function (name) { _ssT(name); if (name !== "result" && name !== "tour") { TNT.can = false; } tauntBar(); }; }
+    window.addEventListener("keydown", (e) => {
+      if (!TNT.can || e.repeat || (game.screen !== "result" && game.screen !== "tour")) return;
+      const n = { Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3, Numpad1: 0, Numpad2: 1, Numpad3: 2, Numpad4: 3 }[e.code];
+      if (n !== undefined) { e.preventDefault(); tauntSend(n); }
+    });
+
+    /* =========================================================================
+       ⏳ LOADING SCREEN — full screen while the fighter packs download, with tips (PLAY NOW skips it)
+       ========================================================================= */
+    let LOAD_STYLE = "modern"; try { LOAD_STYLE = localStorage.getItem("omni_loadStyle") === "classic" ? "classic" : "modern"; } catch (_) {}
+    if (LOAD_STYLE === "modern") { const tips = [
+        TX("J J H คือคอมโบพื้นฐานของทุกตัว", "J J H is the basic combo for almost every fighter"),
+        TX("ถอยหลัง = กัน · ↓+ถอยหลัง = กันท่าต่ำ", "Hold back to block · down + back blocks low attacks"),
+        TX("กด 4 ค้างไว้เพื่อชาร์จพลัง", "Press 4 to charge your meter"),
+        TX("Doom ถูกออกแบบมาให้แก้ทาง Eleven", "Doom is built to counter Eleven"),
+        TX("Endless รอบ 50+ บอทเลือดและดาเมจเพิ่ม", "Endless: from round 50 the bots get more HP and damage"),
+        TX("OMNI CUP: ผลบอทจะรู้หลังแมตช์คุณจบ", "OMNI CUP: CPU results are revealed after your match"),
+        TX("Combo Trials ใน Training ช่วยหัดตัวใหม่", "Combo Trials (Training) teach every fighter's combos"),
+        TX("ปุ่ม 🔊 มุมขวาบน ปิดเสียงทั้งหมดในทีเดียว", "The 🔊 button (top right) mutes everything at once"),
+        TX("Tag Team: กด Q เพื่อสลับตัว", "Tag Team: press Q to swap fighters"),
+        TX("ได้ badge 5 ดาว = ปลดล็อกฉายาโชว์เหนือชื่อ", "A 5★ badge unlocks a title shown above your name"),
+        TX("Watch → Lab ใช้ทดสอบความสมดุลของตัวละคร", "Watch → Lab simulates fights to check balance")
+      ];
+      const el = document.createElement("div"); el.id = "loadScr";
+      el.innerHTML = `<div class="ls-logo">OMNI FIGHTER<small>ARCADE EDITION</small></div><div class="ls-bar"><i></i></div><div class="ls-pct">0%</div><div class="ls-tip"></div><button type="button" class="btn" id="lsGo">${TX("เล่นเลย", "PLAY NOW")}</button>`;
+      document.body.appendChild(el);
+      let ti = Math.floor(Math.random() * tips.length), done = false;
+      const tipEl = el.querySelector(".ls-tip"), bar = el.querySelector(".ls-bar i"), pct = el.querySelector(".ls-pct");
+      const tip = () => { tipEl.textContent = "💡 " + tips[ti++ % tips.length]; };
+      tip();
+      const tipT = setInterval(tip, 3200);
+      const close = () => { if (done) return; done = true; clearInterval(tipT); clearInterval(poll); el.classList.add("out"); document.body.classList.remove("ls-on"); setTimeout(() => el.remove(), 500); };
+      document.body.classList.add("ls-on");
+      el.querySelector("#lsGo").addEventListener("click", () => { try { initAudio(); } catch (_) {} close(); });
+      const t0 = performance.now();
+      const poll = setInterval(() => {
+        const pb = document.getElementById("pkBar"), txt = pb ? pb.textContent : "";
+        if (/Can't load/i.test(txt)) { pct.textContent = TX("โหลดรูปไม่ได้ · เปิดเกมจากลิงก์ GitHub Pages", "Can't load the images · open the game from its GitHub Pages link"); pct.classList.add("err"); return; }
+        const m = txt.match(/(\d+)%/);
+        if (m) { bar.style.width = m[1] + "%"; pct.textContent = m[1] + "%"; }
+        if (!pb && document.readyState !== "loading" && performance.now() - t0 > 600) { bar.style.width = "100%"; pct.textContent = "100%"; setTimeout(close, 250); }
+      }, 150);
+    }
+
+    /* =========================================================================
+       ⚙️ SETTINGS: loading screen style (Display tab) + reset every setting to default (About tab, with a confirm)
+       ========================================================================= */
+    function setItem(id, title, subTxt, btnHtml) {
+      const it = document.createElement("div"); it.className = "settings-item"; it.id = id;
+      it.innerHTML = `<div class="settings-item-info"><span class="settings-item-title">${title}</span><span class="settings-item-sub">${subTxt}</span></div>${btnHtml}`;
+      return it;
+    }
+    { const mainV = document.getElementById("settingsMainView");
+      if (mainV) {
+        // Loading screen (goes to the Display tab with the other look settings)
+        const it = setItem("setLoadStyle", TX("หน้าโหลด (Loading Screen)", "Loading Screen"),
+          TX("Modern = เต็มจอ มีโลโก้กับเกร็ดการเล่น · Classic = แถบเล็กมุมซ้ายล่าง", "Modern = full screen with logo and tips · Classic = small bar in the corner"),
+          `<button type="button" id="btnLoadStyle" class="sound-toggle"></button>`);
+        const ref = document.getElementById("btnToggleReplay");
+        const refItem = ref && ref.closest(".settings-item");
+        if (refItem && refItem.parentElement === mainV) refItem.after(it); else mainV.appendChild(it);
+        const b = it.querySelector("button");
+        const paint = () => { b.textContent = LOAD_STYLE === "modern" ? "MODERN" : "CLASSIC"; b.classList.toggle("off", LOAD_STYLE !== "modern"); };
+        b.addEventListener("click", () => { initAudio(); LOAD_STYLE = LOAD_STYLE === "modern" ? "classic" : "modern"; try { localStorage.setItem("omni_loadStyle", LOAD_STYLE); } catch (_) {} paint(); });
+        paint();
+      } }
+    // every saved SETTING (not progress: badges, titles, records, Daily, Trials and saved cups are kept)
+    const SETTING_KEYS = ["omniGfx", "omni_lang", "omni_replay", "omni_setTab", "omni_fighter_keys_v1", "omni_touchLayout", "omni_touchAuto", "omni_muteAll",
+      "omni_uiSfx", "omni_bgmTrack", "omni_lobbyTrack", "omni_yt", "omni_ytOn", "omni_ytVol", "omni_hpMult", "omni_timeLimit", "omni_aiDiff", "omni_cpuRand",
+      "omni_stageRand", "omni_loadStyle", "omni_tourCfg", "omni_labCfg"];
+    function resetSettingsAsk() {
+      let el = document.getElementById("resetAsk");
+      if (!el) {
+        el = document.createElement("div"); el.id = "resetAsk"; document.body.appendChild(el);
+        el.addEventListener("click", (e) => {
+          const b = e.target.closest && e.target.closest("[data-rs]");
+          if (e.target === el || (b && b.dataset.rs === "no")) { el.classList.remove("on"); return; }
+          if (b && b.dataset.rs === "yes") {
+            try { SETTING_KEYS.forEach(k => localStorage.removeItem(k)); } catch (_) {}
+            el.querySelector(".ra-card").innerHTML = `<h3>✓ ${TX("รีเซ็ตแล้ว", "Settings reset")}</h3><p>${TX("กำลังโหลดเกมใหม่...", "Reloading the game...")}</p>`;
+            setTimeout(() => location.reload(), 700);
+          }
+        });
+      }
+      el.innerHTML = `<div class="ra-card"><h3>⚠️ ${TX("รีเซ็ตการตั้งค่าทั้งหมด?", "Reset ALL settings?")}</h3>` +
+        `<p>${TX("เสียง · เพลง · ภาพ · ภาษา · ปุ่มคีย์บอร์ด · ปุ่มบนจอ · ค่า HP/เวลา · ระดับบอท · ค่าทัวร์และ Lab จะกลับเป็นค่าเริ่มต้น แล้วเกมจะโหลดใหม่", "Sound, music, graphics, language, key bindings, touch layout, HP/time, CPU level, cup and Lab options go back to default, then the game reloads.")}</p>` +
+        `<p class="ra-keep">✅ ${TX("ไม่หาย: badge · ฉายา · สถิติ Endless · Daily · Combo Trials · ทัวร์ที่เซฟไว้", "Kept: badges · titles · Endless records · Daily · Combo Trials · saved cup")}</p>` +
+        `<div class="ec-btns"><button type="button" class="btn" data-rs="no">${TX("ยกเลิก", "CANCEL")}</button><button type="button" class="btn ra-yes" data-rs="yes">${TX("ยืนยัน รีเซ็ต", "YES, RESET")}</button></div></div>`;
+      el.classList.add("on");
+      el.querySelector('[data-rs="no"]').focus();   // Enter / Space on the default button = cancel, so a stray key can't reset
+    }
+    // the reset row lives on the About tab: it's added after the tabs exist, so it shows/hides itself with that tab
+    setTimeout(() => {
+      const mainV = document.getElementById("settingsMainView"), bar = document.getElementById("setTabs");
+      if (!mainV || document.getElementById("setReset")) return;
+      const it = setItem("setReset", TX("รีเซ็ตการตั้งค่า (Reset Settings)", "Reset Settings"),
+        TX("คืนค่าการตั้งค่าทุกอย่างเป็นค่าเริ่มต้น (badge และสถิติไม่หาย)", "Put every setting back to default (badges and records are kept)"),
+        `<button type="button" id="btnResetAll" class="sound-toggle ra-btn">${TX("รีเซ็ต", "RESET")}</button>`);
+      mainV.appendChild(it);
+      it.querySelector("button").addEventListener("click", () => { initAudio(); resetSettingsAsk(); });
+      const sync = () => { const on = bar ? bar.querySelector("button.on") : null; it.style.display = !bar || (on && on.dataset.tab === "about") ? "" : "none"; };
+      if (bar) bar.addEventListener("click", () => setTimeout(sync, 0));
+      new MutationObserver(sync).observe(mainV, { attributes: true, attributeFilter: ["style"] });
+      sync();
+    }, 50);
 
     requestAnimationFrame(mainLoop);
   })();
