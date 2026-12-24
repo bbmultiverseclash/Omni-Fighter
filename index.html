@@ -14744,7 +14744,7 @@ drawLeoClones(); game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
        📱 AUTO-HIDE TOUCH BUTTONS — fade the on-screen buttons while you play with a keyboard / gamepad
        (Settings → Controls, next to Touch Controls)
        ========================================================================= */
-    let TOUCH_AUTO = true; try { TOUCH_AUTO = localStorage.getItem("omni_touchAuto") !== "0"; } catch (_) {}
+    let TOUCH_AUTO = false; try { TOUCH_AUTO = localStorage.getItem("omni_touchAuto") === "1"; } catch (_) {}   // default OFF
     { const t = document.getElementById("btnToggleTouch");
       if (t) {
         const b = document.createElement("button");
