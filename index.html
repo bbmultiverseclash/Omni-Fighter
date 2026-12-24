@@ -1720,7 +1720,6 @@ body.lab-on #centerBanner{display:none!important}
 #pingBox{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9800;display:flex;gap:10px;padding:2px 10px;background:rgba(2,6,23,.75);border:1px solid rgba(255,255,255,.15);border-radius:10px;font:800 11px var(--font);letter-spacing:.05em;pointer-events:none;white-space:nowrap}
 </style>
 <style>
-body.touch-dim #touchControls,body.touch-dim #touchControlsP2{opacity:.12!important;transition:opacity .3s}
 #tauntPop{position:fixed;left:50%;top:22%;transform:translate(-50%,0) scale(.6);opacity:0;z-index:9900;pointer-events:none;text-align:center;padding:10px 22px;background:rgba(8,12,26,.92);border:3px solid #f97316;box-shadow:0 0 30px rgba(249,115,22,.6);color:#fff;transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .2s}
 #tauntPop.on{opacity:1;transform:translate(-50%,0) scale(1)}
 #tauntPop small{display:block;font:800 11px var(--font);color:#fde68a;letter-spacing:.12em}
@@ -14740,30 +14739,9 @@ drawLeoClones(); game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
       applyMuteAll();
     }
 
-    /* =========================================================================
-       📱 AUTO-HIDE TOUCH BUTTONS — fade the on-screen buttons while you play with a keyboard / gamepad
-       (Settings → Controls, next to Touch Controls)
-       ========================================================================= */
-    let TOUCH_AUTO = false; try { TOUCH_AUTO = localStorage.getItem("omni_touchAuto") === "1"; } catch (_) {}   // default OFF
-    { const t = document.getElementById("btnToggleTouch");
-      if (t) {
-        const b = document.createElement("button");
-        b.type = "button"; b.id = "btnTouchAuto"; b.className = "sound-toggle"; b.style.marginLeft = "6px";
-        const paint = () => { b.textContent = TX("ซ่อนอัตโนมัติ: ", "Auto-hide: ") + (TOUCH_AUTO ? "ON" : "OFF"); b.classList.toggle("off", !TOUCH_AUTO); b.title = TX("จางปุ่มบนจอลงเมื่อกดคีย์บอร์ดหรือจอย แตะจอเพื่อให้กลับมา", "Fade the on-screen buttons while you use a keyboard or gamepad · touch the screen to bring them back"); };
-        b.addEventListener("click", () => { initAudio(); TOUCH_AUTO = !TOUCH_AUTO; try { localStorage.setItem("omni_touchAuto", TOUCH_AUTO ? "1" : "0"); } catch (_) {} if (!TOUCH_AUTO) document.body.classList.remove("touch-dim"); paint(); });
-        t.after(b); paint();
-      } }
-    window.addEventListener("keydown", (e) => {
-      if (!TOUCH_AUTO || e.repeat || (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) return;
-      document.body.classList.add("touch-dim");
-    });
-    window.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") document.body.classList.remove("touch-dim"); }, true);
-    window.addEventListener("touchstart", () => document.body.classList.remove("touch-dim"), { capture: true, passive: true });
-    setInterval(() => {   // a gamepad counts as "not touch" too
-      if (!TOUCH_AUTO || !navigator.getGamepads) return;
-      const pads = navigator.getGamepads();
-      for (const p of pads) if (p && p.buttons.some(x => x.pressed)) { document.body.classList.add("touch-dim"); break; }
-    }, 300);
+    // (auto-hide for the touch buttons was removed: Touch Controls is just ON / OFF, ON by default)
+    try { localStorage.removeItem("omni_touchAuto"); } catch (_) {}
+    document.body.classList.remove("touch-dim");
 
     /* =========================================================================
        😎 VICTORY TAUNTS — the winner of an online match can pop a short message on everyone's screen
@@ -14909,7 +14887,7 @@ drawLeoClones(); game.fighters.forEach(f => f && drawFighter(f)); draw2v2Bars();
         paint();
       } }
     // every saved SETTING (not progress: badges, titles, records, Daily, Trials and saved cups are kept)
-    const SETTING_KEYS = ["omniGfx", "omni_lang", "omni_replay", "omni_setTab", "omni_fighter_keys_v1", "omni_touchLayout", "omni_touchAuto", "omni_muteAll",
+    const SETTING_KEYS = ["omniGfx", "omni_lang", "omni_replay", "omni_setTab", "omni_fighter_keys_v1", "omni_touchLayout", "omni_muteAll",
       "omni_uiSfx", "omni_bgmTrack", "omni_lobbyTrack", "omni_yt", "omni_ytOn", "omni_ytVol", "omni_hpMult", "omni_timeLimit", "omni_aiDiff", "omni_cpuRand",
       "omni_stageRand", "omni_loadStyle", "omni_tourCfg", "omni_labCfg"];
     function resetSettingsAsk() {
